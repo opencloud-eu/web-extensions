@@ -23,9 +23,8 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
-import { useSpacesStore } from '@opencloud-eu/web-pkg'
+import { useGetMatchingSpace } from '@opencloud-eu/web-pkg'
 import { MotionPhotoBadge, useMotionPhotoPlayback } from '../composables/motionSupport'
-import type { Resource, SpaceResource } from '@opencloud-eu/web-client'
 import { Photo } from '../types'
 
 const { photo, hovering } = defineProps<{
@@ -34,21 +33,11 @@ const { photo, hovering } = defineProps<{
 }>()
 
 const { $gettext } = useGettext()
-const spacesStore = useSpacesStore()
+const { getMatchingSpace } = useGetMatchingSpace()
 
-const motionResource = computed(
-  () =>
-    ({
-      id: photo.id,
-      fileId: photo.id,
-      path: `/${photo.parentPath ? `${photo.parentPath}/${photo.name}` : photo.name}`,
-      size: photo.size,
-      motionPhoto: photo.motionPhoto
-    }) as unknown as Resource
-)
-const motionSpace = computed(
-  () => spacesStore.spaces.find((s) => s.id === photo.driveId) as SpaceResource
-)
+const motionResource = computed(() => photo.resource)
+// the space the photo lives in, a share space for hits in received shares
+const motionSpace = computed(() => getMatchingSpace(photo.resource))
 
 const { isPlaying, isLoading, videoUrl, hoverPlay, stop, toggle, seekToStill } =
   useMotionPhotoPlayback(motionResource, motionSpace)

@@ -36,7 +36,7 @@ export function usePhotoTimeline(baseQuery: () => string) {
       bucketDefinition: { sortBy: 'keyAsString', ranges }
     }
     const container = await search({
-      queryString: baseQuery(),
+      query: { queryString: baseQuery() },
       size: 0,
       aggregations: [aggregation]
     })
@@ -109,7 +109,7 @@ export function usePhotoTimeline(baseQuery: () => string) {
       const seen = new Set<string>()
       for (let offset = 0; offset < section.count; offset += SECTION_FILL_LIMIT) {
         const container = await search({
-          queryString,
+          query: { queryString },
           from: offset,
           size: Math.min(section.count - offset, SECTION_FILL_LIMIT),
           sortProperties: [{ name: 'photo.takenDateTime', isDescending: true }]

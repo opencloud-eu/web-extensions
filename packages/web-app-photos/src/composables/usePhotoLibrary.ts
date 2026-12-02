@@ -67,7 +67,7 @@ export function usePhotoLibrary() {
       bucketDefinition: { sortBy: 'count', isDescending: true }
     },
     { field: 'Tags', size: 7, bucketDefinition: { sortBy: 'count', isDescending: true } },
-    { field: 'location', size: 500, '@libre.graph.geohashPrecision': 4 },
+    { field: 'location', size: 500, '@libre.graph.geohashDefinition': { precision: 4 } },
     { field: 'Size', '@libre.graph.metricDefinition': { kind: 'sum' } },
     { field: 'photo.focalLength', '@libre.graph.metricDefinition': { kind: 'avg' } },
     { field: 'photo.fNumber', '@libre.graph.metricDefinition': { kind: 'avg' } },
@@ -82,7 +82,7 @@ export function usePhotoLibrary() {
 
   async function loadOverview() {
     const container = await search({
-      queryString: PHOTO_QUERY,
+      query: { queryString: PHOTO_QUERY },
       size: 0,
       aggregations: overviewAggregations
     })
@@ -113,7 +113,7 @@ export function usePhotoLibrary() {
       return [{ label, value, option: { field, '@libre.graph.metricDefinition': { kind: metricKind } } }]
     })
 
-    const videos = await search({ queryString: 'mediatype:video', size: 0 })
+    const videos = await search({ query: { queryString: 'mediatype:video' }, size: 0 })
 
     stats.value = {
       totalPhotos: container.total ?? 0,
@@ -126,7 +126,7 @@ export function usePhotoLibrary() {
 
   async function loadMonthly() {
     const container = await search({
-      queryString: PHOTO_QUERY,
+      query: { queryString: PHOTO_QUERY },
       size: 0,
       aggregations: [monthlyOption.value]
     })

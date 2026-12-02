@@ -1,20 +1,9 @@
 import { useClientService, useConfigStore } from '@opencloud-eu/web-pkg'
-import { urlJoin } from '@opencloud-eu/web-client'
-import { AggregationOption, Photo, SearchHit, SearchHitsContainer } from '../types'
-import { normalizeParentPath } from '../helpers'
+import { buildSearchResource, urlJoin } from '@opencloud-eu/web-client'
+import { Photo, SearchHit, SearchHitsContainer, SearchRequest } from '../types'
 
-export interface SortProperty {
-  name: string
-  isDescending?: boolean
-}
-
-export interface PhotoSearchRequest {
-  queryString: string
-  size?: number
-  from?: number
-  aggregations?: AggregationOption[]
-  sortProperties?: SortProperty[]
-}
+/** a search request of the spec, always over driveItems */
+export type PhotoSearchRequest = Omit<SearchRequest, 'entityTypes'>
 
 /**
  * MUST be a preset from the server's THUMBNAILS_RESOLUTIONS, anything else is
@@ -62,10 +51,10 @@ function delay(ms: number): Promise<void> {
 }
 
 /** DAV path of the photo with each segment percent-encoded: names with
- * '#', '%' or '?' would otherwise truncate or corrupt the URL */
+ * '#', '%' or '?' would otherwise truncate or corrupt the URL. The resource's
+ * webDavPath addresses the photo in its drive, also the root of a share. */
 function davPath(photo: Photo): string {
-  const path = photo.parentPath ? `${photo.parentPath}/${photo.name}` : photo.name
-  return path.split('/').map(encodeURIComponent).join('/')
+  return photo.resource.webDavPath.split('/').map(encodeURIComponent).join('/')
 }
 
 export function useGraphSearch() {
@@ -73,24 +62,13 @@ export function useGraphSearch() {
   const configStore = useConfigStore()
 
   async function search(request: PhotoSearchRequest): Promise<SearchHitsContainer> {
-    const url = urlJoin(configStore.serverUrl, 'graph/v1beta1/search/query')
-    const { data } = await clientService.httpAuthenticated.post(
-      url,
-      {
-        requests: [
-          {
-            entityTypes: ['driveItem'],
-            query: { queryString: request.queryString },
-            size: request.size ?? 0,
-            ...(request.from !== undefined && { from: request.from }),
-            ...(request.aggregations?.length && { aggregations: request.aggregations }),
-            ...(request.sortProperties?.length && { sortProperties: request.sortProperties })
-          }
-        ]
-      },
-      { timeout: 30000 }
+    const response = await clientService.graphAuthenticated.search.query(
+      { entityTypes: ['driveItem'], size: 0, ...request },
+      {},
+      { signal: AbortSignal.timeout(30000) }
     )
-    return data?.value?.[0]?.hitsContainers?.[0] ?? {}
+    // one container per queried entity type, so the only one for driveItem
+    return response?.hitsContainers?.[0] ?? {}
   }
 
   function hitToPhoto(hit: SearchHit): Photo | null {
@@ -107,8 +85,7 @@ export function useGraphSearch() {
       iso: resource.photo?.iso,
       width: resource.image?.width,
       height: resource.image?.height,
-      driveId: resource.parentReference?.driveId,
-      parentPath: normalizeParentPath(resource.parentReference?.path),
+      resource: buildSearchResource(hit),
       size: resource.size,
       motionPhoto: resource['@libre.graph.motionPhoto']
     }
@@ -116,12 +93,7 @@ export function useGraphSearch() {
 
   /** fetches a WebDAV preview into the cache, retrying transient failures */
   async function fetchThumbnail(photo: Photo): Promise<void> {
-    const url = urlJoin(
-      configStore.serverUrl,
-      'remote.php/dav/spaces',
-      photo.driveId!,
-      davPath(photo)
-    )
+    const url = urlJoin(configStore.serverUrl, 'remote.php/dav', davPath(photo))
     for (let attempt = 0; attempt < FETCH_RETRIES; attempt++) {
       try {
         const { data } = await clientService.httpAuthenticated.get(url, {
@@ -167,7 +139,7 @@ export function useGraphSearch() {
 
   /** Loads a preview and attaches it as object url; cached and deduplicated. */
   async function attachThumbnail(photo: Photo): Promise<void> {
-    if (!photo.driveId || photo.thumbnailUrl) {
+    if (photo.thumbnailUrl) {
       return
     }
     const cached = thumbnailUrls.get(photo.id)
@@ -190,9 +162,6 @@ export function useGraphSearch() {
 
   /** loads the large lightbox rendition; undefined when no preview exists */
   function loadLightboxImage(photo: Photo): Promise<string | undefined> {
-    if (!photo.driveId) {
-      return Promise.resolve(undefined)
-    }
     const cached = lightboxUrls.get(photo.id)
     if (cached) {
       return Promise.resolve(cached)
@@ -200,12 +169,7 @@ export function useGraphSearch() {
     let load = inflightLightbox.get(photo.id)
     if (!load) {
       load = (async () => {
-        const url = urlJoin(
-          configStore.serverUrl,
-          'remote.php/dav/spaces',
-          photo.driveId!,
-          davPath(photo)
-        )
+        const url = urlJoin(configStore.serverUrl, 'remote.php/dav', davPath(photo))
         try {
           const { data } = await clientService.httpAuthenticated.get(url, {
             params: {
@@ -235,9 +199,6 @@ export function useGraphSearch() {
   /** loads the untouched original file, e.g. to zoom beyond the preview
    * resolution; undefined on failure */
   function loadOriginalImage(photo: Photo): Promise<string | undefined> {
-    if (!photo.driveId) {
-      return Promise.resolve(undefined)
-    }
     const cached = originalUrls.get(photo.id)
     if (cached) {
       return Promise.resolve(cached)
@@ -245,12 +206,7 @@ export function useGraphSearch() {
     let load = inflightOriginals.get(photo.id)
     if (!load) {
       load = (async () => {
-        const url = urlJoin(
-          configStore.serverUrl,
-          'remote.php/dav/spaces',
-          photo.driveId!,
-          davPath(photo)
-        )
+        const url = urlJoin(configStore.serverUrl, 'remote.php/dav', davPath(photo))
         try {
           const { data } = await clientService.httpAuthenticated.get(url, {
             responseType: 'blob',

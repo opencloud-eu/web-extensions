@@ -136,10 +136,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, unref, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { useLightboxZoom } from '../composables/useLightboxZoom'
-import {
-  useLoadingService,
-  useSpacesStore
-} from '@opencloud-eu/web-pkg'
+import { useGetMatchingSpace, useLoadingService } from '@opencloud-eu/web-pkg'
 import { Photo } from '../types'
 import { formatBytes, formatTileTime } from '../helpers'
 import { useGraphSearch } from '../composables/useGraphSearch'
@@ -521,28 +518,18 @@ watch(
 // the embedded clip plays once over the still; the badge switches to
 // looping playback (and pauses a running slideshow while it loops)
 const motionApi = hasMotionPhotoSupport ? useMotionPhoto() : undefined
-const spacesStore = useSpacesStore()
+const { getMatchingSpace } = useGetMatchingSpace()
 const motionPlaying = ref(false)
 const motionLoading = ref(false)
 const motionLoop = ref(false)
 const motionVideoUrl = ref<string | undefined>()
 let motionAbort: AbortController | undefined
 
-function motionResourceFor(p: Photo) {
-  return {
-    id: p.id,
-    fileId: p.id,
-    path: `/${p.parentPath ? `${p.parentPath}/${p.name}` : p.name}`,
-    size: p.size,
-    motionPhoto: p.motionPhoto
-  }
-}
-
 async function playMotion(loop = false) {
   motionLoop.value = loop
   const current = photo
-  const space = spacesStore.spaces.find((s) => s.id === current.driveId)
-  const resource = motionResourceFor(current)
+  const resource = current.resource
+  const space = getMatchingSpace(resource)
   if (!motionApi || !space || !motionApi.canPlay(resource)) {
     return
   }

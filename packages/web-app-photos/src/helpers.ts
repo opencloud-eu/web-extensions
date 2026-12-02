@@ -76,12 +76,6 @@ export function placeholderArtFor(id: string): string {
 }
 
 /** Normalizes a search hit's parentReference.path ("." or "./foo") to a bare relative path */
-export function normalizeParentPath(path?: string): string {
-  if (!path || path === '.' || path === './') {
-    return ''
-  }
-  return path.replace(/^\.\//, '')
-}
 
 import { Photo } from './types'
 

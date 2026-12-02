@@ -47,7 +47,7 @@ export function useMemories() {
         probeMode === 'day' ? dayRange(year, month, now.getDate()) : monthRange(year, month)
       )
       const container = await search({
-        queryString: PHOTO_QUERY,
+        query: { queryString: PHOTO_QUERY },
         size: 0,
         aggregations: [
           { field: 'photo.takenDateTime', bucketDefinition: { sortBy: 'keyAsString', ranges } }
@@ -82,7 +82,9 @@ export function useMemories() {
         const to = bucket.key.slice(11)
         const year = Number(from.slice(0, 4))
         const container = await search({
-          queryString: `${PHOTO_QUERY} AND photo.takenDateTime>=${from} AND photo.takenDateTime<${to}`,
+          query: {
+            queryString: `${PHOTO_QUERY} AND photo.takenDateTime>=${from} AND photo.takenDateTime<${to}`
+          },
           size: Math.min(bucket.count, MEMORY_CANDIDATE_LIMIT)
         })
         const candidates = (container.hits ?? [])
