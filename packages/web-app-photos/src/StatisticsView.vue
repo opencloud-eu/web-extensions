@@ -81,8 +81,8 @@ import { computed, onMounted } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { useRouter } from '@opencloud-eu/web-pkg'
 import { usePhotoLibrary } from './composables/usePhotoLibrary'
-import { formatBytes, formatCount, formatCoordinates, geohashDecode } from './helpers'
-import { placeName } from './places'
+import { formatBytes, formatCount } from './helpers'
+import { placeLabel } from './places'
 import { SearchBucket } from './types'
 import ActivityChart from './components/ActivityChart.vue'
 import BarList from './components/BarList.vue'
@@ -99,23 +99,23 @@ function openMonth(monthKey: string) {
 }
 
 /** opens the timeline narrowed to the photos the bucket counted */
-function openBucket(field: string, bucket: SearchBucket, label: string) {
+function openBucket(field: string, bucket: SearchBucket) {
   router.push({
     name: 'photos-timeline',
-    query: { filter: `${field}:${bucket.aggregationFilterToken}`, filterLabel: label }
+    query: { filter: `${field}:${bucket.aggregationFilterToken}` }
   })
 }
 
 function openCamera(bucket: SearchBucket) {
-  openBucket('photo.cameraModel', bucket, $gettext('Camera: %{ name }', { name: bucket.key }))
+  openBucket('photo.cameraModel', bucket)
 }
 
 function openTag(bucket: SearchBucket) {
-  openBucket('Tags', bucket, $gettext('Tag: %{ name }', { name: bucket.key }))
+  openBucket('@libre.graph.tags', bucket)
 }
 
 function openPlace(bucket: SearchBucket) {
-  openBucket('location', bucket, $gettext('Place: %{ name }', { name: placeLabel(bucket.key) }))
+  openBucket('location', bucket)
 }
 
 const { load, loading, error, stats, cameras, monthly, places, tags, exifFacts } = usePhotoLibrary()
@@ -147,13 +147,4 @@ const libraryFacts = computed(() => {
   }
   return items
 })
-
-function placeLabel(key: string): string {
-  const known = placeName(key)
-  if (known) {
-    return known
-  }
-  const { latitude, longitude } = geohashDecode(key)
-  return `${key} · ${formatCoordinates(latitude, longitude)}`
-}
 </script>

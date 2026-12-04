@@ -11,12 +11,11 @@
         v-if="filter"
         type="button"
         class="ext:flex ext:cursor-pointer ext:items-center ext:gap-1.5 ext:rounded-full ext:border-0 ext:bg-role-secondary-container ext:px-3 ext:py-1 ext:text-xs ext:text-role-on-secondary-container ext:hover:opacity-80"
-        :class="{ 'ext:font-mono': !filterLabel }"
         :aria-label="$gettext('Remove filter')"
         :title="$gettext('Remove filter')"
         @click="clearFilter"
       >
-        {{ filterLabel || filter }}
+        {{ filterLabel }}
         <oc-icon name="close" size="small" fill-type="line" />
       </button>
     </header>
@@ -48,27 +47,43 @@ import { useGettext } from 'vue3-gettext'
 import { queryItemAsString, useRouteQuery, useRouter } from '@opencloud-eu/web-pkg'
 import { formatCount } from './helpers'
 import { Photo } from './types'
+import { placeLabel } from './places'
+import { useFilterBucket } from './composables/useFilterBucket'
 import { useMemories } from './composables/useMemories'
 import MemoryStrip from './components/MemoryStrip.vue'
 import PhotosBreadcrumb from './components/PhotosBreadcrumb.vue'
 import PhotoTimeline from './components/PhotoTimeline.vue'
 
-const { $ngettext, current: currentLanguage } = useGettext()
+const { $gettext, $ngettext, current: currentLanguage } = useGettext()
 const router = useRouter()
 
 // a drilldown from the statistics page: the aggregation filter of the picked
-// bucket (`{field}:{aggregationFilterToken}`) and what to call it. The token
-// is opaque, so a link without the label shows the raw filter (in mono).
+// bucket (`{field}:{aggregationFilterToken}`). Its name is not part of the
+// link, it is looked up from the bucket the server returns for the filter.
 const filterQuery = useRouteQuery('filter')
-const filterLabelQuery = useRouteQuery('filterLabel')
 const filter = computed(() => queryItemAsString(unref(filterQuery)) ?? '')
-const filterLabel = computed(() => queryItemAsString(unref(filterLabelQuery)) ?? '')
 const aggregationFilters = computed(() => (unref(filter) ? [unref(filter)] : []))
+const { filterBucket } = useFilterBucket(() => unref(filter))
+
+const filterLabel = computed(() => {
+  const resolved = unref(filterBucket)
+  if (!resolved) {
+    return $gettext('Filtered')
+  }
+  const name = resolved.bucket.key
+  switch (resolved.field) {
+    case 'photo.cameraModel':
+      return $gettext('Camera: %{ name }', { name })
+    case '@libre.graph.tags':
+      return $gettext('Tag: %{ name }', { name })
+    default:
+      return $gettext('Place: %{ name }', { name: placeLabel(name) })
+  }
+})
 
 function clearFilter() {
   const rest = { ...unref(router.currentRoute).query }
   delete rest.filter
-  delete rest.filterLabel
   router.replace({ query: rest })
 }
 

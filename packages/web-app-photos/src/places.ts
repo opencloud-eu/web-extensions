@@ -1,3 +1,5 @@
+import { formatCoordinates, geohashDecode } from './helpers'
+
 /**
  * Demo shortcut: hardcoded place names for the geohash-4 cells present in the
  * demo photo library, resolved once via Nominatim reverse geocoding of the
@@ -34,4 +36,14 @@ const KNOWN_PLACES: Record<string, string> = {
 
 export function placeName(geohash: string): string | undefined {
   return KNOWN_PLACES[geohash]
+}
+
+/** the name of a geohash cell, or the cell with its coordinates when the list does not know it */
+export function placeLabel(geohash: string): string {
+  const known = placeName(geohash)
+  if (known) {
+    return known
+  }
+  const { latitude, longitude } = geohashDecode(geohash)
+  return `${geohash} · ${formatCoordinates(latitude, longitude)}`
 }
