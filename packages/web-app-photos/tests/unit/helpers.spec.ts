@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   countsByRange,
   dayRange,
+  displaySize,
   formatBytes,
   formatCoordinates,
   formatTileTime,
@@ -241,5 +242,21 @@ describe('termsTokenKey', () => {
     'range(2023-01-01T00:00:00Z, 2024-01-01T00:00:00Z)'
   ])('is undefined for %s', (token) => {
     expect(termsTokenKey(token)).toBeUndefined()
+  })
+})
+
+describe('displaySize', () => {
+  it('keeps the stored size of an upright photo', () => {
+    expect(displaySize(4032, 3024, 1)).toEqual({ width: 4032, height: 3024 })
+    expect(displaySize(4032, 3024, 3)).toEqual({ width: 4032, height: 3024 })
+    expect(displaySize(4032, 3024)).toEqual({ width: 4032, height: 3024 })
+  })
+
+  it.each([5, 6, 7, 8])('swaps the sides for orientation %i', (orientation) => {
+    expect(displaySize(2304, 9728, orientation)).toEqual({ width: 9728, height: 2304 })
+  })
+
+  it('has no size without one', () => {
+    expect(displaySize(undefined, undefined, 8)).toEqual({ width: undefined, height: undefined })
   })
 })

@@ -1,5 +1,6 @@
 import { useClientService, useConfigStore } from '@opencloud-eu/web-pkg'
 import { buildSearchResource, urlJoin } from '@opencloud-eu/web-client'
+import { displaySize } from '../helpers'
 import { Photo, SearchHit, SearchHitsContainer, SearchRequest } from '../types'
 
 /** a search request of the spec, always over driveItems */
@@ -81,8 +82,7 @@ export function useGraphSearch() {
       cameraModel: resource.photo?.cameraModel,
       fNumber: resource.photo?.fNumber,
       iso: resource.photo?.iso,
-      width: resource.image?.width,
-      height: resource.image?.height,
+      ...displaySize(resource.image?.width, resource.image?.height, resource.photo?.orientation),
       resource: buildSearchResource(hit),
       size: resource.size,
       motionPhoto: resource['@libre.graph.motionPhoto']

@@ -87,6 +87,19 @@ export function termsTokenKey(token: string): string | undefined {
   }
 }
 
+/**
+ * The size a photo is shown in. The image facet carries the size the pixels
+ * are stored in, and the EXIF orientations 5 to 8 turn them by a quarter, so
+ * a panorama shot upright is stored tall and shown wide.
+ */
+export function displaySize(
+  width?: number,
+  height?: number,
+  orientation?: number
+): { width?: number; height?: number } {
+  return orientation >= 5 && orientation <= 8 ? { width: height, height: width } : { width, height }
+}
+
 export function formatCount(value: number, language: string): string {
   return new Intl.NumberFormat(language).format(value)
 }
