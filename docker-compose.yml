@@ -29,6 +29,8 @@ services:
       SEARCH_EXTRACTOR_TYPE: 'tika'
       SEARCH_EXTRACTOR_TIKA_TIKA_URL: 'http://host.docker.internal:9998'
       SEARCH_EXTRACTOR_CS3SOURCE_INSECURE: 'true'
+      # the built-in thumbnail generator reads fewer files than a real imagor
+      WEBDAV_THUMBNAILS_GENERATOR_URL: 'http://imagor:8000'
     labels:
       traefik.enable: true
       traefik.http.routers.opencloud.tls: true
@@ -67,6 +69,8 @@ services:
       # the search service gives up when Tika does not answer at startup
       tika-service:
         condition: service_completed_successfully
+      imagor:
+        condition: service_started
 
   yjs:
     image: opencloudeu/yjs:1.1.1@sha256:370ea8387e7896470b0c52d38769359ad5772d79a403d1bb5eb6d047b0789b35
@@ -103,6 +107,15 @@ services:
       traefik.http.routers.companion.rule: Host(`host.docker.internal`) && PathPrefix(`/companion`)
       traefik.http.routers.companion.entrypoints: opencloud
       traefik.http.services.companion.loadbalancer.server.port: 3020
+
+  imagor:
+    image: shumc/imagor:1.10.6@sha256:a0d9b19ad001212f46421a16b5e17a29525de2735c7b58bbcdace0ac9131142e
+    environment:
+      PORT: 8000
+      # only reachable inside the compose network, like the built-in generator
+      IMAGOR_UNSAFE: 1
+      UPLOAD_LOADER_ENABLE: 1
+    restart: unless-stopped
 
   tika-service:
     image: dadarek/wait-for-dependencies:0.2@sha256:b38e28108dee0aad90984e176adcc014dbf31b528602640f6c9a280cdc7ce2f0
