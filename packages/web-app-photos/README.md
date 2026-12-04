@@ -13,13 +13,9 @@ The timeline is the entry point of the app. It lists the whole library by month 
 
 ## Statistics
 
-The statistics page summarizes the library: photos over time, cameras, places, tags and how the photos were shot. A click on a month, a camera, a place or a tag opens the timeline narrowed to those photos.
+The statistics page summarizes the library: photos over time, cameras, tags and how the photos were shot. A click on a month, a camera or a tag opens the timeline narrowed to those photos.
 
 ## Requirements
 
 - The Graph Search API with aggregations.
-- The [Tika extractor](https://docs.opencloud.eu/docs/dev/server/services/search/information#tika) in the search service, it extracts the EXIF data (taken date, camera, location) the app builds on. Photos without a taken date do not show up in the timeline.
-
-## Known limitations
-
-- Places are named from a short built-in list, any other place shows its coordinates.
+- The [Tika extractor](https://docs.opencloud.eu/docs/dev/server/services/search/information#tika) in the search service, it extracts the EXIF data (taken date, camera) the app builds on. Photos without a taken date do not show up in the timeline.

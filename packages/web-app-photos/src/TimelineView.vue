@@ -47,7 +47,6 @@ import { useGettext } from 'vue3-gettext'
 import { queryItemAsString, useRouteQuery, useRouter } from '@opencloud-eu/web-pkg'
 import { formatCount, termsTokenKey } from './helpers'
 import { Photo } from './types'
-import { placeLabel } from './places'
 import { useMemories } from './composables/useMemories'
 import MemoryStrip from './components/MemoryStrip.vue'
 import PhotosBreadcrumb from './components/PhotosBreadcrumb.vue'
@@ -76,8 +75,6 @@ const filterLabel = computed(() => {
       return $gettext('Camera: %{ name }', { name })
     case '@libre.graph.tags':
       return $gettext('Tag: %{ name }', { name })
-    case 'location':
-      return $gettext('Place: %{ name }', { name: placeLabel(name) })
     default:
       return $gettext('Filtered')
   }

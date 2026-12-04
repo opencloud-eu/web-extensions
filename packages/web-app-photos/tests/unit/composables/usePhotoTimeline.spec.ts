@@ -109,7 +109,7 @@ describe('usePhotoTimeline', () => {
 
     it('sends the aggregation filters of a drilldown with every request', async () => {
       search.mockImplementation((request) => Promise.resolve(answerSkeleton(request)))
-      const filters = ['location:"ǂǂ75316863"']
+      const filters = ['photo.cameraModel:"ǂǂ506978656c203461"']
       const { load } = usePhotoTimeline(
         () => 'mediatype:image',
         () => filters

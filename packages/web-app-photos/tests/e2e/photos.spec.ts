@@ -46,7 +46,6 @@ test('statistics summarize the library', async () => {
   await expect(userPage.getByText('The photo library could not be loaded.')).toBeHidden()
   await expect(userPage.getByRole('img', { name: 'Photos taken per month' })).toBeVisible()
   await expect(userPage.getByRole('button', { name: 'Pixel 4a' })).toBeVisible()
-  await expect(userPage.getByText('No photos with location data yet.')).toBeHidden()
   await expect(userPage.getByText('No camera metadata yet.')).toBeHidden()
 })
 

@@ -47,7 +47,6 @@ export function usePhotoLibrary() {
   const stats = ref<LibraryStats | null>(null)
   const cameras = ref<SearchAggregation | null>(null)
   const monthly = ref<SearchAggregation | null>(null)
-  const places = ref<SearchAggregation | null>(null)
   const tags = ref<SearchAggregation | null>(null)
   const exifFacts = ref<ExifFact[]>([])
 
@@ -62,7 +61,6 @@ export function usePhotoLibrary() {
       size: 7,
       bucketDefinition: { sortBy: 'count', isDescending: true }
     },
-    { field: 'location', size: 500, '@libre.graph.geohashDefinition': { precision: 4 } },
     { field: 'size', '@libre.graph.metricDefinition': { kind: 'sum' } },
     { field: 'photo.focalLength', '@libre.graph.metricDefinition': { kind: 'avg' } },
     { field: 'photo.fNumber', '@libre.graph.metricDefinition': { kind: 'avg' } },
@@ -88,15 +86,10 @@ export function usePhotoLibrary() {
       aggregations: overviewAggregations
     })
     const cameraAgg = findAggregation(container, 'photo.cameraModel')
-    const placesAgg = findAggregation(container, 'location')
 
     cameras.value = {
       field: 'photo.cameraModel',
       buckets: foldOther(cameraAgg?.buckets ?? [], 5)
-    }
-    places.value = {
-      field: 'location',
-      buckets: (placesAgg?.buckets ?? []).slice(0, 7)
     }
     tags.value = findAggregation(container, '@libre.graph.tags') ?? null
 
@@ -122,7 +115,6 @@ export function usePhotoLibrary() {
       totalPhotos: container.total ?? 0,
       totalBytes: findAggregation(container, 'size', 'sum')?.['@libre.graph.metric']?.value,
       cameraCount: cameraAgg?.buckets?.length,
-      placeCount: placesAgg?.buckets?.length,
       videoCount: videos.total
     }
   }
@@ -173,7 +165,6 @@ export function usePhotoLibrary() {
     stats,
     cameras,
     monthly,
-    places,
     tags,
     exifFacts
   }

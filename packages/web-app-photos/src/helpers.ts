@@ -241,35 +241,3 @@ export function formatTileTime(iso: string, language: string): string {
   }
   return label
 }
-
-const GEOHASH_BASE32 = '0123456789bcdefghjkmnpqrstuvwxyz'
-
-/** Decodes a geohash cell to its center coordinates */
-export function geohashDecode(hash: string): { latitude: number; longitude: number } {
-  let even = true
-  const lat: [number, number] = [-90, 90]
-  const lon: [number, number] = [-180, 180]
-  for (const char of hash.toLowerCase()) {
-    const index = GEOHASH_BASE32.indexOf(char)
-    if (index < 0) {
-      break
-    }
-    for (let bit = 4; bit >= 0; bit--) {
-      const range = even ? lon : lat
-      const mid = (range[0] + range[1]) / 2
-      if ((index >> bit) & 1) {
-        range[0] = mid
-      } else {
-        range[1] = mid
-      }
-      even = !even
-    }
-  }
-  return { latitude: (lat[0] + lat[1]) / 2, longitude: (lon[0] + lon[1]) / 2 }
-}
-
-export function formatCoordinates(latitude: number, longitude: number): string {
-  const ns = latitude >= 0 ? 'N' : 'S'
-  const ew = longitude >= 0 ? 'E' : 'W'
-  return `${Math.abs(latitude).toFixed(2)}° ${ns}, ${Math.abs(longitude).toFixed(2)}° ${ew}`
-}

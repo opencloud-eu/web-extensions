@@ -44,19 +44,6 @@
             </p>
           </section-card>
 
-          <section-card :title="$gettext('Places')">
-            <bar-list
-              v-if="places?.buckets?.length"
-              :aggregation="places"
-              :format-key="placeLabel"
-              selectable
-              @select="openPlace"
-            />
-            <p v-else class="ext:m-0 ext:text-sm ext:text-role-on-surface-variant">
-              {{ $gettext('No photos with location data yet.') }}
-            </p>
-          </section-card>
-
           <section-card :title="$gettext('Tags')">
             <tag-chips v-if="tags?.buckets?.length" :aggregation="tags" @select="openTag" />
             <p v-else class="ext:m-0 ext:text-sm ext:text-role-on-surface-variant">
@@ -82,7 +69,6 @@ import { useGettext } from 'vue3-gettext'
 import { useRouter } from '@opencloud-eu/web-pkg'
 import { usePhotoLibrary } from './composables/usePhotoLibrary'
 import { formatBytes, formatCount } from './helpers'
-import { placeLabel } from './places'
 import { SearchBucket } from './types'
 import ActivityChart from './components/ActivityChart.vue'
 import BarList from './components/BarList.vue'
@@ -114,11 +100,7 @@ function openTag(bucket: SearchBucket) {
   openBucket('@libre.graph.tags', bucket)
 }
 
-function openPlace(bucket: SearchBucket) {
-  openBucket('location', bucket)
-}
-
-const { load, loading, error, stats, cameras, monthly, places, tags, exifFacts } = usePhotoLibrary()
+const { load, loading, error, stats, cameras, monthly, tags, exifFacts } = usePhotoLibrary()
 
 onMounted(() => {
   load()
@@ -138,9 +120,6 @@ const libraryFacts = computed(() => {
   }
   if (s.cameraCount) {
     items.push({ value: formatCount(s.cameraCount, language), label: $gettext('cameras') })
-  }
-  if (s.placeCount) {
-    items.push({ value: formatCount(s.placeCount, language), label: $gettext('places') })
   }
   if (s.videoCount) {
     items.push({ value: formatCount(s.videoCount, language), label: $gettext('videos') })

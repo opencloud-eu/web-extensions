@@ -45,6 +45,5 @@ export interface LibraryStats {
   totalPhotos: number
   totalBytes?: number
   cameraCount?: number
-  placeCount?: number
   videoCount?: number
 }

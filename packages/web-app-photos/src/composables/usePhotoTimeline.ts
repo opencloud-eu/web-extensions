@@ -19,7 +19,7 @@ export interface TimelineSection {
  * Skeleton-load per date histogram, viewport-fill per range query: one
  * mechanic for the timeline and the album view, only the query scope differs.
  * The aggregation filters narrow every request to the buckets a drilldown
- * picked, e.g. a camera or a place of the statistics page.
+ * picked, e.g. a camera or a tag of the statistics page.
  */
 export function usePhotoTimeline(baseQuery: () => string, aggregationFilters?: () => string[]) {
   const { search, hitToPhoto, attachThumbnail } = useGraphSearch()
