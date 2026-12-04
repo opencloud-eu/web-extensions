@@ -6,12 +6,11 @@ import { Photo, SearchHit, SearchHitsContainer, SearchRequest } from '../types'
 export type PhotoSearchRequest = Omit<SearchRequest, 'entityTypes'>
 
 /**
- * MUST be a preset from the server's THUMBNAILS_RESOLUTIONS, anything else is
- * silently rounded UP to the next preset. 2048x512 is our addition to the
- * preset list (oc-dev.override.yml): with processor=fit that means "height
- * 512, width follows the aspect ratio".
+ * The tiles sit in rows of a constant height, so only the height is asked
+ * for: with processor=fit the width follows the aspect ratio. The server
+ * rounds each axis up to its ladder of edge lengths (WEBDAV_THUMBNAILS_RESOLUTIONS),
+ * 512 is one of the default rungs.
  */
-const THUMBNAIL_WIDTH = 2048
 const THUMBNAIL_HEIGHT = 512
 /** cap for viewport-driven fetches; without it a fast scroll fires hundreds
  * of parallel requests that starve the tiles the user actually looks at */
@@ -19,10 +18,9 @@ const MAX_PRIORITY_LOADS = 8
 const FETCH_RETRIES = 3
 const RETRY_DELAYS_MS = [500, 2000]
 
-/** lightbox images use the 1920x1080 preset, the largest one the thumbnailer
- * ships out of the box; processor=fit keeps the aspect ratio */
-const LIGHTBOX_WIDTH = 1920
-const LIGHTBOX_HEIGHT = 1080
+/** the longer edge of a lightbox image, the top rung of the default ladder;
+ * zooming further loads the original */
+const LIGHTBOX_EDGE = 2048
 
 // module level: previews stay cached for the whole session
 const thumbnailUrls = new Map<string, string>()
@@ -98,13 +96,7 @@ export function useGraphSearch() {
       try {
         const { data } = await clientService.httpAuthenticated.get(url, {
           // processor=fit preserves the aspect ratio, the default crops
-          params: {
-            preview: 1,
-            x: THUMBNAIL_WIDTH,
-            y: THUMBNAIL_HEIGHT,
-            scalingup: 0,
-            processor: 'fit'
-          },
+          params: { preview: 1, y: THUMBNAIL_HEIGHT, processor: 'fit' },
           responseType: 'blob',
           // a hung request would occupy its scheduler slot forever
           timeout: 15000
@@ -172,13 +164,7 @@ export function useGraphSearch() {
         const url = urlJoin(configStore.serverUrl, 'remote.php/dav', davPath(photo))
         try {
           const { data } = await clientService.httpAuthenticated.get(url, {
-            params: {
-              preview: 1,
-              x: LIGHTBOX_WIDTH,
-              y: LIGHTBOX_HEIGHT,
-              scalingup: 0,
-              processor: 'fit'
-            },
+            params: { preview: 1, x: LIGHTBOX_EDGE, y: LIGHTBOX_EDGE, processor: 'fit' },
             responseType: 'blob',
             timeout: 30000
           })
