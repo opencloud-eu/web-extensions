@@ -145,10 +145,23 @@ describe('countsByRange', () => {
 
   it('assigns the buckets to their ranges, in the order of the ranges', () => {
     const buckets = [
-      { key: '2026-03-01T00:00:00Z..2026-04-01T00:00:00Z', count: 3 },
-      { key: '2026-01-01T00:00:00Z..2026-02-01T00:00:00Z', count: 1 }
+      {
+        key: 'opaque-march',
+        count: 3,
+        aggregationFilterToken: 'range(2026-03-01T00:00:00Z, 2026-04-01T00:00:00Z)'
+      },
+      {
+        key: 'opaque-january',
+        count: 1,
+        aggregationFilterToken: 'range(2026-01-01T00:00:00Z, 2026-02-01T00:00:00Z)'
+      }
     ]
     expect(countsByRange(ranges, buckets).map((c) => c.count)).toEqual([1, 0, 3])
+  })
+
+  it('does not go by the key of a bucket', () => {
+    const buckets = [{ key: '2026-01-01T00:00:00Z..2026-02-01T00:00:00Z', count: 1 }]
+    expect(countsByRange(ranges, buckets).map((c) => c.count)).toEqual([0, 0, 0])
   })
 
   it('counts 0 for every range without buckets', () => {

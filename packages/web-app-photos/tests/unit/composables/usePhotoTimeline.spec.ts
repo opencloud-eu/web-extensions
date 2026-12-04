@@ -24,7 +24,11 @@ function hit(id: string, takenDateTime: string): SearchHit {
 }
 
 function bucket(range: { from: string; to: string }, count: number) {
-  return { key: `${range.from}..${range.to}`, count }
+  return {
+    key: `bucket of ${range.from}`,
+    count,
+    aggregationFilterToken: `range(${range.from}, ${range.to})`
+  }
 }
 
 function isAggregation(request: PhotoSearchRequest): boolean {
