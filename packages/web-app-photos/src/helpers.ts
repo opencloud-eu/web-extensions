@@ -44,9 +44,14 @@ export interface RangeCount {
 }
 
 /**
- * The counts of a range aggregation in the order of the requested ranges.
- * The server keys the bucket of a range "from..to" and leaves out ranges
- * without a match, those count 0 here.
+ * The counts of a range aggregation in the order of the requested ranges, a
+ * range without a bucket counts 0.
+ *
+ * HACK: a bucket does not say which range it counted, so this rebuilds the
+ * key the server gives it, "from..to". That format is an implementation
+ * detail of the server and not part of the spec, bucket keys are meant to be
+ * opaque. This is the only place that knows the format. It needs a proper
+ * solution, e.g. a bucket that echoes its range.
  */
 export function countsByRange(ranges: DateRange[], buckets: SearchBucket[] = []): RangeCount[] {
   const counts = new Map(buckets.map((b) => [b.key, b.count] as const))
