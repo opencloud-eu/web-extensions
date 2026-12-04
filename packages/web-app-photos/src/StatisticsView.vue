@@ -44,6 +44,34 @@
             </p>
           </section-card>
 
+          <section-card :title="$gettext('Through the year')">
+            <div class="ext:mb-3 ext:flex ext:items-center ext:gap-2">
+              <oc-button
+                appearance="raw"
+                :aria-label="$gettext('Previous year')"
+                :disabled="!hasPreviousYear"
+                @click="showYear(calendarYear - 1)"
+              >
+                <oc-icon name="arrow-left-s" fill-type="line" />
+              </oc-button>
+              <span class="ext:font-semibold ext:tabular-nums" data-testid="calendar-year">{{
+                calendarYear
+              }}</span>
+              <oc-button
+                appearance="raw"
+                :aria-label="$gettext('Next year')"
+                :disabled="!hasNextYear"
+                @click="showYear(calendarYear + 1)"
+              >
+                <oc-icon name="arrow-right-s" fill-type="line" />
+              </oc-button>
+              <span class="ext:text-sm ext:text-role-on-surface-variant">{{
+                calendarTotalLabel
+              }}</span>
+            </div>
+            <calendar-heatmap :days="calendarDays" @select="openDay" />
+          </section-card>
+
           <section-card :title="$gettext('Tags')">
             <tag-chips v-if="tags?.buckets?.length" :aggregation="tags" @select="openTag" />
             <p v-else class="ext:m-0 ext:text-sm ext:text-role-on-surface-variant">
@@ -64,20 +92,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, unref } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { useRouter } from '@opencloud-eu/web-pkg'
+import { usePhotoCalendar } from './composables/usePhotoCalendar'
 import { usePhotoLibrary } from './composables/usePhotoLibrary'
 import { formatBytes, formatCount } from './helpers'
 import { SearchBucket } from './types'
 import ActivityChart from './components/ActivityChart.vue'
 import BarList from './components/BarList.vue'
+import CalendarHeatmap from './components/CalendarHeatmap.vue'
 import ExifFacts from './components/ExifFacts.vue'
 import PhotosBreadcrumb from './components/PhotosBreadcrumb.vue'
 import SectionCard from './components/SectionCard.vue'
 import TagChips from './components/TagChips.vue'
 
-const { $gettext, current: currentLanguage } = useGettext()
+const { $gettext, $ngettext, current: currentLanguage } = useGettext()
 const router = useRouter()
 
 function openMonth(monthKey: string) {
@@ -100,10 +130,31 @@ function openTag(bucket: SearchBucket) {
   openBucket('@libre.graph.tags', bucket)
 }
 
-const { load, loading, error, stats, cameras, monthly, tags, exifFacts } = usePhotoLibrary()
+const { load, loading, error, stats, cameras, monthly, years, tags, exifFacts } = usePhotoLibrary()
 
-onMounted(() => {
-  load()
+const { year: calendarYear, days: calendarDays, show: showYear } = usePhotoCalendar()
+
+const hasPreviousYear = computed(() => unref(years).some((y) => y < unref(calendarYear)))
+const hasNextYear = computed(() => unref(years).some((y) => y > unref(calendarYear)))
+
+const calendarTotalLabel = computed(() => {
+  const total = unref(calendarDays).reduce((sum, day) => sum + day.count, 0)
+  return $ngettext('%{ n } photo', '%{ n } photos', total, {
+    n: formatCount(total, currentLanguage)
+  })
+})
+
+function openDay(day: string) {
+  router.push({ name: 'photos-timeline', query: { date: day } })
+}
+
+onMounted(async () => {
+  await load()
+  // the calendar opens on the year of the newest photo
+  const newest = unref(years).at(-1)
+  if (newest !== undefined) {
+    showYear(newest)
+  }
 })
 
 const libraryFacts = computed(() => {

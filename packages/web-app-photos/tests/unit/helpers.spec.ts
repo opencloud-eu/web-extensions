@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import {
   countsByRange,
   dayRange,
+  dayRangesOfYear,
   displaySize,
   formatBytes,
   formatTileTime,
   groupPhotosByDay,
+  heatLevel,
   hashString,
   monthLabel,
   monthRangesBetween,
@@ -233,5 +235,42 @@ describe('displaySize', () => {
 
   it('has no size without one', () => {
     expect(displaySize(undefined, undefined, 8)).toEqual({ width: undefined, height: undefined })
+  })
+})
+
+describe('dayRangesOfYear', () => {
+  it('lists every day of a year', () => {
+    const ranges = dayRangesOfYear(2023)
+    expect(ranges).toHaveLength(365)
+    expect(ranges[0]).toEqual({ from: '2023-01-01T00:00:00Z', to: '2023-01-02T00:00:00Z' })
+    expect(ranges[364]).toEqual({ from: '2023-12-31T00:00:00Z', to: '2024-01-01T00:00:00Z' })
+  })
+
+  it('has the leap day', () => {
+    const ranges = dayRangesOfYear(2020)
+    expect(ranges).toHaveLength(366)
+    expect(ranges[59].from).toBe('2020-02-29T00:00:00Z')
+  })
+})
+
+describe('heatLevel', () => {
+  it('is 0 without photos', () => {
+    expect(heatLevel(0, 100)).toBe(0)
+    expect(heatLevel(0, 0)).toBe(0)
+  })
+
+  it('shows a single photo next to a day with hundreds', () => {
+    expect(heatLevel(1, 500)).toBe(1)
+  })
+
+  it('is 4 for the maximum', () => {
+    expect(heatLevel(100, 100)).toBe(4)
+    expect(heatLevel(1, 1)).toBe(4)
+  })
+
+  it('grows with the count', () => {
+    const levels = [1, 10, 30, 60, 100].map((count) => heatLevel(count, 100))
+    expect(levels).toEqual([...levels].sort((a, b) => a - b))
+    expect(levels).toEqual([1, 2, 3, 4, 4])
   })
 })

@@ -47,6 +47,26 @@ export function monthRangesBetween(first: string, last: string): DateRange[] {
   return Array.from({ length: Math.max(count, 0) }, (_, i) => monthRange(firstYear, firstMonth + i))
 }
 
+/** every day of a year */
+export function dayRangesOfYear(year: number): DateRange[] {
+  const ranges = []
+  for (let day = new Date(Date.UTC(year, 0, 1)); day.getUTCFullYear() === year;) {
+    const next = new Date(day.getTime() + 24 * 60 * 60 * 1000)
+    ranges.push({ from: midnight(day), to: midnight(next) })
+    day = next
+  }
+  return ranges
+}
+
+/**
+ * How strongly a count shows in a heatmap: 0 for none, 1 to 4 for the share
+ * of the maximum. The square root keeps a few ordinary days visible next to
+ * one day with hundreds of photos.
+ */
+export function heatLevel(count: number, max: number): number {
+  return count > 0 && max > 0 ? Math.max(1, Math.ceil(Math.sqrt(count / max) * 4)) : 0
+}
+
 export interface RangeCount {
   range: DateRange
   count: number

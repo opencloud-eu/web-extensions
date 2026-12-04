@@ -48,6 +48,8 @@ export function usePhotoLibrary() {
   const cameras = ref<SearchAggregation | null>(null)
   const monthly = ref<SearchAggregation | null>(null)
   const tags = ref<SearchAggregation | null>(null)
+  /** the years from the oldest to the newest photo */
+  const years = ref<number[]>([])
   const exifFacts = ref<ExifFact[]>([])
 
   const overviewAggregations: AggregationOption[] = [
@@ -124,8 +126,12 @@ export function usePhotoLibrary() {
     const [oldest, newest] = await Promise.all([takenDateTimeEdge(false), takenDateTimeEdge(true)])
     if (!oldest || !newest) {
       monthly.value = null
+      years.value = []
       return
     }
+    const firstYear = Number(oldest.slice(0, 4))
+    const lastYear = Number(newest.slice(0, 4))
+    years.value = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
     const ranges = monthRangesBetween(oldest, newest)
     const container = await search({
       query: { queryString: PHOTO_QUERY },
@@ -165,6 +171,7 @@ export function usePhotoLibrary() {
     stats,
     cameras,
     monthly,
+    years,
     tags,
     exifFacts
   }

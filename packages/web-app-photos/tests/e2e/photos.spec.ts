@@ -75,3 +75,15 @@ test('the name of a filter cannot be set through the link', async () => {
   await expect(chip).toContainText('Camera: Pixel 4a')
   await expect(userPage.getByText('made-up')).toBeHidden()
 })
+
+test('the calendar of the statistics jumps to a day in the timeline', async () => {
+  await userPage.goto('/photos/statistics')
+
+  // the calendar opens on the year of the newest photo
+  await expect(userPage.getByTestId('calendar-year')).toHaveText('2023')
+  await expect(userPage.getByRole('button', { name: 'Next year' })).toBeDisabled()
+
+  await userPage.getByRole('button', { name: /August 20, 2023/ }).click()
+  await expect(userPage).toHaveURL(/\/photos\/timeline\?.*date=2023-08-20/)
+  await expect(userPage.getByRole('button', { name: PHOTO })).toBeVisible()
+})
