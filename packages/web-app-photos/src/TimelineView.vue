@@ -45,10 +45,9 @@
 import { computed, onMounted, ref, unref } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { queryItemAsString, useRouteQuery, useRouter } from '@opencloud-eu/web-pkg'
-import { formatCount } from './helpers'
+import { formatCount, termsTokenKey } from './helpers'
 import { Photo } from './types'
 import { placeLabel } from './places'
-import { useFilterBucket } from './composables/useFilterBucket'
 import { useMemories } from './composables/useMemories'
 import MemoryStrip from './components/MemoryStrip.vue'
 import PhotosBreadcrumb from './components/PhotosBreadcrumb.vue'
@@ -59,25 +58,28 @@ const router = useRouter()
 
 // a drilldown from the statistics page: the aggregation filter of the picked
 // bucket (`{field}:{aggregationFilterToken}`). Its name is not part of the
-// link, it is looked up from the bucket the server returns for the filter.
+// link: it is read from the token, which stands for exactly the key the
+// filter matches, so the name cannot differ from what the photos are.
 const filterQuery = useRouteQuery('filter')
 const filter = computed(() => queryItemAsString(unref(filterQuery)) ?? '')
 const aggregationFilters = computed(() => (unref(filter) ? [unref(filter)] : []))
-const { filterBucket } = useFilterBucket(() => unref(filter))
 
 const filterLabel = computed(() => {
-  const resolved = unref(filterBucket)
-  if (!resolved) {
+  const separator = unref(filter).indexOf(':')
+  const field = unref(filter).slice(0, separator)
+  const name = termsTokenKey(unref(filter).slice(separator + 1))
+  if (name === undefined) {
     return $gettext('Filtered')
   }
-  const name = resolved.bucket.key
-  switch (resolved.field) {
+  switch (field) {
     case 'photo.cameraModel':
       return $gettext('Camera: %{ name }', { name })
     case '@libre.graph.tags':
       return $gettext('Tag: %{ name }', { name })
-    default:
+    case 'location':
       return $gettext('Place: %{ name }', { name: placeLabel(name) })
+    default:
+      return $gettext('Filtered')
   }
 })
 

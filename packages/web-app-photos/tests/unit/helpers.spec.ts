@@ -10,6 +10,7 @@ import {
   hashString,
   monthLabel,
   monthRangesBetween,
+  termsTokenKey,
   monthRange,
   sortedMonthBuckets,
   wallClock,
@@ -217,5 +218,28 @@ describe('monthRangesBetween', () => {
 
   it('is a single month when both dates are in it', () => {
     expect(monthRangesBetween('2023-08-01T00:00:00Z', '2023-08-20T16:36:58Z')).toHaveLength(1)
+  })
+})
+
+describe('termsTokenKey', () => {
+  it('reads the key of a terms token', () => {
+    expect(termsTokenKey('"ǂǂ506978656c203461"')).toBe('Pixel 4a')
+    expect(termsTokenKey('"ǂǂ75307765"')).toBe('u0we')
+  })
+
+  it('reads a key with multi-byte characters', () => {
+    expect(termsTokenKey('"ǂǂ4dc3bc6e6368656e"')).toBe('München')
+  })
+
+  it.each([
+    'Pixel 4a',
+    '"Pixel 4a"',
+    '"ǂǂ"',
+    '"ǂǂ5"',
+    '"ǂǂ5G"',
+    '"ǂǂff"',
+    'range(2023-01-01T00:00:00Z, 2024-01-01T00:00:00Z)'
+  ])('is undefined for %s', (token) => {
+    expect(termsTokenKey(token)).toBeUndefined()
   })
 })

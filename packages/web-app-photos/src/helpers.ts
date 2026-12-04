@@ -69,6 +69,24 @@ export function countsByRange(ranges: DateRange[], buckets: SearchBucket[] = [])
   }))
 }
 
+/**
+ * The key of the bucket a terms aggregationFilterToken stands for. The spec
+ * defines the token as the key in lowercase hex of its UTF-8 bytes, behind
+ * `ǂǂ` and in double quotes. undefined for anything else.
+ */
+export function termsTokenKey(token: string): string | undefined {
+  const hex = /^"ǂǂ((?:[0-9a-f]{2})+)"$/.exec(token)?.[1]
+  if (!hex) {
+    return undefined
+  }
+  const bytes = Uint8Array.from(hex.match(/../g), (byte) => parseInt(byte, 16))
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  } catch {
+    return undefined
+  }
+}
+
 export function formatCount(value: number, language: string): string {
   return new Intl.NumberFormat(language).format(value)
 }

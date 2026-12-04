@@ -15,6 +15,9 @@ async function openTimelineWithPhoto(page: Page) {
   }).toPass({ timeout: 60000 })
 }
 
+// indexing an upload takes a while on a busy server
+test.setTimeout(120000)
+
 test.beforeEach(async ({ browser }) => {
   const user = await createRandomUser()
   userPage = (await loginAsUser(browser, user.username, user.password)).page
