@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { AggregationOption, Photo } from '../types'
-import { monthRange } from '../helpers'
+import { countsByRange, DateRange, monthRange, yearRange } from '../helpers'
 import { useGraphSearch } from './useGraphSearch'
 
 /** the graph endpoint clamps page sizes to 500 */
@@ -30,7 +30,8 @@ export function usePhotoTimeline(baseQuery: () => string) {
   let loadGeneration = 0
   const total = computed(() => sections.value.reduce((sum, s) => sum + s.count, 0))
 
-  async function aggregate(ranges: { from: string; to: string }[]) {
+  /** the requested ranges that have photos, with their counts */
+  async function aggregate(ranges: DateRange[]) {
     const aggregation: AggregationOption = {
       field: 'photo.takenDateTime',
       bucketDefinition: { sortBy: 'keyAsString', ranges }
@@ -40,9 +41,8 @@ export function usePhotoTimeline(baseQuery: () => string) {
       size: 0,
       aggregations: [aggregation]
     })
-    return (
-      container.aggregations?.find((a) => a.field === 'photo.takenDateTime')?.buckets ?? []
-    ).filter((b) => b.count > 0)
+    const buckets = container.aggregations?.find((a) => a.field === 'photo.takenDateTime')?.buckets
+    return countsByRange(ranges, buckets).filter(({ count }) => count > 0)
   }
 
   async function load() {
@@ -51,16 +51,15 @@ export function usePhotoTimeline(baseQuery: () => string) {
     error.value = null
     sections.value = []
     try {
-      const currentYear = new Date().getFullYear()
       const yearRanges = []
-      for (let year = TIMELINE_FIRST_YEAR; year <= currentYear; year++) {
-        yearRanges.push({ from: `${year}-01-01`, to: `${year + 1}-01-01` })
+      for (let year = TIMELINE_FIRST_YEAR; year <= new Date().getFullYear(); year++) {
+        yearRanges.push(yearRange(year))
       }
-      const yearBuckets = await aggregate(yearRanges)
+      const yearCounts = await aggregate(yearRanges)
       if (generation !== loadGeneration) {
         return
       }
-      const years = yearBuckets.map((b) => Number(b.key.slice(0, 4)))
+      const years = yearCounts.map(({ range }) => Number(range.from.slice(0, 4)))
       if (!years.length) {
         return
       }
@@ -68,14 +67,14 @@ export function usePhotoTimeline(baseQuery: () => string) {
       const monthRanges = years.flatMap((year) =>
         Array.from({ length: 12 }, (_, i) => monthRange(year, i + 1))
       )
-      const monthBuckets = await aggregate(monthRanges)
+      const monthCounts = await aggregate(monthRanges)
       if (generation !== loadGeneration) {
         return
       }
-      sections.value = monthBuckets
-        .map((b): TimelineSection => ({
-          key: b.key.slice(0, 7),
-          count: b.count,
+      sections.value = monthCounts
+        .map(({ range, count }): TimelineSection => ({
+          key: range.from.slice(0, 7),
+          count,
           photos: null,
           filling: false
         }))

@@ -4,22 +4,53 @@ function pad(value: number): string {
   return String(value).padStart(2, '0')
 }
 
-export function isoDay(date: Date): string {
-  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`
+/** a range of a date aggregation, from inclusive, to exclusive */
+export interface DateRange {
+  from: string
+  to: string
 }
 
-/** first day of the month to first day of the next, as YYYY-MM-DD range;
- * out-of-range months normalize through Date (month 0 = last December) */
-export function monthRange(year: number, month: number): { from: string; to: string } {
-  const from = new Date(Date.UTC(year, month - 1, 1))
-  const to = new Date(Date.UTC(year, month, 1))
-  return { from: isoDay(from), to: isoDay(to) }
+/** range bounds have to be RFC 3339, the server rejects a date without a time */
+function midnight(date: Date): string {
+  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}T00:00:00Z`
 }
 
-export function dayRange(year: number, month: number, day: number): { from: string; to: string } {
-  const from = new Date(Date.UTC(year, month - 1, day))
-  const to = new Date(Date.UTC(year, month - 1, day + 1))
-  return { from: isoDay(from), to: isoDay(to) }
+export function yearRange(year: number): DateRange {
+  return {
+    from: midnight(new Date(Date.UTC(year, 0, 1))),
+    to: midnight(new Date(Date.UTC(year + 1, 0, 1)))
+  }
+}
+
+/** first day of the month to first day of the next; out-of-range months
+ * normalize through Date (month 0 = last December) */
+export function monthRange(year: number, month: number): DateRange {
+  return {
+    from: midnight(new Date(Date.UTC(year, month - 1, 1))),
+    to: midnight(new Date(Date.UTC(year, month, 1)))
+  }
+}
+
+export function dayRange(year: number, month: number, day: number): DateRange {
+  return {
+    from: midnight(new Date(Date.UTC(year, month - 1, day))),
+    to: midnight(new Date(Date.UTC(year, month - 1, day + 1)))
+  }
+}
+
+export interface RangeCount {
+  range: DateRange
+  count: number
+}
+
+/**
+ * The counts of a range aggregation in the order of the requested ranges.
+ * The server keys the bucket of a range "from..to" and leaves out ranges
+ * without a match, those count 0 here.
+ */
+export function countsByRange(ranges: DateRange[], buckets: SearchBucket[] = []): RangeCount[] {
+  const counts = new Map(buckets.map((b) => [b.key, b.count] as const))
+  return ranges.map((range) => ({ range, count: counts.get(`${range.from}..${range.to}`) ?? 0 }))
 }
 
 export function formatCount(value: number, language: string): string {

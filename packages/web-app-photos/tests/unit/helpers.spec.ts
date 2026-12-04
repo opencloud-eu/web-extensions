@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  countsByRange,
   dayRange,
   formatBytes,
   formatCoordinates,
@@ -10,7 +11,8 @@ import {
   monthLabel,
   monthRange,
   sortedMonthBuckets,
-  wallClock
+  wallClock,
+  yearRange
 } from '../../src/helpers'
 import { Photo } from '../../src/types'
 
@@ -95,25 +97,62 @@ describe('wallClock', () => {
 
 describe('monthRange', () => {
   it('spans the first of the month to the first of the next', () => {
-    expect(monthRange(2026, 7)).toEqual({ from: '2026-07-01', to: '2026-08-01' })
+    expect(monthRange(2026, 7)).toEqual({
+      from: '2026-07-01T00:00:00Z',
+      to: '2026-08-01T00:00:00Z'
+    })
   })
 
   it('rolls over the year end', () => {
-    expect(monthRange(2026, 12)).toEqual({ from: '2026-12-01', to: '2027-01-01' })
+    expect(monthRange(2026, 12)).toEqual({
+      from: '2026-12-01T00:00:00Z',
+      to: '2027-01-01T00:00:00Z'
+    })
   })
 
   it('normalizes out-of-range months', () => {
-    expect(monthRange(2026, 0)).toEqual({ from: '2025-12-01', to: '2026-01-01' })
+    expect(monthRange(2026, 0)).toEqual({
+      from: '2025-12-01T00:00:00Z',
+      to: '2026-01-01T00:00:00Z'
+    })
   })
 })
 
 describe('dayRange', () => {
   it('spans a single day', () => {
-    expect(dayRange(2026, 8, 17)).toEqual({ from: '2026-08-17', to: '2026-08-18' })
+    expect(dayRange(2026, 8, 17)).toEqual({
+      from: '2026-08-17T00:00:00Z',
+      to: '2026-08-18T00:00:00Z'
+    })
   })
 
   it('rolls over the month end', () => {
-    expect(dayRange(2026, 2, 28)).toEqual({ from: '2026-02-28', to: '2026-03-01' })
+    expect(dayRange(2026, 2, 28)).toEqual({
+      from: '2026-02-28T00:00:00Z',
+      to: '2026-03-01T00:00:00Z'
+    })
+  })
+})
+
+describe('yearRange', () => {
+  it('spans the first of january to the first of the next', () => {
+    expect(yearRange(1999)).toEqual({ from: '1999-01-01T00:00:00Z', to: '2000-01-01T00:00:00Z' })
+  })
+})
+
+describe('countsByRange', () => {
+  const ranges = [monthRange(2026, 1), monthRange(2026, 2), monthRange(2026, 3)]
+
+  it('assigns the buckets to their ranges, in the order of the ranges', () => {
+    const buckets = [
+      { key: '2026-03-01T00:00:00Z..2026-04-01T00:00:00Z', count: 3 },
+      { key: '2026-01-01T00:00:00Z..2026-02-01T00:00:00Z', count: 1 }
+    ]
+    expect(countsByRange(ranges, buckets).map((c) => c.count)).toEqual([1, 0, 3])
+  })
+
+  it('counts 0 for every range without buckets', () => {
+    expect(countsByRange(ranges).map((c) => c.count)).toEqual([0, 0, 0])
   })
 })
 

@@ -7,7 +7,7 @@ import {
   SearchBucket,
   SearchHitsContainer
 } from '../types'
-import { monthRange } from '../helpers'
+import { countsByRange, DateRange, monthRange } from '../helpers'
 import { useGraphSearch } from './useGraphSearch'
 
 const PHOTO_QUERY = 'mediatype:image'
@@ -19,7 +19,7 @@ export interface ExifFact {
 }
 
 /** last `count` calendar months as ranges, oldest first */
-function lastMonthsRanges(now: Date, count: number) {
+function lastMonthsRanges(now: Date, count: number): DateRange[] {
   const ranges = []
   for (let i = count - 1; i >= 0; i--) {
     ranges.push(monthRange(now.getFullYear(), now.getMonth() + 1 - i))
@@ -75,10 +75,7 @@ export function usePhotoLibrary() {
     { field: 'image.width', '@libre.graph.metricDefinition': { kind: 'max' } }
   ]
 
-  const monthlyOption = ref<AggregationOption>({
-    field: 'photo.takenDateTime',
-    bucketDefinition: { sortBy: 'keyAsString', ranges: lastMonthsRanges(new Date(), 24) }
-  })
+  const monthlyRanges = lastMonthsRanges(new Date(), 24)
 
   async function loadOverview() {
     const container = await search({
@@ -110,7 +107,9 @@ export function usePhotoLibrary() {
       if (value === undefined) {
         return []
       }
-      return [{ label, value, option: { field, '@libre.graph.metricDefinition': { kind: metricKind } } }]
+      return [
+        { label, value, option: { field, '@libre.graph.metricDefinition': { kind: metricKind } } }
+      ]
     })
 
     const videos = await search({ query: { queryString: 'mediatype:video' }, size: 0 })
@@ -128,19 +127,21 @@ export function usePhotoLibrary() {
     const container = await search({
       query: { queryString: PHOTO_QUERY },
       size: 0,
-      aggregations: [monthlyOption.value]
+      aggregations: [
+        {
+          field: 'photo.takenDateTime',
+          bucketDefinition: { sortBy: 'keyAsString', ranges: monthlyRanges }
+        }
+      ]
     })
-    const agg = findAggregation(container, 'photo.takenDateTime')
-    // range bucket keys are "from-to"; reduce to "YYYY-MM" for the chart.
-    // Empty ranges are omitted from the response, so zero-fill from the
-    // requested ranges to keep the time axis continuous.
-    const counts = new Map((agg?.buckets ?? []).map((b) => [b.key.slice(0, 7), b.count] as const))
+    const buckets = findAggregation(container, 'photo.takenDateTime')?.buckets
+    // months without photos count 0, so the time axis of the chart stays continuous
     monthly.value = {
       field: 'photo.takenDateTime',
-      buckets: (monthlyOption.value.bucketDefinition?.ranges ?? []).map((r) => {
-        const key = (r.from ?? '').slice(0, 7)
-        return { key, count: counts.get(key) ?? 0 }
-      })
+      buckets: countsByRange(monthlyRanges, buckets).map(({ range, count }) => ({
+        key: range.from.slice(0, 7),
+        count
+      }))
     }
   }
 
