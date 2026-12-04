@@ -5,7 +5,6 @@ import { useGraphSearch } from './useGraphSearch'
 
 /** the graph endpoint clamps page sizes to 500 */
 export const SECTION_FILL_LIMIT = 500
-const TIMELINE_FIRST_YEAR = 1990
 
 export interface TimelineSection {
   /** month key, "YYYY-MM" */
@@ -45,14 +44,29 @@ export function usePhotoTimeline(baseQuery: () => string) {
     return countsByRange(ranges, buckets).filter(({ count }) => count > 0)
   }
 
+  /** the year of the oldest photo with a taken date, undefined without any */
+  async function firstYear(): Promise<number | undefined> {
+    const container = await search({
+      query: { queryString: `(${baseQuery()}) AND photo.takenDateTime>=1800-01-01T00:00:00Z` },
+      size: 1,
+      sortProperties: [{ name: 'photo.takenDateTime', isDescending: false }]
+    })
+    const taken = container.hits?.[0]?.resource?.photo?.takenDateTime
+    return taken ? Number(taken.slice(0, 4)) : undefined
+  }
+
   async function load() {
     const generation = ++loadGeneration
     loading.value = true
     error.value = null
     sections.value = []
     try {
+      const first = await firstYear()
+      if (generation !== loadGeneration || first === undefined) {
+        return
+      }
       const yearRanges = []
-      for (let year = TIMELINE_FIRST_YEAR; year <= new Date().getFullYear(); year++) {
+      for (let year = first; year <= new Date().getFullYear(); year++) {
         yearRanges.push(yearRange(year))
       }
       const yearCounts = await aggregate(yearRanges)
