@@ -23,8 +23,11 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
-import { useGetMatchingSpace } from '@opencloud-eu/web-pkg'
-import { MotionPhotoBadge, useMotionPhotoPlayback } from '../composables/motionSupport'
+import {
+  MotionPhotoBadge,
+  useGetMatchingSpace,
+  useMotionPhotoPlayback
+} from '@opencloud-eu/web-pkg'
 import { Photo } from '../types'
 
 const { photo, hovering } = defineProps<{

@@ -98,7 +98,7 @@
         </button>
 
         <motion-photo-badge
-          v-if="hasMotionPhotoSupport && photo.motionPhoto"
+          v-if="photo.motionPhoto"
           class="ext:absolute ext:bottom-4 ext:left-4"
           size="large"
           interactive
@@ -136,11 +136,15 @@
 import { computed, onBeforeUnmount, onMounted, ref, unref, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { useLightboxZoom } from '../composables/useLightboxZoom'
-import { useGetMatchingSpace, useLoadingService } from '@opencloud-eu/web-pkg'
+import {
+  MotionPhotoBadge,
+  useGetMatchingSpace,
+  useLoadingService,
+  useMotionPhoto
+} from '@opencloud-eu/web-pkg'
 import { Photo } from '../types'
 import { formatBytes, formatTileTime } from '../helpers'
 import { useGraphSearch } from '../composables/useGraphSearch'
-import { hasMotionPhotoSupport, MotionPhotoBadge, useMotionPhoto } from '../composables/motionSupport'
 
 const SLIDE_MS = 5000
 const TICK_MS = 100
@@ -517,7 +521,7 @@ watch(
 
 // the embedded clip plays once over the still; the badge switches to
 // looping playback (and pauses a running slideshow while it loops)
-const motionApi = hasMotionPhotoSupport ? useMotionPhoto() : undefined
+const motionApi = useMotionPhoto()
 const { getMatchingSpace } = useGetMatchingSpace()
 const motionPlaying = ref(false)
 const motionLoading = ref(false)
@@ -530,7 +534,7 @@ async function playMotion(loop = false) {
   const current = photo
   const resource = current.resource
   const space = getMatchingSpace(resource)
-  if (!motionApi || !space || !motionApi.canPlay(resource)) {
+  if (!space || !motionApi.canPlay(resource)) {
     return
   }
   motionAbort?.abort()
