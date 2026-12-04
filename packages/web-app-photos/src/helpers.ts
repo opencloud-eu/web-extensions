@@ -1,4 +1,4 @@
-import { SearchAggregation, SearchBucket } from './types'
+import { Photo, SearchAggregation, SearchBucket } from './types'
 
 function pad(value: number): string {
   return String(value).padStart(2, '0')
@@ -92,7 +92,7 @@ export function hashString(input: string): number {
   return Math.abs(hash)
 }
 
-// scenic duotone placeholders until real thumbnails are wired up
+// scenic duotone placeholders, shown until the thumbnail of a tile is loaded
 const placeholderArt = [
   'radial-gradient(120% 90% at 70% 10%, rgba(255,236,190,0.55), transparent 60%), linear-gradient(160deg, #f0a56f 0%, #c2586f 55%, #5b3a6e 100%)',
   'radial-gradient(120% 90% at 30% 15%, rgba(255,255,255,0.4), transparent 55%), linear-gradient(165deg, #9fb8c8 0%, #5d7b8a 55%, #2f4858 100%)',
@@ -106,17 +106,12 @@ export function placeholderArtFor(id: string): string {
   return placeholderArt[hashString(id) % placeholderArt.length]
 }
 
-/** Normalizes a search hit's parentReference.path ("." or "./foo") to a bare relative path */
-
-import { Photo } from './types'
-
 export interface DayGroup {
   /** "YYYY-MM-DD" in local time */
   day: string
   photos: Photo[]
 }
 
-/** groups photos by local calendar day, keeping the given order */
 /** taken timestamps are wall time with a nominal Z suffix: build a Date that
  * carries the literal clock values instead of shifting by the timezone */
 export function wallClock(dateTime: string): Date {
@@ -129,6 +124,7 @@ export function wallClock(dateTime: string): Date {
   return new Date(year, month - 1, day, hour, minute, second)
 }
 
+/** groups photos by calendar day, keeping the given order */
 export function groupPhotosByDay(photos: Photo[]): DayGroup[] {
   const groups: DayGroup[] = []
   for (const photo of photos) {
