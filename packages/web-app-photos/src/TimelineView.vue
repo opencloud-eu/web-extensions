@@ -11,20 +11,20 @@
         v-if="filter"
         type="button"
         class="ext:flex ext:cursor-pointer ext:items-center ext:gap-1.5 ext:rounded-full ext:border-0 ext:bg-role-secondary-container ext:px-3 ext:py-1 ext:text-xs ext:text-role-on-secondary-container ext:hover:opacity-80"
-        :class="{ 'ext:font-mono': !filterLabel.known }"
+        :class="{ 'ext:font-mono': !filterLabel }"
         :aria-label="$gettext('Remove filter')"
         :title="$gettext('Remove filter')"
         @click="clearFilter"
       >
-        {{ filterLabel.text }}
+        {{ filterLabel || filter }}
         <oc-icon name="close" size="small" fill-type="line" />
       </button>
     </header>
     <div class="ext:min-h-0 ext:flex-1 ext:px-4 ext:pb-2">
       <photo-timeline
         ref="timeline"
-        :query="timelineQuery"
-        :filtered="!!filter"
+        query="mediatype:image"
+        :aggregation-filters="aggregationFilters"
         class="ext:h-full"
         @loaded="total = $event"
       >
@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, unref } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { queryItemAsString, useRouteQuery, useRouter } from '@opencloud-eu/web-pkg'
 import { formatCount } from './helpers'
@@ -53,33 +53,22 @@ import MemoryStrip from './components/MemoryStrip.vue'
 import PhotosBreadcrumb from './components/PhotosBreadcrumb.vue'
 import PhotoTimeline from './components/PhotoTimeline.vue'
 
-const { $ngettext, $gettext, current: currentLanguage } = useGettext()
+const { $ngettext, current: currentLanguage } = useGettext()
 const router = useRouter()
 
-// an extra KQL restriction from the statistics page, e.g. a camera model
+// a drilldown from the statistics page: the aggregation filter of the picked
+// bucket (`{field}:{aggregationFilterToken}`) and what to call it. The token
+// is opaque, so a link without the label shows the raw filter (in mono).
 const filterQuery = useRouteQuery('filter')
-const filter = computed(() => queryItemAsString(filterQuery.value) ?? '')
-const timelineQuery = computed(() =>
-  filter.value ? `mediatype:image AND (${filter.value})` : 'mediatype:image'
-)
-
-// the statistics page links with two known KQL shapes; show those as plain
-// text and fall back to the raw query (in mono) for anything else
-const filterLabel = computed(() => {
-  const camera = /^photo\.cameraModel:"(.+)"$/.exec(filter.value)
-  if (camera) {
-    return { known: true, text: $gettext('Camera: %{ name }', { name: camera[1] }) }
-  }
-  const tag = /^tag:"(.+)"$/.exec(filter.value)
-  if (tag) {
-    return { known: true, text: $gettext('Tag: %{ name }', { name: tag[1] }) }
-  }
-  return { known: false, text: filter.value }
-})
+const filterLabelQuery = useRouteQuery('filterLabel')
+const filter = computed(() => queryItemAsString(unref(filterQuery)) ?? '')
+const filterLabel = computed(() => queryItemAsString(unref(filterLabelQuery)) ?? '')
+const aggregationFilters = computed(() => (unref(filter) ? [unref(filter)] : []))
 
 function clearFilter() {
-  const rest = { ...router.currentRoute.value.query }
+  const rest = { ...unref(router.currentRoute).query }
   delete rest.filter
+  delete rest.filterLabel
   router.replace({ query: rest })
 }
 

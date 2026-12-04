@@ -49,6 +49,8 @@
               v-if="places?.buckets?.length"
               :aggregation="places"
               :format-key="placeLabel"
+              selectable
+              @select="openPlace"
             />
             <p v-else class="ext:m-0 ext:text-sm ext:text-role-on-surface-variant">
               {{ $gettext('No photos with location data yet.') }}
@@ -81,6 +83,7 @@ import { useRouter } from '@opencloud-eu/web-pkg'
 import { usePhotoLibrary } from './composables/usePhotoLibrary'
 import { formatBytes, formatCount, formatCoordinates, geohashDecode } from './helpers'
 import { placeName } from './places'
+import { SearchBucket } from './types'
 import ActivityChart from './components/ActivityChart.vue'
 import BarList from './components/BarList.vue'
 import ExifFacts from './components/ExifFacts.vue'
@@ -95,21 +98,24 @@ function openMonth(monthKey: string) {
   router.push({ name: 'photos-timeline', query: { date: monthKey } })
 }
 
-/** KQL quoted strings know no escaping: a literal quote (or backslash) can
- * not be expressed at all, so strip it instead of producing broken KQL */
-function kqlValue(value: string): string {
-  return value.replace(/["\\]/g, '')
-}
-
-function openCamera(model: string) {
+/** opens the timeline narrowed to the photos the bucket counted */
+function openBucket(field: string, bucket: SearchBucket, label: string) {
   router.push({
     name: 'photos-timeline',
-    query: { filter: `photo.cameraModel:"${kqlValue(model)}"` }
+    query: { filter: `${field}:${bucket.aggregationFilterToken}`, filterLabel: label }
   })
 }
 
-function openTag(tag: string) {
-  router.push({ name: 'photos-timeline', query: { filter: `tag:"${kqlValue(tag)}"` } })
+function openCamera(bucket: SearchBucket) {
+  openBucket('photo.cameraModel', bucket, $gettext('Camera: %{ name }', { name: bucket.key }))
+}
+
+function openTag(bucket: SearchBucket) {
+  openBucket('Tags', bucket, $gettext('Tag: %{ name }', { name: bucket.key }))
+}
+
+function openPlace(bucket: SearchBucket) {
+  openBucket('location', bucket, $gettext('Place: %{ name }', { name: placeLabel(bucket.key) }))
 }
 
 const { load, loading, error, stats, cameras, monthly, places, tags, exifFacts } = usePhotoLibrary()

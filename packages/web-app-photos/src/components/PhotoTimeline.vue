@@ -22,7 +22,7 @@
       <no-content-message v-else-if="!sections.length" icon="image" class="ext:py-16">
         <template #message>
           <span>{{
-            filtered
+            aggregationFilters.length
               ? $gettext('No photos match the current filter.')
               : $gettext('No photos with a taken date found.')
           }}</span>
@@ -114,13 +114,18 @@ const ROW_ESTIMATE_HEIGHT = 180
 /** average justified tile incl. gap at ~4:3 and 176px row height */
 const TILE_ESTIMATE_WIDTH = 240
 
-const { query, filtered = false } = defineProps<{ query: string; filtered?: boolean }>()
+const { query, aggregationFilters = [] } = defineProps<{
+  query: string
+  /** `{field}:{aggregationFilterToken}` entries of a drilldown */
+  aggregationFilters?: string[]
+}>()
 const emit = defineEmits<{ loaded: [total: number] }>()
 
 const { $gettext, current: currentLanguage } = useGettext()
 
 const { sections, loading, error, total, load, fillSection, attachThumbnail } = usePhotoTimeline(
-  () => query
+  () => query,
+  () => aggregationFilters
 )
 
 const rootEl = ref<HTMLElement | null>(null)
@@ -492,7 +497,7 @@ onMounted(async () => {
 })
 
 watch(
-  () => query,
+  () => [query, ...aggregationFilters],
   async () => {
     await load()
     emit('loaded', total.value)

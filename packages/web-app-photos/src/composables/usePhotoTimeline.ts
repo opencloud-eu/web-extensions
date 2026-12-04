@@ -18,8 +18,10 @@ export interface TimelineSection {
 /**
  * Skeleton-load per date histogram, viewport-fill per range query: one
  * mechanic for the timeline and the album view, only the query scope differs.
+ * The aggregation filters narrow every request to the buckets a drilldown
+ * picked, e.g. a camera or a place of the statistics page.
  */
-export function usePhotoTimeline(baseQuery: () => string) {
+export function usePhotoTimeline(baseQuery: () => string, aggregationFilters?: () => string[]) {
   const { search, hitToPhoto, attachThumbnail } = useGraphSearch()
 
   const sections = ref<TimelineSection[]>([])
@@ -27,6 +29,12 @@ export function usePhotoTimeline(baseQuery: () => string) {
   const error = ref<string | null>(null)
   // stale async loads (rapid query changes) must not clobber newer results
   let loadGeneration = 0
+
+  /** undefined without a drilldown, so the request carries no empty list */
+  function filters(): string[] | undefined {
+    const active = aggregationFilters?.() ?? []
+    return active.length ? active : undefined
+  }
   const total = computed(() => sections.value.reduce((sum, s) => sum + s.count, 0))
 
   /** the requested ranges that have photos, with their counts */
@@ -38,7 +46,8 @@ export function usePhotoTimeline(baseQuery: () => string) {
     const container = await search({
       query: { queryString: baseQuery() },
       size: 0,
-      aggregations: [aggregation]
+      aggregations: [aggregation],
+      aggregationFilters: filters()
     })
     const buckets = container.aggregations?.find((a) => a.field === 'photo.takenDateTime')?.buckets
     return countsByRange(ranges, buckets).filter(({ count }) => count > 0)
@@ -49,7 +58,8 @@ export function usePhotoTimeline(baseQuery: () => string) {
     const container = await search({
       query: { queryString: `(${baseQuery()}) AND photo.takenDateTime>=1800-01-01T00:00:00Z` },
       size: 1,
-      sortProperties: [{ name: 'photo.takenDateTime', isDescending: false }]
+      sortProperties: [{ name: 'photo.takenDateTime', isDescending: false }],
+      aggregationFilters: filters()
     })
     const taken = container.hits?.[0]?.resource?.photo?.takenDateTime
     return taken ? Number(taken.slice(0, 4)) : undefined
@@ -125,7 +135,8 @@ export function usePhotoTimeline(baseQuery: () => string) {
           query: { queryString },
           from: offset,
           size: Math.min(section.count - offset, SECTION_FILL_LIMIT),
-          sortProperties: [{ name: 'photo.takenDateTime', isDescending: true }]
+          sortProperties: [{ name: 'photo.takenDateTime', isDescending: true }],
+          aggregationFilters: filters()
         })
         const photos = (container.hits ?? [])
           .map(hitToPhoto)

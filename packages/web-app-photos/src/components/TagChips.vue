@@ -4,7 +4,7 @@
       <button
         type="button"
         class="ext:cursor-pointer ext:border-0 ext:bg-transparent ext:p-0 ext:hover:opacity-80"
-        @click="emit('select', bucket.key)"
+        @click="emit('select', bucket)"
       >
         <oc-tag size="small" :rounded="true">
           <oc-icon name="price-tag-3" size="small" fill-type="line" />
@@ -21,12 +21,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useGettext } from 'vue3-gettext'
-import { SearchAggregation } from '../types'
+import { SearchAggregation, SearchBucket } from '../types'
 import { formatCount } from '../helpers'
 
 const { aggregation } = defineProps<{ aggregation: SearchAggregation }>()
 
-const emit = defineEmits<{ select: [tag: string] }>()
+const emit = defineEmits<{ select: [bucket: SearchBucket] }>()
 
 const { current: currentLanguage } = useGettext()
 

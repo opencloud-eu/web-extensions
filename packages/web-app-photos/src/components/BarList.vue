@@ -10,11 +10,11 @@
       @mouseenter="hovered = bucket.key"
     >
       <component
-        :is="selectable && !isOther(bucket) ? 'button' : 'div'"
-        :type="selectable && !isOther(bucket) ? 'button' : undefined"
+        :is="canSelect(bucket) ? 'button' : 'div'"
+        :type="canSelect(bucket) ? 'button' : undefined"
         class="ext:m-0 ext:flex ext:w-full ext:flex-col ext:gap-1 ext:border-0 ext:bg-transparent ext:p-0 ext:text-left"
-        :class="selectable && !isOther(bucket) ? 'ext:cursor-pointer' : ''"
-        @click="selectable && !isOther(bucket) && emit('select', bucket.key)"
+        :class="canSelect(bucket) ? 'ext:cursor-pointer' : ''"
+        @click="canSelect(bucket) && emit('select', bucket)"
       >
         <div class="ext:flex ext:items-baseline ext:justify-between ext:gap-3">
           <span class="ext:truncate ext:text-sm ext:text-role-on-surface">{{
@@ -57,7 +57,7 @@ const {
   selectable?: boolean
 }>()
 
-const emit = defineEmits<{ select: [key: string] }>()
+const emit = defineEmits<{ select: [bucket: SearchBucket] }>()
 
 const { current: currentLanguage } = useGettext()
 
@@ -68,5 +68,11 @@ const max = computed(() => Math.max(...buckets.value.map((b) => b.count), 1))
 
 function isOther(bucket: SearchBucket): boolean {
   return bucket.key === 'Other'
+}
+
+/** only a bucket of the server carries the token a drilldown needs, the
+ * folded "Other" row has none */
+function canSelect(bucket: SearchBucket): boolean {
+  return selectable && !!bucket.aggregationFilterToken
 }
 </script>
