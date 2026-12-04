@@ -9,6 +9,7 @@ import {
   groupPhotosByDay,
   hashString,
   monthLabel,
+  monthRangesBetween,
   monthRange,
   sortedMonthBuckets,
   wallClock,
@@ -199,5 +200,22 @@ describe('hashString', () => {
   it('is deterministic and non-negative', () => {
     expect(hashString('IMG_4021')).toBe(hashString('IMG_4021'))
     expect(hashString('IMG_4021')).toBeGreaterThanOrEqual(0)
+  })
+})
+
+describe('monthRangesBetween', () => {
+  it('lists every month from the first to the last date', () => {
+    const ranges = monthRangesBetween('2022-11-20T16:36:58Z', '2023-02-01T08:00:00Z')
+    expect(ranges.map((r) => r.from.slice(0, 7))).toEqual([
+      '2022-11',
+      '2022-12',
+      '2023-01',
+      '2023-02'
+    ])
+    expect(ranges[3].to).toBe('2023-03-01T00:00:00Z')
+  })
+
+  it('is a single month when both dates are in it', () => {
+    expect(monthRangesBetween('2023-08-01T00:00:00Z', '2023-08-20T16:36:58Z')).toHaveLength(1)
   })
 })

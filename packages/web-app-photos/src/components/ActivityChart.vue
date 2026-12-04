@@ -32,7 +32,7 @@
           :y="bar.y"
           :width="barWidth"
           :height="BASELINE - bar.y"
-          rx="2"
+          :rx="Math.min(2, barWidth / 2)"
           :fill="'var(--oc-role-primary)'"
           :opacity="hovered && hovered.key !== bar.key ? 0.55 : 0.9"
         />
@@ -73,7 +73,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, unref } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { SearchAggregation } from '../types'
 import { formatCount, monthLabel, sortedMonthBuckets } from '../helpers'
@@ -88,7 +88,10 @@ const WIDTH = 720
 const HEIGHT = 200
 const BASELINE = 176
 const TOP = 26
-const gap = 8
+/** up to this many months the axis names the quarters, beyond it only the years */
+const QUARTER_LABEL_MONTHS = 36
+/** room an axis label needs, in viewBox units */
+const AXIS_LABEL_WIDTH = 48
 
 interface Bar {
   key: string
@@ -103,18 +106,32 @@ interface Bar {
 
 const buckets = computed(() => sortedMonthBuckets(aggregation))
 
+// a long library has hundreds of months: the gap shrinks with the bars
+const gap = computed(() => Math.min(8, (WIDTH / (buckets.value.length || 1)) * 0.25))
+
 const barWidth = computed(() => {
   const count = buckets.value.length || 1
-  return (WIDTH - gap * (count + 1)) / count
+  return (WIDTH - unref(gap) * (count + 1)) / count
 })
+
+/** the axis label of a month, if it gets one */
+function axisLabel(key: string): string | undefined {
+  const [year, month] = key.split('-')
+  const count = buckets.value.length
+  if (count <= QUARTER_LABEL_MONTHS) {
+    return ['01', '04', '07', '10'].includes(month)
+      ? monthLabel(key, currentLanguage, month === '01')
+      : undefined
+  }
+  // every n-th year, so the labels do not run into each other
+  const step = Math.ceil((count / 12) * (AXIS_LABEL_WIDTH / WIDTH))
+  return month === '01' && Number(year) % step === 0 ? year : undefined
+}
 
 const bars = computed<Bar[]>(() => {
   const max = Math.max(...buckets.value.map((b) => b.count), 1)
-  const labeledMonths = ['01', '04', '07', '10']
   return buckets.value.map((bucket, index) => {
-    const x = gap + index * (barWidth.value + gap)
-    const month = bucket.key.split('-')[1]
-    const isJanuary = month === '01'
+    const x = unref(gap) + index * (barWidth.value + unref(gap))
     return {
       key: bucket.key,
       label: monthLabel(bucket.key, currentLanguage, true),
@@ -123,9 +140,7 @@ const bars = computed<Bar[]>(() => {
       y: BASELINE - (bucket.count / max) * (BASELINE - TOP),
       centerPct: ((x + barWidth.value / 2) / WIDTH) * 100,
       isMax: bucket.count === max,
-      axisLabel: labeledMonths.includes(month)
-        ? monthLabel(bucket.key, currentLanguage, isJanuary)
-        : undefined
+      axisLabel: axisLabel(bucket.key)
     }
   })
 })

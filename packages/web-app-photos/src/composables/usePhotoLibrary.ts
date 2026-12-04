@@ -7,7 +7,7 @@ import {
   SearchBucket,
   SearchHitsContainer
 } from '../types'
-import { countsByRange, DateRange, monthRange } from '../helpers'
+import { countsByRange, monthRangesBetween } from '../helpers'
 import { useGraphSearch } from './useGraphSearch'
 
 const PHOTO_QUERY = 'mediatype:image'
@@ -16,15 +16,6 @@ export interface ExifFact {
   option: AggregationOption
   label: 'focalLength' | 'fNumber' | 'iso' | 'imageWidth'
   value: number
-}
-
-/** last `count` calendar months as ranges, oldest first */
-function lastMonthsRanges(now: Date, count: number): DateRange[] {
-  const ranges = []
-  for (let i = count - 1; i >= 0; i--) {
-    ranges.push(monthRange(now.getFullYear(), now.getMonth() + 1 - i))
-  }
-  return ranges
 }
 
 function findAggregation(
@@ -66,16 +57,29 @@ export function usePhotoLibrary() {
       size: 100,
       bucketDefinition: { sortBy: 'count', isDescending: true }
     },
-    { field: 'Tags', size: 7, bucketDefinition: { sortBy: 'count', isDescending: true } },
+    {
+      field: '@libre.graph.tags',
+      size: 7,
+      bucketDefinition: { sortBy: 'count', isDescending: true }
+    },
     { field: 'location', size: 500, '@libre.graph.geohashDefinition': { precision: 4 } },
-    { field: 'Size', '@libre.graph.metricDefinition': { kind: 'sum' } },
+    { field: 'size', '@libre.graph.metricDefinition': { kind: 'sum' } },
     { field: 'photo.focalLength', '@libre.graph.metricDefinition': { kind: 'avg' } },
     { field: 'photo.fNumber', '@libre.graph.metricDefinition': { kind: 'avg' } },
     { field: 'photo.iso', '@libre.graph.metricDefinition': { kind: 'max' } },
     { field: 'image.width', '@libre.graph.metricDefinition': { kind: 'max' } }
   ]
 
-  const monthlyRanges = lastMonthsRanges(new Date(), 24)
+  /** the taken date of the oldest or the newest photo */
+  async function takenDateTimeEdge(newest: boolean): Promise<string | undefined> {
+    const container = await search({
+      // the lower bound keeps photos without a taken date out, they would sort first
+      query: { queryString: `${PHOTO_QUERY} AND photo.takenDateTime>=1800-01-01T00:00:00Z` },
+      size: 1,
+      sortProperties: [{ name: 'photo.takenDateTime', isDescending: newest }]
+    })
+    return container.hits?.[0]?.resource?.photo?.takenDateTime
+  }
 
   async function loadOverview() {
     const container = await search({
@@ -94,7 +98,7 @@ export function usePhotoLibrary() {
       field: 'location',
       buckets: (placesAgg?.buckets ?? []).slice(0, 7)
     }
-    tags.value = findAggregation(container, 'Tags') ?? null
+    tags.value = findAggregation(container, '@libre.graph.tags') ?? null
 
     const metricFacts: [ExifFact['label'], string, MetricKind][] = [
       ['focalLength', 'photo.focalLength', 'avg'],
@@ -116,29 +120,33 @@ export function usePhotoLibrary() {
 
     stats.value = {
       totalPhotos: container.total ?? 0,
-      totalBytes: findAggregation(container, 'Size', 'sum')?.['@libre.graph.metric']?.value,
+      totalBytes: findAggregation(container, 'size', 'sum')?.['@libre.graph.metric']?.value,
       cameraCount: cameraAgg?.buckets?.length,
       placeCount: placesAgg?.buckets?.length,
       videoCount: videos.total
     }
   }
 
+  /** photos per month, from the month of the oldest photo to the one of the newest */
   async function loadMonthly() {
+    const [oldest, newest] = await Promise.all([takenDateTimeEdge(false), takenDateTimeEdge(true)])
+    if (!oldest || !newest) {
+      monthly.value = null
+      return
+    }
+    const ranges = monthRangesBetween(oldest, newest)
     const container = await search({
       query: { queryString: PHOTO_QUERY },
       size: 0,
       aggregations: [
-        {
-          field: 'photo.takenDateTime',
-          bucketDefinition: { sortBy: 'keyAsString', ranges: monthlyRanges }
-        }
+        { field: 'photo.takenDateTime', bucketDefinition: { sortBy: 'keyAsString', ranges } }
       ]
     })
     const buckets = findAggregation(container, 'photo.takenDateTime')?.buckets
     // months without photos count 0, so the time axis of the chart stays continuous
     monthly.value = {
       field: 'photo.takenDateTime',
-      buckets: countsByRange(monthlyRanges, buckets).map(({ range, count }) => ({
+      buckets: countsByRange(ranges, buckets).map(({ range, count }) => ({
         key: range.from.slice(0, 7),
         count
       }))

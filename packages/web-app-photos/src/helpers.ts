@@ -38,6 +38,15 @@ export function dayRange(year: number, month: number, day: number): DateRange {
   }
 }
 
+/** every calendar month from the one of the first date to the one of the
+ * last date, both "YYYY-MM..." */
+export function monthRangesBetween(first: string, last: string): DateRange[] {
+  const [firstYear, firstMonth] = first.split('-').map(Number)
+  const [lastYear, lastMonth] = last.split('-').map(Number)
+  const count = (lastYear - firstYear) * 12 + lastMonth - firstMonth + 1
+  return Array.from({ length: Math.max(count, 0) }, (_, i) => monthRange(firstYear, firstMonth + i))
+}
+
 export interface RangeCount {
   range: DateRange
   count: number
