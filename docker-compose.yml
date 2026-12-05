@@ -2,7 +2,7 @@ services:
   opencloud:
     # daily until OpenCloud 9.3.0 is released: the CSP file list below needs
     # https://github.com/opencloud-eu/opencloud/pull/3686. Go back to a release tag then.
-    image: ${OC_IMAGE:-opencloudeu/opencloud-rolling:daily@sha256:26fe594d5469e796b1b25830f3a240bf1f52851a9da70a62a7c4cc62a5651a5b}
+    image: ${OC_IMAGE:-opencloudeu/opencloud-rolling:daily@sha256:8769fbbed72dd128c6dacc695f7de7978978fd8447ddf19e385fe675c34ba094}
     extra_hosts:
       - host.docker.internal:${DOCKER_HOST:-host-gateway}
     entrypoint: /bin/sh
