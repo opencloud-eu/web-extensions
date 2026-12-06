@@ -1,0 +1,3 @@
+directives:
+  script-src:
+    - "'wasm-unsafe-eval'"

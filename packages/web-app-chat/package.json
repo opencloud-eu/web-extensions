@@ -1,0 +1,26 @@
+{
+  "name": "web-app-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Team chat in OpenCloud Web",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm vite build",
+    "build:w": "pnpm vite build --watch --mode development",
+    "check:types": "vue-tsc --noEmit",
+    "test:unit": "NODE_OPTIONS=--unhandled-rejections=throw vitest"
+  },
+  "devDependencies": {
+    "vue": "^3.4.21",
+    "vue-router": "^5.0.0",
+    "vue3-gettext": "^4.0.0"
+  },
+  "dependencies": {
+    "matrix-js-sdk": "^45.2.0"
+  },
+  "peerDependencies": {
+    "@opencloud-eu/web-client": "^8.0.0",
+    "@opencloud-eu/web-pkg": "^8.0.0"
+  }
+}
