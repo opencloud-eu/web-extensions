@@ -19,8 +19,8 @@
     "y-excalidraw": "^2.0.12"
   },
   "devDependencies": {
-    "@opencloud-eu/web-client": "^8.0.0",
-    "@opencloud-eu/web-pkg": "^8.0.0",
+    "@opencloud-eu/web-client": "^9.0.0",
+    "@opencloud-eu/web-pkg": "^9.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "vite-plugin-static-copy": "^4.0.0",

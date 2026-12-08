@@ -18,8 +18,8 @@
     "@uppy/webdav": "^2.0.0"
   },
   "devDependencies": {
-    "@opencloud-eu/web-client": "^8.0.0",
-    "@opencloud-eu/web-pkg": "^8.0.0",
+    "@opencloud-eu/web-client": "^9.0.0",
+    "@opencloud-eu/web-pkg": "^9.0.0",
     "@uppy/core": "^6.0.0",
     "pinia": "^4.0.0",
     "vue": "^3.4.21",
