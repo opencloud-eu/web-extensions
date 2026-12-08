@@ -1,8 +1,6 @@
 services:
   opencloud:
-    # daily until OpenCloud 9.3.0 is released: the CSP file list below needs
-    # https://github.com/opencloud-eu/opencloud/pull/3686. Go back to a release tag then.
-    image: ${OC_IMAGE:-opencloudeu/opencloud-rolling:daily@sha256:26fe594d5469e796b1b25830f3a240bf1f52851a9da70a62a7c4cc62a5651a5b}
+    image: ${OC_IMAGE:-opencloudeu/opencloud-rolling:9.3.0@sha256:2d3d00e9715293da453c06a5120624eb502fc78ecfe82226da6cb56ff0963278}
     extra_hosts:
       - host.docker.internal:${DOCKER_HOST:-host-gateway}
     entrypoint: /bin/sh
@@ -107,7 +105,7 @@ services:
       - 'wait-for -it tika:9998 -t 300'
 
   tika:
-    image: apache/tika:3.4.0.0@sha256:9f3e5bb9da4229a971a4839416b3204499f20668ee834fa741a6a7504bbea7bf
+    image: apache/tika:4.2.0-2@sha256:0f0fbd7f053a2a9941b816ce6d6974493f5527f40c4d3491f9c2cecec30e612c
     ports:
       - '9998:9998'
     restart: unless-stopped
