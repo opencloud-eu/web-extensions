@@ -19,6 +19,7 @@ This repository contains a collection of [OpenCloud Web](https://github.com/open
 - [web-app-maps](./packages/web-app-maps/)
 - [web-app-notes](./packages/web-app-notes/)
 - [web-app-pastebin](./packages/web-app-pastebin/)
+- [web-app-photos](./packages/web-app-photos/)
 - [web-app-progress-bars](./packages/web-app-progress-bars/)
 - [web-app-unzip](./packages/web-app-unzip/)
 
