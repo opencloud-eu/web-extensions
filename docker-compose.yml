@@ -22,7 +22,6 @@ services:
 
       # WEB
       WEB_ASSET_APPS_PATH: /web/apps
-      WEB_UI_CONFIG_FILE: /web/config.json
       WEB_OPTION_YJS_SERVER_URL: 'wss://host.docker.internal:9200/yjs'
 
       # TIKA
@@ -39,7 +38,6 @@ services:
     volumes:
       - opencloud-config:/etc/opencloud
       - ./dev/docker/opencloud.idp.config.yaml:/etc/opencloud/idp.yaml
-      - ./dev/docker/opencloud.web.config.json:/web/config.json
       - ./dev/docker/opencloud.apps.yaml:/etc/opencloud/apps.yaml
       - ./dev/docker/csp:/etc/opencloud/csp
       - ./dev/docker/proxy.yaml:/etc/opencloud/proxy.yaml

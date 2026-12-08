@@ -54,7 +54,6 @@ steps:
       IDM_ADMIN_PASSWORD: admin
       PROXY_ENABLE_BASIC_AUTH: True
       WEB_ASSET_APPS_PATH: /woodpecker/apps
-      WEB_UI_CONFIG_FILE: /var/lib/opencloud/web.config.json
       WEB_OPTION_YJS_SERVER_URL: 'wss://opencloud:9200/yjs'
       # Tika configuration
       FRONTEND_FULL_TEXT_SEARCH_ENABLED: true
@@ -64,7 +63,6 @@ steps:
     commands:
       - cp dev/docker/opencloud.apps.yaml /etc/opencloud/apps.yaml
       - cp dev/docker/proxy.yaml /etc/opencloud/proxy.yaml
-      - cp dev/woodpecker/opencloud.web.config.json /var/lib/opencloud/web.config.json
       - opencloud init || true && opencloud server
   - name: wait-for-opencloud
     image: *alpine_image
