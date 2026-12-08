@@ -1,7 +1,6 @@
 import { defaultComponentMocks, defaultPlugins, mount } from '@opencloud-eu/web-test-helpers'
 import DatabaseView from '../../../src/components/DatabaseView.vue'
 import type { KeepassEntry, KeepassGroup } from '../../../src/helpers/kdbx'
-import { NoContentMessageStub } from '../stubs'
 
 function entry(id: string): KeepassEntry {
   return { id, title: `Entry ${id}`, username: '', url: '', password: undefined }
@@ -77,7 +76,7 @@ function createWrapper(props: { name?: string } = {}) {
         mocks: defaultComponentMocks(),
         provide: defaultComponentMocks(),
         plugins: [...defaultPlugins()],
-        stubs: { NoContentMessage: NoContentMessageStub, OcIcon: true }
+        stubs: { OcIcon: true }
       }
     })
   }

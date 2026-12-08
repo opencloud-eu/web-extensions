@@ -7,7 +7,6 @@ import KeepassDatabase from '../../src/KeepassDatabase.vue'
 import DatabaseView from '../../src/components/DatabaseView.vue'
 import UnlockForm from '../../src/components/UnlockForm.vue'
 import { UnsupportedBrowserError } from '../../src/helpers/kdbx'
-import { NoContentMessageStub } from './stubs'
 
 function createDatabase(groupName: string) {
   const credentials = new kdbxweb.Credentials(kdbxweb.ProtectedValue.fromString('secret'))
@@ -118,7 +117,12 @@ function createWrapper() {
       mocks: defaultComponentMocks(),
       provide: defaultComponentMocks(),
       plugins: [...defaultPlugins()],
-      stubs: { NoContentMessage: NoContentMessageStub, OcIcon: true }
+      stubs: {
+        NoContentMessage: {
+          template: '<div class="no-content-message"><slot name="message" /></div>'
+        },
+        OcIcon: true
+      }
     }
   })
   return { wrapper, load }

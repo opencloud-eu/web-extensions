@@ -3,7 +3,6 @@ import { defaultComponentMocks, defaultPlugins, mount } from '@opencloud-eu/web-
 import { useMessages } from '@opencloud-eu/web-pkg'
 import EntryList from '../../../src/components/EntryList.vue'
 import type { KeepassEntry } from '../../../src/helpers/kdbx'
-import { NoContentMessageStub } from '../stubs'
 
 const entries: KeepassEntry[] = [
   {
@@ -85,7 +84,12 @@ function createWrapper({ entries: listEntries = entries }: { entries?: KeepassEn
         mocks: defaultComponentMocks(),
         provide: defaultComponentMocks(),
         plugins: [...defaultPlugins()],
-        stubs: { NoContentMessage: NoContentMessageStub, OcIcon: true }
+        stubs: {
+          NoContentMessage: {
+            template: '<div class="no-content-message"><slot name="message" /></div>'
+          },
+          OcIcon: true
+        }
       }
     })
   }
