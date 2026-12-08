@@ -16,7 +16,12 @@ export class BpmnPage {
   async addTask() {
     await this.page.locator('.djs-palette .entry[data-action="create.task"]').click()
     await this.canvas.click({ position: { x: 400, y: 300 } })
-    await expect(this.canvas.locator('.djs-shape[data-element-id^="Activity_"]')).toBeVisible()
+    const label = this.canvas.locator('.djs-direct-editing-content')
+    await label.fill('Task')
+    await label.press('Enter')
+    await expect(this.canvas.locator('.djs-shape[data-element-id^="Activity_"]')).toContainText(
+      'Task'
+    )
   }
 
   async save() {
