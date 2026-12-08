@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test'
+import { expect, Locator, Page } from '@playwright/test'
 
 export class BpmnPage {
   readonly page: Page
@@ -11,6 +11,12 @@ export class BpmnPage {
     this.canvas = this.page.locator('.bpmn-canvas')
     this.toolbar = this.page.locator('.bpmn-toolbar')
     this.closeBtn = this.page.locator('#app-top-bar-close')
+  }
+
+  async addTask() {
+    await this.page.locator('.djs-palette .entry[data-action="create.task"]').click()
+    await this.canvas.click({ position: { x: 400, y: 300 } })
+    await expect(this.canvas.locator('.djs-shape[data-element-id^="Activity_"]')).toBeVisible()
   }
 
   async save() {

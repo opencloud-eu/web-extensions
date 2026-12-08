@@ -24,6 +24,7 @@ test('create bpmn file', async () => {
   await expect(bpmnPage.canvas).toBeVisible()
   await expect(bpmnPage.toolbar).toBeVisible()
 
+  await bpmnPage.addTask()
   await bpmnPage.save()
   await bpmnPage.close()
 })
