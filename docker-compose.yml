@@ -59,7 +59,11 @@ services:
       - ./packages/web-app-progress-bars/dist:/web/apps/progress-bars
       - ./packages/web-app-unzip/dist:/web/apps/unzip
     depends_on:
-      - traefik
+      traefik:
+        condition: service_started
+      # the search service gives up when Tika does not answer at startup
+      tika-service:
+        condition: service_completed_successfully
 
   yjs:
     image: opencloudeu/yjs:1.1.1@sha256:370ea8387e7896470b0c52d38769359ad5772d79a403d1bb5eb6d047b0789b35
@@ -102,7 +106,7 @@ services:
     depends_on:
       - tika
     command:
-      - 'wait-for -it tika:9998 -t 300'
+      - 'tika:9998'
 
   tika:
     image: apache/tika:4.2.0-2@sha256:0f0fbd7f053a2a9941b816ce6d6974493f5527f40c4d3491f9c2cecec30e612c
