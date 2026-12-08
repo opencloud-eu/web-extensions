@@ -44,12 +44,12 @@ export function useScrollPursuit(options: {
       [
         { boxShadow: '0 0 0 0 transparent' },
         {
-          boxShadow: '0 0 0 4px var(--oc-role-primary), 0 0 28px 10px var(--oc-role-primary)',
-          offset: 0.4
+          boxShadow: '0 0 0 3px var(--oc-role-primary), 0 0 12px 2px var(--oc-role-primary)',
+          offset: 0.2
         },
         { boxShadow: '0 0 0 0 transparent' }
       ],
-      { duration: 1200, iterations: 3 }
+      { duration: 700 }
     )
     animation.finished
       .catch((): undefined => undefined)
