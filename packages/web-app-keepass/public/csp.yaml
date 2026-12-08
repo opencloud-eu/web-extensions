@@ -1,0 +1,6 @@
+directives:
+  worker-src:
+    - "'self'"
+    - 'blob:'
+  script-src:
+    - "'wasm-unsafe-eval'"

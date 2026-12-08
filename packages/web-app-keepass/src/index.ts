@@ -1,18 +1,18 @@
-import { AppWrapperRoute, defineWebApplication } from '@opencloud-eu/web-pkg'
+import '@opencloud-eu/extension-sdk/tailwind.css'
 import { useGettext } from 'vue3-gettext'
+import {
+  AppWrapperRoute,
+  defineWebApplication,
+  type ApplicationInformation
+} from '@opencloud-eu/web-pkg'
 import App from './App.vue'
 import translations from '../l10n/translations.json'
 
-// setup argon2 worker
-import { KdbxwebInit } from './kdbx-init'
-KdbxwebInit.init()
-
 const applicationId = 'keepass'
+
 export default defineWebApplication({
   setup() {
     const { $gettext } = useGettext()
-
-    ;(async () => {})()
 
     const routes = [
       {
@@ -26,21 +26,21 @@ export default defineWebApplication({
         }),
         meta: {
           authContext: 'hybrid',
-          title: $gettext('Keepass'),
+          title: $gettext('KeePass'),
           patchCleanPath: true
         }
       }
     ]
 
-    const appInfo = {
-      name: $gettext('Keepass'),
+    const appInfo: ApplicationInformation = {
+      name: $gettext('KeePass'),
       id: applicationId,
       icon: 'lock',
       defaultExtension: 'kdbx',
       extensions: [
         {
           extension: 'kdbx',
-          routeName: 'keepass'
+          routeName: applicationId
         }
       ]
     }

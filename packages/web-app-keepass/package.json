@@ -1,8 +1,8 @@
 {
-  "name": "keepass",
+  "name": "web-app-keepass",
   "version": "1.0.0",
   "private": true,
-  "description": "OpenCloud Web Keepass",
+  "description": "OpenCloud Web KeePass database viewer",
   "license": "AGPL-3.0",
   "type": "module",
   "scripts": {
@@ -11,12 +11,14 @@
     "check:types": "vue-tsc --noEmit",
     "test:unit": "NODE_OPTIONS=--unhandled-rejections=throw vitest"
   },
+  "dependencies": {
+    "@phi-ag/argon2": "^0.6.4",
+    "kdbxweb": "^2.1.1"
+  },
   "devDependencies": {
-    "@opencloud-eu/web-client": "^3.0.0",
-    "@opencloud-eu/web-pkg": "^3.0.0",
-    "argon2-browser": "^1.15.4",
-    "kdbxweb": "^2.1.1",
+    "@opencloud-eu/web-client": "^8.0.0",
+    "@opencloud-eu/web-pkg": "^8.0.0",
     "vue": "^3.4.21",
-    "vue3-gettext": "^2.4.0"
+    "vue3-gettext": "^4.0.0"
   }
 }

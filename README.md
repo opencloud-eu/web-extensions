@@ -16,6 +16,7 @@ This repository contains a collection of [OpenCloud Web](https://github.com/open
 - [web-app-external-sites](./packages/web-app-external-sites/)
 - [web-app-importer](./packages/web-app-importer/)
 - [web-app-json-viewer](./packages/web-app-json-viewer/)
+- [web-app-keepass](./packages/web-app-keepass/)
 - [web-app-maps](./packages/web-app-maps/)
 - [web-app-notes](./packages/web-app-notes/)
 - [web-app-pastebin](./packages/web-app-pastebin/)
