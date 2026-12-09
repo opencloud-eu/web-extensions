@@ -6,6 +6,9 @@ importers:
   .:
     configDependencies: {}
     packageManagerDependencies:
+      '@pnpm/exe':
+        specifier: 12.23.0
+        version: 12.23.0
       pnpm:
         specifier: 12.23.0
         version: 12.23.0
@@ -100,6 +103,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@pnpm/exe@12.23.0':
+    resolution: {integrity: sha512-ZxkcgirAe9PKSxOPSm7uOko6XSLojJAhdAY1LtRUTfBwR5vnSHuUiOUdwQeTQcRIjwD4VS7MyHm5B2JOoZMFwA==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   pnpm@12.23.0:
     resolution: {integrity: sha512-AtqU/68TP0YHQyKv5VL5DUC19xriWa77zNrMUIWx1hfpjWXgEx9XSLm2dEWXjuUFXX1ZpHPx7vDVBIVP781ZdQ==}
     engines: {node: '>=18'}
@@ -155,6 +163,25 @@ snapshots:
   '@pnpm/exe.win32-x64@12.23.0':
     optional: true
 
+  '@pnpm/exe@12.23.0':
+    optionalDependencies:
+      '@pnpm/exe.android-arm64': 12.23.0
+      '@pnpm/exe.android-x64': 12.23.0
+      '@pnpm/exe.darwin-arm64': 12.23.0
+      '@pnpm/exe.darwin-x64': 12.23.0
+      '@pnpm/exe.freebsd-x64': 12.23.0
+      '@pnpm/exe.linux-arm64': 12.23.0
+      '@pnpm/exe.linux-arm64-musl': 12.23.0
+      '@pnpm/exe.linux-loong64': 12.23.0
+      '@pnpm/exe.linux-ppc64': 12.23.0
+      '@pnpm/exe.linux-riscv64': 12.23.0
+      '@pnpm/exe.linux-s390x': 12.23.0
+      '@pnpm/exe.linux-x64': 12.23.0
+      '@pnpm/exe.linux-x64-musl': 12.23.0
+      '@pnpm/exe.netbsd-x64': 12.23.0
+      '@pnpm/exe.win32-arm64': 12.23.0
+      '@pnpm/exe.win32-x64': 12.23.0
+
   pnpm@12.23.0:
     optionalDependencies:
       '@pnpm/exe.android-arm64': 12.23.0
@@ -194,20 +221,20 @@ importers:
   .:
     devDependencies:
       '@opencloud-eu/eslint-config':
-        specifier: ^8.0.0
-        version: 8.3.0(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(vue-eslint-parser@10.4.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))
+        specifier: ^9.0.0
+        version: 9.0.0(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/parser@8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(vue-eslint-parser@10.4.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))
       '@opencloud-eu/extension-sdk':
-        specifier: ^8.1.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(node-fetch@3.3.2)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0)))(vue-tsc@3.3.14(typescript@6.0.3))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(node-fetch@3.3.2)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0)))(vue-tsc@3.3.14(typescript@6.0.3))(vue@3.5.47(typescript@6.0.3))
       '@opencloud-eu/prettier-config':
-        specifier: ^8.0.0
-        version: 8.3.0(prettier@3.10.2)
+        specifier: ^9.0.0
+        version: 9.0.0(prettier@3.10.2)
       '@opencloud-eu/tsconfig':
-        specifier: ^8.0.0
-        version: 8.3.0
+        specifier: ^9.0.0
+        version: 9.0.0
       '@opencloud-eu/web-test-helpers':
-        specifier: ^8.0.0
-        version: 8.3.0(a3248f0d96eb6dd9f6af4fc573160f40)
+        specifier: ^9.0.0
+        version: 9.0.0(481ce58e4c67426b4c5854fa94fec945)
       '@playwright/test':
         specifier: ^1.50.1
         version: 1.65.2
@@ -273,11 +300,11 @@ importers:
         version: 5.0.0(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       pinia:
         specifier: ^4.0.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
@@ -315,8 +342,8 @@ importers:
         specifier: ^4.2.3
         version: 4.2.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       vue:
         specifier: ^3.4.21
@@ -344,11 +371,11 @@ importers:
         version: 5.6.0
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       vue:
         specifier: ^3.4.21
         version: 3.5.47(typescript@6.0.3)
@@ -363,11 +390,11 @@ importers:
         version: 15.3.0
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.1.0(vue@3.5.47(typescript@6.0.3))
@@ -381,11 +408,11 @@ importers:
   packages/web-app-cast:
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@types/chromecast-caf-sender':
         specifier: ^1.0.8
         version: 1.0.11
@@ -399,11 +426,11 @@ importers:
   packages/web-app-draw-io:
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       qs:
         specifier: ^6.11.2
         version: 6.17.1
@@ -433,11 +460,11 @@ importers:
         version: 2.0.12(@excalidraw/excalidraw@0.18.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(yjs@13.6.33)
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@types/react':
         specifier: ^19.0.0
         version: 19.3.3
@@ -463,11 +490,11 @@ importers:
   packages/web-app-external-sites:
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       vue:
         specifier: ^3.4.21
         version: 3.5.47(typescript@6.0.3)
@@ -497,11 +524,11 @@ importers:
         version: 2.0.2(@uppy/core@6.3.2)
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@uppy/core':
         specifier: ^6.0.0
         version: 6.3.2
@@ -522,11 +549,11 @@ importers:
         version: 3.13.1(@typescript-eslint/types@8.71.1)
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       sass-embedded:
         specifier: ^1.98.0
         version: 1.108.2
@@ -540,11 +567,11 @@ importers:
   packages/web-app-maps:
     dependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@protomaps/basemaps':
         specifier: ^5.7.0
         version: 5.7.2
@@ -571,14 +598,14 @@ importers:
   packages/web-app-notes:
     dependencies:
       '@opencloud-eu/design-system':
-        specifier: ^7.0.0 || ^8.0.0
+        specifier: ^7.0.0 || ^8.0.0 || ^9.0.0
         version: 8.3.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       pinia:
         specifier: ^4.0.0
@@ -603,11 +630,11 @@ importers:
         version: 11.12.0
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.1.0(vue@3.5.47(typescript@6.0.3))
@@ -624,8 +651,8 @@ importers:
   packages/web-app-progress-bars:
     devDependencies:
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.1.0(vue@3.5.47(typescript@6.0.3))
@@ -643,11 +670,11 @@ importers:
         version: 2.25.1
     devDependencies:
       '@opencloud-eu/web-client':
-        specifier: ^8.0.0
-        version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^9.0.0
+        version: 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@opencloud-eu/web-pkg':
-        specifier: ^8.0.0
-        version: 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^9.0.0
+        version: 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       vue:
         specifier: ^3.4.21
         version: 3.5.47(typescript@6.0.3)
@@ -782,9 +809,6 @@ packages:
 
   '@bufbuild/protobuf@2.16.0':
     resolution: {integrity: sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q==}
-
-  '@buttercup/fetch@0.2.1':
-    resolution: {integrity: sha512-sCgECOx8wiqY8NN1xN22BqqKzXYIG2AicNLlakOAI4f0WgyLVUbAigMf8CZhBtJxdudTcB1gD5lciqi44jwJvg==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -1348,35 +1372,40 @@ packages:
     peerDependencies:
       pinia: ^3.0.3 || ^4.0.0
 
-  '@opencloud-eu/eslint-config@8.3.0':
-    resolution: {integrity: sha512-dhHiD0oXHBrr58/FonagpR2dNO/NEGFfNQ3vzBt02/1MxWSX2RIYESbMelgy6c69scWKgSFcDGNhz0NSu0JntQ==}
+  '@opencloud-eu/design-system@9.0.0':
+    resolution: {integrity: sha512-h5WD+lhp/EWYeR8/Or8swvBKkeaKb3UhXfGH1E3sT21HXRUFQFuMwc2K2dnLEUJN5HTHUkp0rxIzCOPJ1sImqQ==}
+    peerDependencies:
+      pinia: ^3.0.3 || ^4.0.0
+
+  '@opencloud-eu/eslint-config@9.0.0':
+    resolution: {integrity: sha512-FQY0ebQayvYzXjPkARoEYUdofSoUx+07DUp7yjRj7ys+cGcmp7h0A7lrrK7MJncMOUlIDK0DyDrxeIp5a/WqyQ==}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
 
-  '@opencloud-eu/extension-sdk@8.3.0':
-    resolution: {integrity: sha512-L9Y2DACiaqN+Faa/DFZynjbWgwE1BsrENi7/X7OmiIlolMdjXb9llKkN/3LVA5LPTWWODW/IBFfx546JQNABDQ==}
+  '@opencloud-eu/extension-sdk@9.0.0':
+    resolution: {integrity: sha512-zpi1RGrkImYKBoR4w3dFRHPdYjgyjc7DaziooAag8+RB8RuNr/iZpX/YsOEIHm1b6ZI3WxLAGK0Xju0E49LGeQ==}
     peerDependencies:
       vite: ^7.2.0 || ^8.0.0
       vitest: ^4.0.0 || ^5.0.0
 
-  '@opencloud-eu/prettier-config@8.3.0':
-    resolution: {integrity: sha512-dkOHiaVr0togADZb2ZYzC1SZkQE3Jp63oTgAixvUaneTAF0NfFeOpl1Y34J/HxUtI4d+4Qjnq9KS0m5o8cxkyw==}
+  '@opencloud-eu/prettier-config@9.0.0':
+    resolution: {integrity: sha512-TmQb9VypMqdyeRhz2TvMkQX8JiA0FP+PJtY1wfgmnqCd/b2WAEbmq7qp98ZMO2SQkDiL+yn5KcID6HIn6dP5Rg==}
     peerDependencies:
       prettier: ^3.0.0
 
-  '@opencloud-eu/tsconfig@8.3.0':
-    resolution: {integrity: sha512-wm+ESmeOIEh/wSUeLD0+QOyfV80r49ywqKzvAnRqeMSeyjoBWU3neQ8flSwNJgVYv61Axi0GW9ax/EOudNGVYw==}
+  '@opencloud-eu/tsconfig@9.0.0':
+    resolution: {integrity: sha512-ZI5Tnswuuh89QPG5V2By3eKOpftyrtl/gFltrLdyqqyGTOBUAQgTOANenqE9AOvQUaxCI4RlGzWmaqgXgs71Ag==}
 
-  '@opencloud-eu/web-client@8.3.0':
-    resolution: {integrity: sha512-SDzsBn/ppjq92IAuZI/zPw49PgLSzzOtuHTjzHTGaeyoWB7oTrixzvSxGSfgwRrZgBveSbiQRRNGtZ5dJ+Clnw==}
+  '@opencloud-eu/web-client@9.0.0':
+    resolution: {integrity: sha512-K0Ljo+WmbY4hrh7f/PgMBLd0gyVihabiowKmbUNzT9IHDKTMnyL+prtbCUgtFH4ufLIxXTXyQQ3AgVbS4UEY/g==}
 
-  '@opencloud-eu/web-pkg@8.3.0':
-    resolution: {integrity: sha512-aeakAgx7O6wE1BQ0nFlRlmZR5YzxxW1W80zfE26oPxbKbYEZBVeYLPiXY/Irf4LRfWxvtxkWSMlZg2mQLpOMhQ==}
+  '@opencloud-eu/web-pkg@9.0.0':
+    resolution: {integrity: sha512-KH1FBOgpY2/HopyyWEileHlpuofPRjQtCWt6B+yFPKluNjh5N7cfyDVl74UvhRzdv7FSf//Vf6kqFx6pOMpRKA==}
 
-  '@opencloud-eu/web-test-helpers@8.3.0':
-    resolution: {integrity: sha512-Kpi8f8yAXvV5SMy5toEaD3rCtFdKVRqUIw6t8RtV3g1FG/8eMvEC8bMcSC/DwsaGUq5r6NxjpvcsUc6lc9V9/g==}
+  '@opencloud-eu/web-test-helpers@9.0.0':
+    resolution: {integrity: sha512-1ArGsskFz5W6Ny+El8i/zqt0gyX8g6qNcs0C0nlVJUTIqd1q6RqaT5vVQYkEqwR/rhVOcJ2tYpVqOI97Ysy1+A==}
     peerDependencies:
-      '@opencloud-eu/web-pkg': ^8.3.0
+      '@opencloud-eu/web-pkg': ^9.0.0
       '@vue/test-utils': ^2.4.6
       vue: ^3.5.10
 
@@ -2828,15 +2857,9 @@ packages:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
     engines: {node: '>= 0.4'}
 
-  balanced-match@1.0.2:
-    resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
-
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
-
-  base-64@1.0.0:
-    resolution: {integrity: sha512-kwDPIFCGx0NZHog36dj+tHiwP4QMzsZ3AgMViUBKI0+V5n4U0ufTCUMhnQ04diaRI8EX/QcPfql7zlhZ7j4zgg==}
 
   base64-arraybuffer@1.0.2:
     resolution: {integrity: sha512-I3yl4r9QB5ZRY3XuJVEPfc2XhZO6YweFPI+UovAzn+8/hb3oJ6lnysaFcjVpkCPfVWFUDvoZ8kmVDP7WyRtYtQ==}
@@ -2873,9 +2896,6 @@ packages:
   bpmn-moddle@10.3.1:
     resolution: {integrity: sha512-xjJ8GzseRkjjM0MX/rODVB6iv+rhGLt8FCHJIovLAjJsDEAUjITfyiJZYczJ4pp3wmesbY3sQR7eRT+q5uroVA==}
 
-  brace-expansion@2.1.7:
-    resolution: {integrity: sha512-uZbew1NqdmPDTMJ8ah1y+b+9QEJrfkXFk3RcTQw3X0jW/xRUvFKsg1CfQdSYGdTbXZWExtU3J3ccxtnfw1Fi0g==}
-
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
     engines: {node: 20 || >=22}
@@ -2893,9 +2913,6 @@ packages:
   buffer-image-size@0.6.4:
     resolution: {integrity: sha512-nEh+kZOPY1w+gcCMobZ6ETUp9WfibndnosbpwB1iJk/8Gt5ZF2bhS6+B6bPYz424KtwsR6Rflc3tCz1/ghX2dQ==}
     engines: {node: '>=4.0'}
-
-  byte-length@1.0.2:
-    resolution: {integrity: sha512-ovBpjmsgd/teRmgcPh23d4gJvxDoXtAzEL9xTfMU8Yc2kqCDb7L9jAG0XHl1nzuGl+h3ebCIF1i62UFyA9V/2Q==}
 
   cacheable@2.5.0:
     resolution: {integrity: sha512-60cyAOytib/OzBw1JNSoSV/boK1AtHryDIjvVBk7XbN4ugfkM3+Sry7fEjNgPMGgOjuaZPAp8ruZ0Cxafwyq9g==}
@@ -2935,9 +2952,6 @@ packages:
   chalk@4.1.2:
     resolution: {integrity: sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==}
     engines: {node: '>=10'}
-
-  charenc@0.0.2:
-    resolution: {integrity: sha512-yrLQ/yVUFXkzg7EDQsPieE/53+0RlaWTs+wBrvW36cyilJ2SaDWfl4Yj7MtLTXleV9uEKefbAGUPv2/iWSooRA==}
 
   chevrotain-allstar@0.3.1:
     resolution: {integrity: sha512-b7g+y9A0v4mxCW1qUhf3BSVPg+/NvGErk/dOkrDaHA0nQIQGAtrOjlX//9OQtRlSCy+x9rfB5N8yC71lH1nvMw==}
@@ -3084,9 +3098,6 @@ packages:
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
-
-  crypt@0.0.2:
-    resolution: {integrity: sha512-mCxBlsHFYh9C+HVpiEacem8FEBnMXgU9gy4zmNC+SXAZNB/1idgp/aulFJ4FgCi7GPEVbfyng092GqL2k2rmow==}
 
   css-line-break@2.1.0:
     resolution: {integrity: sha512-FHcKFCZcAha3LwfVBhCQbW2nCNbkZXn7KVUJcsT5/P8YmfsVja0FMPJr0B903j/E69HUphKiV9iQArX8SDYA4w==}
@@ -3280,10 +3291,6 @@ packages:
   deep-is@0.1.4:
     resolution: {integrity: sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==}
 
-  deepmerge@4.3.1:
-    resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
-    engines: {node: '>=0.10.0'}
-
   defu@6.1.7:
     resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
 
@@ -3370,10 +3377,6 @@ packages:
   enhanced-resolve@5.26.0:
     resolution: {integrity: sha512-9vhedylFonb2YGogzUKX6+Ja72gOJbN1QHAqdrvqLwhdl/QWbKopzoUC9EbQNVsAns/bx/4uyqalrQAoy1IByw==}
     engines: {node: '>=10.13.0'}
-
-  entities@6.0.1:
-    resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
-    engines: {node: '>=0.12'}
 
   entities@7.0.1:
     resolution: {integrity: sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==}
@@ -3769,9 +3772,6 @@ packages:
   hookified@2.2.0:
     resolution: {integrity: sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==}
 
-  hot-patcher@2.0.1:
-    resolution: {integrity: sha512-ECg1JFG0YzehicQaogenlcs2qg6WsXQsxtnbr1i696u5tLUjtJdQAh0u2g0Q5YV45f263Ta1GnUJsc8WIfJf4Q==}
-
   htm@3.1.1:
     resolution: {integrity: sha512-983Vyg8NwUE7JkZ6NmOqpCZ+sh1bKv2iYTlUkzlWmA5JD2acKoxd4KVxbMmxX/85mtfdnDmTFoNKcg5DGAvxNQ==}
 
@@ -3853,9 +3853,6 @@ packages:
   is-binary-path@2.1.0:
     resolution: {integrity: sha512-ZMERYes6pDydyuGidse7OsHxtbI7WVeUEozgR/g7rd0xUimYNlvZRE/K2MgZTjWy725IfelLeVcEM97mmtRGXw==}
     engines: {node: '>=8'}
-
-  is-buffer@1.1.6:
-    resolution: {integrity: sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w==}
 
   is-core-module@2.17.0:
     resolution: {integrity: sha512-J/vG0zBCbIKOQFfufSwyXdMrsohyJIUNkrnmo6WZGzoM7tr/lsbfW5b2BvisL6zsyMzK9UxV9L6c7AoFbyXHOA==}
@@ -3996,9 +3993,6 @@ packages:
   langium@3.3.1:
     resolution: {integrity: sha512-QJv/h939gDpvT+9SiLVlY7tZC3xB2qK57v0J04Sh9wpMb6MP1q8gB21L3WIo8T5P1MSMg3Ep14L7KkDCFG3y4w==}
     engines: {node: '>=16.0.0'}
-
-  layerr@3.0.0:
-    resolution: {integrity: sha512-tv754Ki2dXpPVApOrjTyRo4/QegVb9eVFq4mjqp4+NM5NaX7syQvN5BBNfV/ZpAHCEHV24XdUVrBAoka4jt3pA==}
 
   layout-base@1.0.2:
     resolution: {integrity: sha512-8h2oVEZNktL4BH2JCOI90iD1yXwL6iNW7KcCKT2QZgQJR2vbqDsldCTPRU9NifTCqHZci57XvQQ15YTu+sTYPg==}
@@ -4295,9 +4289,6 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
-  md5@2.3.0:
-    resolution: {integrity: sha512-T1GITYmFaKuO91vxyoQMFETst+O71VUPEU3ze5GNzDm0OWdP8v1ziTaAEPUr/3kLsY3Sftgz242A1SetQiDL7g==}
-
   memoize-one@6.0.0:
     resolution: {integrity: sha512-rkpe71W0N0c0Xz6QD0eJETuWAJGnJ9afsl1srmwPrI+yBCkge5EycXXbYRyvL29zZVUWQCY7InPRCv3GDXuZNw==}
 
@@ -4333,10 +4324,6 @@ packages:
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
-
-  minimatch@9.0.9:
-    resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==}
-    engines: {node: '>=16 || 14 >=14.17'}
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
@@ -4419,9 +4406,6 @@ packages:
   negotiator@0.6.3:
     resolution: {integrity: sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg==}
     engines: {node: '>= 0.6'}
-
-  nested-property@4.0.0:
-    resolution: {integrity: sha512-yFehXNWRs4cM0+dz7QxCd06hTbWbSkV0ISsqBfkntU6TOY4Qm3Q88fRRLOddkGh2Qq6dZvnKVAahfhjcUvLnyA==}
 
   nipplejs@0.10.2:
     resolution: {integrity: sha512-XGxFY8C2DOtobf1fK+MXINTzkkXJLjZDDpfQhOUZf4TSytbc9s4bmA0lB9eKKM8iDivdr9NQkO7DpIQfsST+9g==}
@@ -4531,9 +4515,6 @@ packages:
     resolution: {integrity: sha512-1Y1A//QUXEZK7YKz+rD9WydcE1+EuPr6ZBgKecAB8tmoW6UFv0NREVJe1p+jRxtThkcbbKkfwIbWJe/IeE6m2Q==}
     engines: {node: '>=0.10.0'}
 
-  password-sheriff@2.0.0:
-    resolution: {integrity: sha512-wt/vYZVdrROLi6LWBBsau8lM0V24KTvtzN62Iunh+C6dV+5q8Jn1HccOBO6dmm8+4IuM7plSUyD2ZV6ykSIj6g==}
-
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
 
@@ -4558,9 +4539,6 @@ packages:
 
   path-parse@1.0.7:
     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
-
-  path-posix@1.0.0:
-    resolution: {integrity: sha512-1gJ0WpNIiYcQydgg3Ed8KzvIqTsDpNwq+cjBCssvBtuTWjEqY1AW+i+OepiEMqDCzyro9B2sLAe4RBPajMYFiA==}
 
   path-scurry@2.0.2:
     resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
@@ -5320,10 +5298,6 @@ packages:
   url-join@4.0.1:
     resolution: {integrity: sha512-jk1+QP6ZJqyOiuEI9AEWQfju/nB2Pw466kbA0LEZljHwKeMgd9WrAEgEGxjPDD2+TNbbb37rTyhEfrCXfuKXnA==}
 
-  url-join@5.0.0:
-    resolution: {integrity: sha512-n2huDr9h9yzd6exQVnH/jU5mr+Pfx08LRXXZhkLLetAMESRj+anQsTAh940iMrIetKAmry9coFuZQ2jY8/p3WA==}
-    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
-
   url-parse@1.5.10:
     resolution: {integrity: sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==}
 
@@ -5566,10 +5540,6 @@ packages:
   web-streams-polyfill@3.3.3:
     resolution: {integrity: sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==}
     engines: {node: '>= 8'}
-
-  webdav@5.11.0:
-    resolution: {integrity: sha512-DbUS8rHvWse55EiHM0q5q1z3eVRCLWW7Va7mUqA2/JJdQHIew4Op2HTglHkBJDOAVrQeQf0I+REUJkIrYqtL+w==}
-    engines: {node: '>=14'}
 
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
@@ -5898,10 +5868,6 @@ snapshots:
   '@braintree/sanitize-url@7.1.2': {}
 
   '@bufbuild/protobuf@2.16.0': {}
-
-  '@buttercup/fetch@0.2.1':
-    optionalDependencies:
-      node-fetch: 3.3.2
 
   '@cacheable/memory@2.2.0':
     dependencies:
@@ -7055,9 +7021,41 @@ snapshots:
       - vue
       - webpack
 
-  '@opencloud-eu/eslint-config@8.3.0(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(vue-eslint-parser@10.4.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@opencloud-eu/design-system@9.0.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@typescript-eslint/parser': 8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@emoji-mart/data': 1.2.1
+      '@floating-ui/dom': 1.8.0
+      '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      dompurify: 3.4.16
+      emoji-mart: 5.6.0
+      focus-trap: 8.2.3
+      focus-trap-vue: 4.1.0(focus-trap@8.2.3)(vue@3.5.47(typescript@6.0.3))
+      fuse.js: 7.5.0
+      lodash-es: 4.18.1
+      luxon: 3.7.2
+      pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
+      vue-inline-svg: 5.0.0(vue@3.5.47(typescript@6.0.3))
+      vue-router: 5.6.1(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+      vue-select: 4.0.0-beta.6(vue@3.5.47(typescript@6.0.3))
+      vue3-gettext: 4.0.1(vue@3.5.47(typescript@6.0.3))
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - '@farmfe/core'
+      - '@pinia/colada'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - '@vue/compiler-sfc'
+      - bun-types-no-globals
+      - esbuild
+      - rolldown
+      - rollup
+      - unloader
+      - vite
+      - vue
+      - webpack
+
+  '@opencloud-eu/eslint-config@9.0.0(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/parser@8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(vue-eslint-parser@10.4.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))':
+    dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-config-prettier: 10.1.8(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
       eslint-plugin-unused-imports: 4.4.1(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -7067,10 +7065,11 @@ snapshots:
     transitivePeerDependencies:
       - '@stylistic/eslint-plugin'
       - '@typescript-eslint/eslint-plugin'
+      - '@typescript-eslint/parser'
       - supports-color
       - vue-eslint-parser
 
-  '@opencloud-eu/extension-sdk@8.3.0(debug@4.4.3(supports-color@8.1.1))(node-fetch@3.3.2)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0)))(vue-tsc@3.3.14(typescript@6.0.3))(vue@3.5.47(typescript@6.0.3))':
+  '@opencloud-eu/extension-sdk@9.0.0(debug@4.4.3(supports-color@8.1.1))(node-fetch@3.3.2)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0)))(vue-tsc@3.3.14(typescript@6.0.3))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@module-federation/vite': 1.14.2(debug@4.4.3(supports-color@8.1.1))(node-fetch@3.3.2)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue-tsc@3.3.14(typescript@6.0.3))
       '@tailwindcss/vite': 4.3.3(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))
@@ -7089,34 +7088,33 @@ snapshots:
       - vue
       - vue-tsc
 
-  '@opencloud-eu/prettier-config@8.3.0(prettier@3.10.2)':
+  '@opencloud-eu/prettier-config@9.0.0(prettier@3.10.2)':
     dependencies:
       prettier: 3.10.2
 
-  '@opencloud-eu/tsconfig@8.3.0': {}
+  '@opencloud-eu/tsconfig@9.0.0': {}
 
-  '@opencloud-eu/web-client@8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@opencloud-eu/web-client@9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@casl/ability': 7.0.1
       '@microsoft/fetch-event-source': 2.0.1
+      '@nodable/entities': 3.1.0
       axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       fast-xml-parser: 5.11.2
       lodash-es: 4.18.1
-      uuid: 14.0.3
-      webdav: 5.11.0
       zod: 4.6.7
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@opencloud-eu/web-pkg@8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))':
+  '@opencloud-eu/web-pkg@9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@casl/ability': 7.0.1
       '@casl/vue': 3.0.1(@casl/ability@7.0.1)(vue@3.5.47(typescript@6.0.3))
       '@hocuspocus/provider': 4.7.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       '@microsoft/fetch-event-source': 2.0.1
-      '@opencloud-eu/design-system': 8.3.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
-      '@opencloud-eu/web-client': 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@opencloud-eu/design-system': 9.0.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+      '@opencloud-eu/web-client': 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@tiptap/core': 3.31.4(@tiptap/pm@3.31.4)
       '@tiptap/extension-bubble-menu': 3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)
       '@tiptap/extension-code': 3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))
@@ -7155,7 +7153,6 @@ snapshots:
       '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))
       axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       cropperjs: 2.2.0
-      deepmerge: 4.3.1
       dompurify: 3.4.16
       filesize: 11.0.25
       fuse.js: 7.5.0
@@ -7166,12 +7163,9 @@ snapshots:
       marked: 17.0.6
       oidc-client-ts: 3.5.0
       p-queue: 9.3.3
-      password-sheriff: 2.0.0
       pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
       qs: 6.17.1
-      uuid: 14.0.3
       vue-concurrency: 5.0.3(vue@3.5.47(typescript@6.0.3))
-      vue-inline-svg: 5.0.0(vue@3.5.47(typescript@6.0.3))
       vue-router: 5.6.1(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       vue3-gettext: 4.0.1(vue@3.5.47(typescript@6.0.3))
       y-protocols: 1.0.7(yjs@13.6.33)
@@ -7204,13 +7198,13 @@ snapshots:
       - vue
       - webpack
 
-  '@opencloud-eu/web-test-helpers@8.3.0(a3248f0d96eb6dd9f6af4fc573160f40)':
+  '@opencloud-eu/web-test-helpers@9.0.0(481ce58e4c67426b4c5854fa94fec945)':
     dependencies:
       '@casl/ability': 7.0.1
       '@casl/vue': 3.0.1(@casl/ability@7.0.1)(vue@3.5.47(typescript@6.0.3))
-      '@opencloud-eu/design-system': 8.3.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
-      '@opencloud-eu/web-client': 8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
-      '@opencloud-eu/web-pkg': 8.3.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+      '@opencloud-eu/design-system': 9.0.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
+      '@opencloud-eu/web-client': 9.0.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@opencloud-eu/web-pkg': 9.0.0(@floating-ui/dom@1.8.0)(@tiptap/extension-code-block@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@vue/compiler-sfc@3.5.47)(@vue/devtools-api@8.2.1)(debug@4.4.3(supports-color@8.1.1))(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(rolldown@1.3.4)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vue@3.5.47(typescript@6.0.3))
       '@pinia/testing': 2.0.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))
       '@vue/test-utils': 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
       axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -8705,11 +8699,7 @@ snapshots:
 
   axobject-query@4.1.0: {}
 
-  balanced-match@1.0.2: {}
-
   balanced-match@4.0.4: {}
-
-  base-64@1.0.0: {}
 
   base64-arraybuffer@1.0.2:
     optional: true
@@ -8759,10 +8749,6 @@ snapshots:
       moddle: 8.2.1
       moddle-xml: 12.3.1(moddle@8.2.1)
 
-  brace-expansion@2.1.7:
-    dependencies:
-      balanced-match: 1.0.2
-
   brace-expansion@5.0.12:
     dependencies:
       balanced-match: 4.0.4
@@ -8778,8 +8764,6 @@ snapshots:
   buffer-image-size@0.6.4:
     dependencies:
       '@types/node': 26.6.11
-
-  byte-length@1.0.2: {}
 
   cacheable@2.5.0:
     dependencies:
@@ -8834,8 +8818,6 @@ snapshots:
     dependencies:
       ansi-styles: 4.3.0
       supports-color: 7.2.0
-
-  charenc@0.0.2: {}
 
   chevrotain-allstar@0.3.1(chevrotain@11.0.3):
     dependencies:
@@ -8977,8 +8959,6 @@ snapshots:
       path-key: 3.1.1
       shebang-command: 2.0.0
       which: 2.0.2
-
-  crypt@0.0.2: {}
 
   css-line-break@2.1.0:
     dependencies:
@@ -9189,8 +9169,6 @@ snapshots:
 
   deep-is@0.1.4: {}
 
-  deepmerge@4.3.1: {}
-
   defu@6.1.7: {}
 
   delaunator@5.1.0:
@@ -9290,8 +9268,6 @@ snapshots:
     dependencies:
       graceful-fs: 4.2.11
       tapable: 2.3.3
-
-  entities@6.0.1: {}
 
   entities@7.0.1: {}
 
@@ -9678,8 +9654,6 @@ snapshots:
 
   hookified@2.2.0: {}
 
-  hot-patcher@2.0.1: {}
-
   htm@3.1.1: {}
 
   html-encoding-sniffer@3.0.0:
@@ -9766,8 +9740,6 @@ snapshots:
   is-binary-path@2.1.0:
     dependencies:
       binary-extensions: 2.3.0
-
-  is-buffer@1.1.6: {}
 
   is-core-module@2.17.0:
     dependencies:
@@ -9888,8 +9860,6 @@ snapshots:
       vscode-languageserver: 9.0.1
       vscode-languageserver-textdocument: 1.0.15
       vscode-uri: 3.0.8
-
-  layerr@3.0.0: {}
 
   layout-base@1.0.2: {}
 
@@ -10145,12 +10115,6 @@ snapshots:
       tiny-emitter: 2.1.0
       typed-function: 4.2.1
 
-  md5@2.3.0:
-    dependencies:
-      charenc: 0.0.2
-      crypt: 0.0.2
-      is-buffer: 1.1.6
-
   memoize-one@6.0.0: {}
 
   mermaid@11.17.2:
@@ -10205,10 +10169,6 @@ snapshots:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
-
-  minimatch@9.0.9:
-    dependencies:
-      brace-expansion: 2.1.7
 
   minimist@1.2.8: {}
 
@@ -10266,8 +10226,6 @@ snapshots:
   natural-compare@1.4.0: {}
 
   negotiator@0.6.3: {}
-
-  nested-property@4.0.0: {}
 
   nipplejs@0.10.2: {}
 
@@ -10369,8 +10327,6 @@ snapshots:
 
   parse-passwd@1.0.0: {}
 
-  password-sheriff@2.0.0: {}
-
   path-browserify@1.0.1: {}
 
   path-data-parser@0.1.0: {}
@@ -10384,8 +10340,6 @@ snapshots:
   path-key@3.1.1: {}
 
   path-parse@1.0.7: {}
-
-  path-posix@1.0.0: {}
 
   path-scurry@2.0.2:
     dependencies:
@@ -11136,8 +11090,6 @@ snapshots:
 
   url-join@4.0.1: {}
 
-  url-join@5.0.0: {}
-
   url-parse@1.5.10:
     dependencies:
       querystringify: 2.2.0
@@ -11373,24 +11325,6 @@ snapshots:
   w3c-keyname@2.2.8: {}
 
   web-streams-polyfill@3.3.3: {}
-
-  webdav@5.11.0:
-    dependencies:
-      '@buttercup/fetch': 0.2.1
-      '@nodable/entities': 3.1.0
-      base-64: 1.0.0
-      byte-length: 1.0.2
-      entities: 6.0.1
-      fast-xml-parser: 5.11.2
-      hot-patcher: 2.0.1
-      layerr: 3.0.0
-      md5: 2.3.0
-      minimatch: 9.0.9
-      nested-property: 4.0.0
-      node-fetch: 3.3.2
-      path-posix: 1.0.0
-      url-join: 5.0.0
-      url-parse: 1.5.10
 
   webpack-virtual-modules@0.6.2: {}
 

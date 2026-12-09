@@ -19,8 +19,8 @@
     "zod": "^4.3.0"
   },
   "peerDependencies": {
-    "@opencloud-eu/design-system": "^7.0.0 || ^8.0.0",
-    "@opencloud-eu/web-client": "^8.0.0",
-    "@opencloud-eu/web-pkg": "^8.0.0"
+    "@opencloud-eu/design-system": "^7.0.0 || ^8.0.0 || ^9.0.0",
+    "@opencloud-eu/web-client": "^9.0.0",
+    "@opencloud-eu/web-pkg": "^9.0.0"
   }
 }

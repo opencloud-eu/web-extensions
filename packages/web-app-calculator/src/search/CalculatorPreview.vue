@@ -42,7 +42,7 @@ const formattedResult = computed(() => {
     return errorMessages[name]()
   }
   const raw = Number(name)
-  if (isNaN(raw)) {
+  if (Number.isNaN(raw)) {
     return name
   }
   return new Intl.NumberFormat(currentLocale).format(raw)

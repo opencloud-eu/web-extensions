@@ -30,3 +30,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   # Renovate security update: glob@14.0.3
   - glob@14.0.3
+  # first-party packages
+  - '@opencloud-eu/*'
