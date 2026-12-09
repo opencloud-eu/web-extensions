@@ -203,8 +203,8 @@ importers:
         specifier: ^8.0.0
         version: 8.3.0(prettier@3.10.2)
       '@opencloud-eu/tsconfig':
-        specifier: ^8.0.0
-        version: 8.3.0
+        specifier: ^9.0.0
+        version: 9.0.0
       '@opencloud-eu/web-test-helpers':
         specifier: ^8.0.0
         version: 8.3.0(a3248f0d96eb6dd9f6af4fc573160f40)
@@ -1364,8 +1364,8 @@ packages:
     peerDependencies:
       prettier: ^3.0.0
 
-  '@opencloud-eu/tsconfig@8.3.0':
-    resolution: {integrity: sha512-wm+ESmeOIEh/wSUeLD0+QOyfV80r49ywqKzvAnRqeMSeyjoBWU3neQ8flSwNJgVYv61Axi0GW9ax/EOudNGVYw==}
+  '@opencloud-eu/tsconfig@9.0.0':
+    resolution: {integrity: sha512-ZI5Tnswuuh89QPG5V2By3eKOpftyrtl/gFltrLdyqqyGTOBUAQgTOANenqE9AOvQUaxCI4RlGzWmaqgXgs71Ag==}
 
   '@opencloud-eu/web-client@8.3.0':
     resolution: {integrity: sha512-SDzsBn/ppjq92IAuZI/zPw49PgLSzzOtuHTjzHTGaeyoWB7oTrixzvSxGSfgwRrZgBveSbiQRRNGtZ5dJ+Clnw==}
@@ -3690,6 +3690,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@15.0.0:
     resolution: {integrity: sha512-tiRK5MxAsWTadBLU7T3r2hanLM785BdqH9cfQ9wSTQNU+yULR5gTNiHjB1jpp88qIbX1U+rdrCUXhNv9A2G91g==}
@@ -7093,7 +7094,7 @@ snapshots:
     dependencies:
       prettier: 3.10.2
 
-  '@opencloud-eu/tsconfig@8.3.0': {}
+  '@opencloud-eu/tsconfig@9.0.0': {}
 
   '@opencloud-eu/web-client@8.3.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
