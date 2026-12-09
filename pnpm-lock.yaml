@@ -200,8 +200,8 @@ importers:
         specifier: ^8.1.0
         version: 8.3.0(debug@4.4.3(supports-color@8.1.1))(node-fetch@3.3.2)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0))(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.36.0)))(vue-tsc@3.3.14(typescript@6.0.3))(vue@3.5.47(typescript@6.0.3))
       '@opencloud-eu/prettier-config':
-        specifier: ^8.0.0
-        version: 8.3.0(prettier@3.10.2)
+        specifier: ^9.0.0
+        version: 9.0.0(prettier@3.10.2)
       '@opencloud-eu/tsconfig':
         specifier: ^8.0.0
         version: 8.3.0
@@ -1359,8 +1359,8 @@ packages:
       vite: ^7.2.0 || ^8.0.0
       vitest: ^4.0.0 || ^5.0.0
 
-  '@opencloud-eu/prettier-config@8.3.0':
-    resolution: {integrity: sha512-dkOHiaVr0togADZb2ZYzC1SZkQE3Jp63oTgAixvUaneTAF0NfFeOpl1Y34J/HxUtI4d+4Qjnq9KS0m5o8cxkyw==}
+  '@opencloud-eu/prettier-config@9.0.0':
+    resolution: {integrity: sha512-TmQb9VypMqdyeRhz2TvMkQX8JiA0FP+PJtY1wfgmnqCd/b2WAEbmq7qp98ZMO2SQkDiL+yn5KcID6HIn6dP5Rg==}
     peerDependencies:
       prettier: ^3.0.0
 
@@ -3690,6 +3690,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@15.0.0:
     resolution: {integrity: sha512-tiRK5MxAsWTadBLU7T3r2hanLM785BdqH9cfQ9wSTQNU+yULR5gTNiHjB1jpp88qIbX1U+rdrCUXhNv9A2G91g==}
@@ -7089,7 +7090,7 @@ snapshots:
       - vue
       - vue-tsc
 
-  '@opencloud-eu/prettier-config@8.3.0(prettier@3.10.2)':
+  '@opencloud-eu/prettier-config@9.0.0(prettier@3.10.2)':
     dependencies:
       prettier: 3.10.2
 
