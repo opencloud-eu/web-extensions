@@ -43,7 +43,9 @@ export default defineWebApplication({
           icon: { name: 'excalidraw', color: '#6965db', fillType: 'fill' },
           routeName: applicationId,
           newFileMenu: {
-            menuTitle: () => $gettext('Whiteboard')
+            menuTitle: () => $gettext('Whiteboard'),
+            description: () => $gettext('Sketch together'),
+            quickCreate: true
           }
         }
       ]

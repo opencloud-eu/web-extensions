@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0](https://github.com/opencloud-eu/web-extensions/releases/tag/excalidraw-v1.3.0) - 2026-12-09
+
+### ✨ Features
+
+- Show the whiteboard in the quick-create bar of the files app [[#727](https://github.com/opencloud-eu/web-extensions/pull/727)]
+
 ## [1.2.0](https://github.com/opencloud-eu/web-extensions/releases/tag/excalidraw-v1.2.0) - 2026-11-17
 
 ### ✨ Features
