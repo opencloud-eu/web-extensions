@@ -169,6 +169,21 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'], browserName: 'webkit', ignoreHTTPSErrors: true }
     },
     {
+      name: 'photos-chromium',
+      testDir: './packages/web-app-photos/tests/e2e',
+      use: { ...devices['Desktop Chrome'], browserName: 'chromium', ignoreHTTPSErrors: true }
+    },
+    {
+      name: 'photos-firefox',
+      testDir: './packages/web-app-photos/tests/e2e',
+      use: { ...devices['Desktop Firefox'], browserName: 'firefox', ignoreHTTPSErrors: true }
+    },
+    {
+      name: 'photos-webkit',
+      testDir: './packages/web-app-photos/tests/e2e',
+      use: { ...devices['Desktop Safari'], browserName: 'webkit', ignoreHTTPSErrors: true }
+    },
+    {
       name: 'pastebin-chromium',
       testDir: './packages/web-app-pastebin/tests/e2e',
       use: {
