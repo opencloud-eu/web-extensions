@@ -232,6 +232,32 @@ export function dayLabel(day: string, language: string): string {
   return label
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** "Today", "Yesterday", the weekday for the days before that, the full date from a week on */
+export function recentDayLabel(day: string, language: string, today = new Date()): string {
+  const [year, month, date] = day.split('-').map(Number)
+  const daysAgo = Math.round(
+    (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) -
+      Date.UTC(year, month - 1, date)) /
+      DAY_MS
+  )
+  if (daysAgo < 0 || daysAgo > 6) {
+    return dayLabel(day, language)
+  }
+  const cacheKey = `r|${language}|${day}|${daysAgo}`
+  let label = labelCache.get(cacheKey)
+  if (label === undefined) {
+    label =
+      daysAgo < 2
+        ? new Intl.RelativeTimeFormat(language, { numeric: 'auto' }).format(-daysAgo, 'day')
+        : new Date(year, month - 1, date).toLocaleDateString(language, { weekday: 'long' })
+    label = label.charAt(0).toLocaleUpperCase(language) + label.slice(1)
+    labelCache.set(cacheKey, label)
+  }
+  return label
+}
+
 export function monthYearLabel(key: string, language: string): string {
   const cacheKey = `m|${language}|${key}`
   let label = labelCache.get(cacheKey)

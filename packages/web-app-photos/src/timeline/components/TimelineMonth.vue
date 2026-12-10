@@ -10,9 +10,9 @@
       <h3
         class="ext:sticky ext:top-0 ext:z-10 ext:m-0 ext:bg-role-surface ext:py-2 ext:text-sm ext:font-semibold ext:text-role-on-surface"
       >
-        {{ dayLabel(group.day, currentLanguage) }}
+        {{ recentDayLabel(group.day, currentLanguage) }}
       </h3>
-      <div class="ext:flex ext:flex-wrap ext:gap-0.5 ext:pb-2">
+      <div class="ext:flex ext:flex-wrap ext:gap-1 ext:pb-2">
         <photo-tile
           v-for="photo in group.photos"
           :key="photo.id"
@@ -54,7 +54,7 @@
 import { computed, type CSSProperties } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { Photo } from '../../types'
-import { dayLabel, formatCount, groupPhotosByDay, monthYearLabel } from '../../helpers'
+import { formatCount, groupPhotosByDay, monthYearLabel, recentDayLabel } from '../../helpers'
 import { TimelineSection } from '../composables/usePhotoTimeline'
 import PhotoTile from './PhotoTile.vue'
 

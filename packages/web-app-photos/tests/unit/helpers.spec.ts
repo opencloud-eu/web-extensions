@@ -12,6 +12,7 @@ import {
   hashString,
   monthLabel,
   monthRangesBetween,
+  recentDayLabel,
   termsTokenKey,
   monthRange,
   sortedMonthBuckets,
@@ -321,5 +322,28 @@ describe('distributeWithMinimums', () => {
 
   it('falls back to the proportional split when the minimums exceed the total', () => {
     expect(distributeWithMinimums([1, 1], [14, 14], 20)).toEqual([10, 10])
+  })
+})
+
+describe('recentDayLabel', () => {
+  const today = new Date(2026, 11, 10, 9)
+
+  it.each([
+    ['2026-12-10', 'Today'],
+    ['2026-12-09', 'Yesterday'],
+    ['2026-12-08', 'Tuesday'],
+    ['2026-12-04', 'Friday'],
+    ['2026-12-03', 'Thu, December 3, 2026'],
+    ['2026-12-11', 'Fri, December 11, 2026']
+  ])('labels %s as %s', (day, label) => {
+    expect(recentDayLabel(day, 'en', today)).toBe(label)
+  })
+
+  it('follows the language', () => {
+    expect(recentDayLabel('2026-12-09', 'de', today)).toBe('Gestern')
+  })
+
+  it('counts calendar days, not hours', () => {
+    expect(recentDayLabel('2026-12-09', 'en', new Date(2026, 11, 10, 0, 5))).toBe('Yesterday')
   })
 })
