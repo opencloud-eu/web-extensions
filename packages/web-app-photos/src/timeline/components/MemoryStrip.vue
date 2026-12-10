@@ -1,79 +1,101 @@
 <template>
-  <section :aria-label="$gettext('Memories')">
-    <header class="ext:mb-4">
-      <h2 class="ext:m-0 ext:text-lg ext:font-semibold ext:text-role-on-surface">
-        {{ $gettext('Do you remember?') }}
-      </h2>
-      <p class="ext:m-0 ext:mt-1 ext:text-sm ext:text-role-on-surface-variant">
-        {{ subtitle }}
-      </p>
-    </header>
-
-    <div class="ext:rounded-xl ext:bg-role-surface-container">
-      <div
-        ref="scrollerEl"
-        class="memory-scroller ext:flex ext:snap-x ext:gap-8 ext:overflow-x-auto ext:px-4 ext:pt-5 ext:pb-6"
+  <section class="ext:relative" :aria-label="$gettext('Memories')">
+    <div
+      ref="scrollerEl"
+      class="photos-hidden-scrollbar ext:flex ext:snap-x ext:gap-2 ext:overflow-x-auto ext:rounded-lg"
+      @scroll.passive="updateEdges"
+    >
+      <button
+        v-for="card in cards"
+        :key="card.photo.id"
+        type="button"
+        class="ext:relative ext:aspect-video ext:h-44 ext:shrink-0 ext:cursor-pointer ext:snap-start ext:overflow-hidden ext:rounded-lg ext:border-0 ext:bg-cover ext:bg-center ext:p-0 ext:text-left ext:focus-visible:outline-2 ext:focus-visible:-outline-offset-2 ext:focus-visible:outline-role-primary"
+        :style="artStyle(card.photo)"
+        :aria-label="showInTimelineLabel(card.photo)"
+        :title="dayLabel(card.photo.takenDateTime.slice(0, 10), currentLanguage)"
+        @click="emit('select', card.photo)"
       >
-        <div
-          v-for="group in visibleGroups"
-          :key="group.year"
-          class="ext:flex ext:shrink-0 ext:snap-start ext:gap-4"
-        >
-          <div
-            class="ext:flex ext:w-14 ext:shrink-0 ext:flex-col ext:justify-center ext:gap-1 ext:border-l-2 ext:border-role-outline-variant ext:pl-3"
-          >
-            <span class="ext:font-mono ext:text-lg ext:font-semibold ext:text-role-on-surface">
-              {{ group.year }}
-            </span>
-            <span class="ext:text-xs ext:leading-4 ext:text-role-on-surface-variant">
-              {{ yearsAgoLabel(group.yearsAgo) }}
-            </span>
-          </div>
-          <button
-            v-for="photo in group.photos"
-            :key="photo.id"
-            type="button"
-            class="ext:cursor-pointer ext:rounded-[3px] ext:border-0 ext:bg-transparent ext:p-0 ext:text-left ext:transition-transform ext:hover:-translate-y-0.5 ext:focus-visible:outline-2 ext:focus-visible:outline-role-primary"
-            :aria-label="showInTimelineLabel(photo)"
-            :title="$gettext('Show in timeline')"
-            @click="emit('select', photo)"
-          >
-            <memory-polaroid :photo="photo" />
-          </button>
-        </div>
-      </div>
+        <span
+          class="ext:absolute ext:inset-x-0 ext:bottom-0 ext:h-1/2 ext:bg-linear-to-t ext:from-black/60 ext:to-transparent"
+        />
+        <span class="ext:absolute ext:bottom-2.5 ext:left-3 ext:text-base ext:text-white">
+          {{ yearsAgoLabel(card.yearsAgo) }}
+        </span>
+      </button>
     </div>
+    <button
+      v-if="canScrollBack"
+      type="button"
+      class="ext:left-3"
+      :class="scrollButtonClasses"
+      :aria-label="$gettext('Earlier memories')"
+      @click="scrollByPage(-1)"
+    >
+      <oc-icon name="arrow-left-s" fill-type="line" />
+    </button>
+    <button
+      v-if="canScrollOn"
+      type="button"
+      class="ext:right-3"
+      :class="scrollButtonClasses"
+      :aria-label="$gettext('More memories')"
+      @click="scrollByPage(1)"
+    >
+      <oc-icon name="arrow-right-s" fill-type="line" />
+    </button>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, unref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, unref, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { MemoryGroup, Photo } from '../../types'
-import { MemoryMode } from '../composables/useMemories'
-import MemoryPolaroid from './MemoryPolaroid.vue'
+import { dayLabel, placeholderArtFor } from '../../helpers'
 
-const { groups, mode } = defineProps<{
-  groups: MemoryGroup[]
-  mode: MemoryMode
-}>()
+const { groups } = defineProps<{ groups: MemoryGroup[] }>()
 
 const emit = defineEmits<{ select: [photo: Photo] }>()
 
-// budget the polaroids so every year stays visible without scrolling:
-// distribute the ones that fit round-robin across the groups
-const POLAROID_WIDTH = 192 // 160px photo + padding + gap
-const LABEL_WIDTH = 84 // year block incl. its gap
-const GROUP_GAP = 32
+const { $ngettext, $gettext, interpolate, current: currentLanguage } = useGettext()
+
+const scrollButtonClasses =
+  'ext:absolute ext:top-1/2 ext:flex ext:size-10 ext:-translate-y-1/2 ext:cursor-pointer ext:items-center ext:justify-center ext:rounded-full ext:border-0 ext:bg-role-surface ext:text-role-on-surface ext:shadow-md'
+
+/** one photo of every year first, then the next one of every year, so each year shows early */
+const cards = computed(() => {
+  const longest = Math.max(0, ...groups.map((group) => group.photos.length))
+  const result: { photo: Photo; yearsAgo: number }[] = []
+  for (let i = 0; i < longest; i++) {
+    for (const group of groups) {
+      if (group.photos[i]) {
+        result.push({ photo: group.photos[i], yearsAgo: group.yearsAgo })
+      }
+    }
+  }
+  return result
+})
 
 const scrollerEl = ref<HTMLElement | null>(null)
-const containerWidth = ref(0)
+const canScrollBack = ref(false)
+const canScrollOn = ref(false)
 let resizeObserver: ResizeObserver | undefined
 
+function updateEdges() {
+  const scroller = unref(scrollerEl)
+  if (!scroller) {
+    return
+  }
+  canScrollBack.value = scroller.scrollLeft > 1
+  canScrollOn.value = scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1
+}
+
+function scrollByPage(direction: 1 | -1) {
+  const scroller = unref(scrollerEl)
+  scroller?.scrollBy({ left: direction * scroller.clientWidth * 0.8, behavior: 'smooth' })
+}
+
 onMounted(() => {
-  resizeObserver = new ResizeObserver(([entry]) => {
-    containerWidth.value = entry.contentRect.width
-  })
+  resizeObserver = new ResizeObserver(updateEdges)
   if (unref(scrollerEl)) {
     resizeObserver.observe(unref(scrollerEl))
   }
@@ -81,44 +103,14 @@ onMounted(() => {
 
 onBeforeUnmount(() => resizeObserver?.disconnect())
 
-const visibleGroups = computed(() => {
-  const count = groups.length
-  if (!count) {
-    return []
-  }
-  const width = unref(containerWidth) || 1200
-  const budget = Math.max(
-    count,
-    Math.floor((width - count * LABEL_WIDTH - (count - 1) * GROUP_GAP) / POLAROID_WIDTH)
-  )
-  const perGroup = new Array<number>(count).fill(0)
-  let remaining = budget
-  let assignable = true
-  while (remaining > 0 && assignable) {
-    assignable = false
-    for (let i = 0; i < count && remaining > 0; i++) {
-      if (perGroup[i] < groups[i].photos.length) {
-        perGroup[i]++
-        remaining--
-        assignable = true
-      }
-    }
-  }
-  return groups.map((group, i) => ({
-    ...group,
-    photos: group.photos.slice(0, Math.max(1, perGroup[i]))
-  }))
-})
+watch(cards, () => nextTick(updateEdges))
 
-const { $ngettext, $gettext, interpolate, current: currentLanguage } = useGettext()
-
-const subtitle = computed(() => {
-  if (mode === 'day') {
-    return $gettext('On this day, over the years')
+function artStyle(photo: Photo) {
+  if (photo.thumbnailUrl) {
+    return { backgroundImage: `url(${photo.thumbnailUrl})` }
   }
-  const month = new Date().toLocaleDateString(currentLanguage, { month: 'long' })
-  return interpolate($gettext('In %{ month }, over the years'), { month })
-})
+  return { background: placeholderArtFor(photo.id) }
+}
 
 function yearsAgoLabel(yearsAgo: number): string {
   return $ngettext('%{ n } year ago', '%{ n } years ago', yearsAgo, { n: String(yearsAgo) })
@@ -128,16 +120,3 @@ function showInTimelineLabel(photo: Photo): string {
   return interpolate($gettext('Show %{ name } in the timeline'), { name: photo.name })
 }
 </script>
-
-<style scoped>
-.memory-scroller {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8px,
-    black calc(100% - 32px),
-    transparent
-  );
-  scrollbar-width: thin;
-}
-</style>

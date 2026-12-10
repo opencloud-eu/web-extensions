@@ -8,7 +8,7 @@ There is no import and no second copy. The files stay where they are, the app re
 
 - 🗓️ **One timeline for everything**: every photo by month and day, newest first, loaded as you scroll.
 - 🧭 **Jump through the years**: a rail on the side leads to any month of the library.
-- 💭 **Do you remember?**: the photos taken on this day in earlier years, on top of the timeline.
+- 💭 **Memories**: the photos taken on this day in earlier years, on top of the timeline.
 - 🔍 **A lightbox that stays out of the way**: slideshow, zoom up to the original file, motion photos and download.
 - 📊 **Statistics**: when you shot the most, with which camera and how.
 - 🔗 **Links that lead back**: the day you scrolled to and the open photo are part of the URL.
@@ -20,7 +20,7 @@ The timeline is the entry point of the app. It lists the whole library by month 
 
 - The rail on the side jumps to any month, by mouse, touch or keyboard.
 - The current day is part of the URL, so a link or a reload leads back to the same spot.
-- "Do you remember?" shows photos taken on this day in earlier years. A library with fewer than four of them gets the photos of this month in earlier years instead. A click on one jumps to it in the timeline.
+- The memories on top show photos taken on this day in earlier years. A library with fewer than four of them gets the photos of this month in earlier years instead. A click on one jumps to it in the timeline.
 
 ## Lightbox
 

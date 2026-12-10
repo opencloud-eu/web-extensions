@@ -30,7 +30,6 @@
           <memory-strip
             v-if="memoryGroups.length && !filter"
             :groups="memoryGroups"
-            :mode="memoryMode"
             class="ext:mb-6"
             @select="showInTimeline"
           />
@@ -89,7 +88,7 @@ const total = ref<number | null>(null)
 
 const timeline = ref<InstanceType<typeof PhotoTimeline> | null>(null)
 
-const { groups: memoryGroups, mode: memoryMode, load: loadMemories } = useMemories()
+const { groups: memoryGroups, load: loadMemories } = useMemories()
 
 function showInTimeline(photo: Photo) {
   unref(timeline)?.scrollToPhoto(photo)

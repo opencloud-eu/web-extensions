@@ -122,7 +122,6 @@ test.describe('timeline around today', () => {
 
   test('remembers the photos taken on this day in earlier years', async () => {
     const memories = page.getByRole('region', { name: 'Memories' })
-    await expect(memories).toContainText('On this day, over the years')
     await expect(memories).toContainText(`${anniversaries[0].yearsAgo} year`)
 
     const oldest = `${anniversaries[3].yearsAgo}-years-ago.jpg`
