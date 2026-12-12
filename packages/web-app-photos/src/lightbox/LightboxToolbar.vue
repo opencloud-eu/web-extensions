@@ -15,6 +15,13 @@
       >
         <oc-icon :name="playing ? 'pause' : 'play'" fill-type="line" />
       </button>
+      <cast-button
+        v-if="castChoices.length"
+        :choices="castChoices"
+        :device="castDevice"
+        @toggle="emit('toggleCast')"
+        @choose="emit('chooseCast', $event)"
+      />
       <button
         v-if="photo.resource.canDownload()"
         type="button"
@@ -41,18 +48,35 @@
 import { useGettext } from 'vue3-gettext'
 import { useDownloadFile, useGetMatchingSpace } from '@opencloud-eu/web-pkg'
 import { Photo } from '../types'
+import { CastChoice } from '../composables/usePhotoCast'
 import { formatTileTime } from '../helpers'
 import { LIGHTBOX_BUTTON_CLASSES } from './buttonClasses'
+import CastButton from './CastButton.vue'
 
-const { photo, playing } = defineProps<{
+const {
+  photo,
+  playing,
+  castChoices = [],
+  castDevice = null
+} = defineProps<{
   photo: Photo
   /** whether the slideshow runs */
   playing: boolean
+  /** what the user can pick to show the photos on */
+  castChoices?: CastChoice[]
+  /** the device that shows the photos, null while none does */
+  castDevice?: string | null
 }>()
 
-const emit = defineEmits<{ toggleSlideshow: []; close: [] }>()
+const emit = defineEmits<{
+  toggleSlideshow: []
+  toggleCast: []
+  chooseCast: [choice: CastChoice]
+  close: []
+}>()
 
 const { $gettext, current: currentLanguage } = useGettext()
+
 const { downloadFile } = useDownloadFile()
 const { getMatchingSpace } = useGetMatchingSpace()
 
