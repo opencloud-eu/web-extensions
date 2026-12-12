@@ -1,5 +1,12 @@
 import { ref } from 'vue'
-import { CastMedia, CastTarget, MediaCast, MediaCastSession, MediaCastState } from 'media-cast'
+import {
+  CastMedia,
+  CastShowOptions,
+  CastTarget,
+  MediaCast,
+  MediaCastSession,
+  MediaCastState
+} from 'media-cast'
 
 const CONNECT_DELAY_MS = 600
 
@@ -30,8 +37,8 @@ export function useDemoCast(): MediaCast {
     await new Promise((resolve) => setTimeout(resolve, CONNECT_DELAY_MS))
     session.value = {
       target,
-      show: (media: CastMedia) => {
-        console.info('[demo cast] show on', target.name, media)
+      show: (media: CastMedia, options?: CastShowOptions) => {
+        console.info('[demo cast] show on', target.name, media, options)
         return Promise.resolve()
       },
       end

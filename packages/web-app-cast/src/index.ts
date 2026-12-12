@@ -19,7 +19,15 @@ export default defineWebApplication({
     // a dev server is out of reach for a cast device, a proxy in its network stands in
     const devMediaOrigin = import.meta.env.DEV ? import.meta.env.VITE_CAST_MEDIA_ORIGIN : undefined
 
-    const { mediaCast, initialize } = useGoogleCast(applicationId, devMediaOrigin)
+    // prototype: a receiver registered for the slideshow page in `receiver/`
+    const devSlideshowReceiverId = import.meta.env.DEV
+      ? import.meta.env.VITE_CAST_SLIDESHOW_RECEIVER_ID
+      : undefined
+
+    const { mediaCast, initialize } = useGoogleCast(devSlideshowReceiverId || applicationId, {
+      mediaOrigin: devMediaOrigin,
+      slideshow: !!devSlideshowReceiverId
+    })
 
     const demoCast =
       import.meta.env.DEV && import.meta.env.VITE_CAST_DEMO_CONNECTOR ? useDemoCast() : undefined
