@@ -141,7 +141,9 @@ describe('useGoogleCast', () => {
     it('points the device to another origin when one is given', async () => {
       context.getCastState.mockReturnValue(CastState.CONNECTED)
       context.getCurrentSession.mockReturnValue(createSession())
-      const { mediaCast, initialize } = useGoogleCast('APP_ID', 'http://192.168.0.2:9280')
+      const { mediaCast, initialize } = useGoogleCast('APP_ID', {
+        mediaOrigin: 'http://192.168.0.2:9280'
+      })
       initialize()
 
       const shown = await mediaCast.connect()
@@ -177,5 +179,68 @@ describe('useGoogleCast', () => {
     session.end()
 
     expect(context.endCurrentSession).toHaveBeenCalledWith(true)
+  })
+
+  describe('with the slideshow page as receiver', () => {
+    const NAMESPACE = 'urn:x-cast:eu.opencloud.cast.slideshow'
+
+    function connected() {
+      const session = createSession()
+      session.sendMessage.mockResolvedValue(undefined)
+      context.getCurrentSession.mockReturnValue(session)
+      context.getCastState.mockReturnValue(CastState.CONNECTED)
+      const googleCast = useGoogleCast('SLIDESHOW_ID', {
+        slideshow: true,
+        mediaOrigin: 'http://192.168.0.2:9280'
+      })
+      googleCast.initialize()
+      return { session, shown: googleCast.mediaCast.session.value }
+    }
+
+    function answer(session: ReturnType<typeof createSession>, message: object) {
+      const [, listener] = session.addMessageListener.mock.calls.at(-1)
+      listener(NAMESPACE, JSON.stringify(message))
+    }
+
+    it('sends the media as a message and waits until the device shows it', async () => {
+      const { session, shown: device } = connected()
+      const done = vi.fn()
+
+      const shown = device
+        .show(
+          { url: 'https://cloud.example/a.jpg?sig=1', mimeType: 'image/jpeg', caption: 'A day' },
+          { next: { url: 'https://cloud.example/b.jpg?sig=2', mimeType: 'image/jpeg' } }
+        )
+        .then(done)
+      await Promise.resolve()
+
+      expect(session.loadMedia).not.toHaveBeenCalled()
+      expect(session.sendMessage).toHaveBeenCalledWith(NAMESPACE, {
+        type: 'show',
+        url: 'http://192.168.0.2:9280/a.jpg?sig=1',
+        caption: 'A day',
+        preload: 'http://192.168.0.2:9280/b.jpg?sig=2'
+      })
+      expect(done).not.toHaveBeenCalled()
+
+      answer(session, { type: 'shown', url: 'http://192.168.0.2:9280/other.jpg' })
+      await Promise.resolve()
+      expect(done).not.toHaveBeenCalled()
+
+      answer(session, { type: 'shown', url: 'http://192.168.0.2:9280/a.jpg?sig=1' })
+      await shown
+
+      device.show({ url: 'https://cloud.example/b.jpg', mimeType: 'image/jpeg' })
+      expect(session.addMessageListener).toHaveBeenCalledTimes(1)
+    })
+
+    it('fails when the device could not load the media', async () => {
+      const { session, shown: device } = connected()
+
+      const shown = device.show({ url: 'https://cloud.example/a.jpg', mimeType: 'image/jpeg' })
+      answer(session, { type: 'failed', url: 'http://192.168.0.2:9280/a.jpg' })
+
+      await expect(shown).rejects.toThrow('could not load')
+    })
   })
 })

@@ -16,6 +16,8 @@ export interface CastMedia {
    */
   url: string
   mimeType: string
+  /** a line of text to show with the media, where the device can */
+  caption?: string
 }
 
 /** a device a way of casting can name */
@@ -25,12 +27,17 @@ export interface CastTarget {
   name: string
 }
 
+export interface CastShowOptions {
+  /** what is likely to be shown next, the device may load it ahead */
+  next?: CastMedia
+}
+
 /** A connection to a device. Who connects holds it, and shows media through it. */
 export interface MediaCastSession {
   /** the device the media is shown on */
   target: CastTarget
   /** shows the media on the device, in place of what it showed before */
-  show: (media: CastMedia) => Promise<void>
+  show: (media: CastMedia, options?: CastShowOptions) => Promise<void>
   /** ends the connection and what the device shows */
   end: () => void
 }

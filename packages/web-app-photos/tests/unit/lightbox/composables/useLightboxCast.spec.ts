@@ -78,7 +78,7 @@ describe('useLightboxCast', () => {
     lightboxCast(() => photo)
     await flush()
 
-    expect(show).toHaveBeenCalledWith(photo)
+    expect(show).toHaveBeenCalledWith(photo, null)
   })
 
   it('shows the photo as soon as a device connects', async () => {
@@ -88,7 +88,7 @@ describe('useLightboxCast', () => {
     casting.value = true
     await nextTick()
 
-    expect(show).toHaveBeenCalledWith(photo)
+    expect(show).toHaveBeenCalledWith(photo, null)
   })
 
   it('follows the lightbox to the next photo', async () => {
@@ -99,7 +99,7 @@ describe('useLightboxCast', () => {
     photo.value = { id: 'b' } as Photo
     await nextTick()
 
-    expect(show).toHaveBeenLastCalledWith({ id: 'b' })
+    expect(show).toHaveBeenLastCalledWith({ id: 'b' }, null)
     expect(show).toHaveBeenCalledTimes(2)
   })
 

@@ -5,7 +5,7 @@ import { Photo } from '../../types'
 import { usePhotoCast } from '../../composables/usePhotoCast'
 
 /** While a cast device is connected, it shows the photo the lightbox shows. */
-export function useLightboxCast(photo: () => Photo) {
+export function useLightboxCast(photo: () => Photo, nextPhoto: () => Photo | null = () => null) {
   const { $gettext } = useGettext()
   const { showErrorMessage } = useMessages()
   const modalStore = useModals()
@@ -16,7 +16,7 @@ export function useLightboxCast(photo: () => Photo) {
       return
     }
     try {
-      await show(photo())
+      await show(photo(), nextPhoto())
     } catch (e) {
       showErrorMessage({
         title: $gettext('»%{ name }« could not be shown on »%{ device }«', {

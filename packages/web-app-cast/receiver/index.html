@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenCloud</title>
+    <script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        font-family: Roboto, 'Noto Sans', sans-serif;
+      }
+      .idle {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        margin: -0.6em 0 0;
+        text-align: center;
+        font-size: 3vw;
+        opacity: 0.4;
+      }
+      .slide {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        overflow: hidden;
+        background: #000;
+        opacity: 0;
+        transition: opacity 1.2s ease-in-out;
+        will-change: opacity;
+      }
+      .slide.shown {
+        opacity: 1;
+      }
+      .backdrop {
+        position: absolute;
+        top: -8%;
+        right: -8%;
+        bottom: -8%;
+        left: -8%;
+        background-position: center;
+        background-size: cover;
+        filter: blur(32px) brightness(0.45);
+      }
+      .photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        animation: drift 30s ease-out forwards;
+      }
+      @keyframes drift {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.05);
+        }
+      }
+      .caption {
+        position: absolute;
+        left: 4%;
+        bottom: 6%;
+        font-size: 2vw;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+      }
+    </style>
+  </head>
+  <body>
+    <p class="idle">OpenCloud</p>
+    <script>
+      // The senders say which image to show, this page decides how. It knows no server: every
+      // image comes as a URL that works on its own, so one hosted copy serves any installation.
+      var NAMESPACE = 'urn:x-cast:eu.opencloud.cast.slideshow'
+      var FADE_MS = 1200
+      var KEPT_IMAGES = 4
+
+      var context = cast.framework.CastReceiverContext.getInstance()
+      var loads = new Map()
+      var shownSlide = null
+
+      function load(url) {
+        if (loads.has(url)) {
+          return loads.get(url)
+        }
+        var image = new Image()
+        var loaded = new Promise(function (resolve, reject) {
+          image.onload = function () {
+            resolve(image)
+          }
+          image.onerror = function () {
+            loads.delete(url)
+            reject(new Error('The image could not be loaded'))
+          }
+        })
+        image.src = url
+        loads.set(url, loaded)
+        Array.from(loads.keys())
+          .slice(0, -KEPT_IMAGES)
+          .forEach(function (key) {
+            loads.delete(key)
+          })
+        return loaded
+      }
+
+      function createSlide(data) {
+        var slide = document.createElement('div')
+        slide.className = 'slide'
+
+        var backdrop = document.createElement('div')
+        backdrop.className = 'backdrop'
+        backdrop.style.backgroundImage = 'url(' + JSON.stringify(data.url) + ')'
+        slide.appendChild(backdrop)
+
+        var photo = document.createElement('img')
+        photo.className = 'photo'
+        photo.src = data.url
+        slide.appendChild(photo)
+
+        if (data.caption) {
+          var caption = document.createElement('div')
+          caption.className = 'caption'
+          caption.textContent = data.caption
+          slide.appendChild(caption)
+        }
+        return slide
+      }
+
+      function nextFrame() {
+        return new Promise(function (resolve) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(resolve)
+          })
+        })
+      }
+
+      function show(data) {
+        return load(data.url)
+          .then(function () {
+            var slide = createSlide(data)
+            var previous = shownSlide
+            shownSlide = slide
+            document.body.appendChild(slide)
+            return nextFrame().then(function () {
+              // what was shown before stays underneath until the new slide covers it
+              var cleared = false
+              function clearUnderneath() {
+                if (cleared) {
+                  return
+                }
+                cleared = true
+                if (previous) {
+                  previous.remove()
+                }
+                var idle = document.querySelector('.idle')
+                if (idle) {
+                  idle.remove()
+                }
+              }
+              slide.addEventListener('transitionend', clearUnderneath)
+              setTimeout(clearUnderneath, FADE_MS * 3)
+              slide.classList.add('shown')
+            })
+          })
+          .then(function () {
+            if (data.preload) {
+              load(data.preload).catch(function () {})
+            }
+          })
+      }
+
+      context.addCustomMessageListener(NAMESPACE, function (event) {
+        var data = event.data
+        if (!data || data.type !== 'show') {
+          return
+        }
+        show(data).then(
+          function () {
+            context.sendCustomMessage(NAMESPACE, event.senderId, { type: 'shown', url: data.url })
+          },
+          function () {
+            context.sendCustomMessage(NAMESPACE, event.senderId, { type: 'failed', url: data.url })
+          }
+        )
+      })
+
+      var options = new cast.framework.CastReceiverOptions()
+      options.disableIdleTimeout = true
+      options.customNamespaces = {}
+      options.customNamespaces[NAMESPACE] = cast.framework.system.MessageType.JSON
+      context.start(options)
+    </script>
+  </body>
+</html>

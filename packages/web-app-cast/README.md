@@ -33,6 +33,23 @@ To see how apps deal with several ways of casting, without having further device
 VITE_CAST_DEMO_CONNECTOR=1 pnpm vite
 ```
 
+### Slideshow receiver (proof of concept)
+
+`receiver/index.html` is a Cast receiver of its own: a static page that runs on the cast device and shows images with a crossfade, a blurred backdrop and a caption, and loads the next image ahead. It takes messages in place of media, in the namespace `urn:x-cast:eu.opencloud.cast.slideshow`:
+
+- `{ type: 'show', url, caption?, preload? }` from the sender
+- `{ type: 'shown', url }` or `{ type: 'failed', url }` as the answer, once the image is on the screen
+
+The page knows no server: every image comes as a URL that works on its own.
+
+To try it, register a custom receiver in the [Google Cast SDK Developer Console](https://cast.google.com/publish) with the URL `http://<ip of your machine>:9280/receiver.html`, the proxy serves the page there. Register your cast device for testing as well and restart it. Then start the dev server with the id of that receiver:
+
+```sh
+VITE_CAST_SLIDESHOW_RECEIVER_ID=<application id> VITE_CAST_MEDIA_ORIGIN=http://<ip of your machine>:9280 pnpm vite
+```
+
+While this is set, the "Cast" action of files only works for images.
+
 ## CSP requirements
 
 This app needs additional CSP rules, which it ships in the following files:
