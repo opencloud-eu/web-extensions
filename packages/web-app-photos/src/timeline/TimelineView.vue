@@ -18,6 +18,7 @@
         {{ filterLabel }}
         <oc-icon name="close" size="small" fill-type="line" />
       </button>
+      <cast-indicator class="ext:ml-auto" />
     </header>
     <div class="ext:min-h-0 ext:flex-1 ext:px-4 ext:pb-2">
       <photo-timeline
@@ -46,6 +47,7 @@ import { queryItemAsString, useRouteQuery, useRouter } from '@opencloud-eu/web-p
 import { formatCount } from '../helpers'
 import { Photo } from '../types'
 import { parseBucketFilter } from '../composables/usePhotoQueries'
+import CastIndicator from '../components/CastIndicator.vue'
 import PhotosBreadcrumb from '../components/PhotosBreadcrumb.vue'
 import { useMemories } from './composables/useMemories'
 import MemoryStrip from './components/MemoryStrip.vue'

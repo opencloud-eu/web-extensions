@@ -15,8 +15,11 @@ export function useLightboxKeyboard(options: {
   onToggleSlideshow: () => void
   onZoom: (factor: number) => void
   onResetZoom: () => void
+  /** something on top of the lightbox has the keyboard, like a confirmation */
+  isBlocked?: () => boolean
 }) {
-  const { root, onClose, onPrev, onNext, onToggleSlideshow, onZoom, onResetZoom } = options
+  const { root, onClose, onPrev, onNext, onToggleSlideshow, onZoom, onResetZoom, isBlocked } =
+    options
 
   // a held ctrl advertises the gesture mode (ctrl+wheel zooms, dragging pans
   // and pages), so the stage shows the grab cursor while it is down
@@ -44,6 +47,9 @@ export function useLightboxKeyboard(options: {
   }
 
   function onKeydown(event: KeyboardEvent) {
+    if (isBlocked?.()) {
+      return
+    }
     switch (event.key) {
       case 'Control':
         ctrlHeld.value = true

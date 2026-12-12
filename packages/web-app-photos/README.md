@@ -10,6 +10,7 @@ There is no import and no second copy. The files stay where they are, the app re
 - 🧭 **Jump through the years**: a rail on the side leads to any month of the library.
 - 💭 **Memories**: the photos taken on this day in earlier years, on top of the timeline.
 - 🔍 **A lightbox that stays out of the way**: slideshow, zoom up to the original file, motion photos and download.
+- 📺 **On the big screen**: with the cast app, the lightbox and its slideshow show on a TV.
 - 📊 **Statistics**: when you shot the most, with which camera and how.
 - 🔗 **Links that lead back**: the day you scrolled to and the open photo are part of the URL.
 - ⌨️ **Keyboard all the way**: the timeline, the lightbox and the charts work without a mouse.
@@ -31,6 +32,15 @@ A click on a photo opens it out of its tile, closing sends it back there, so the
 - Zooming in loads the original file once the preview runs out of pixels.
 - Motion photos play their video.
 - Browser Back closes the lightbox, a reload keeps the photo open.
+
+## Casting
+
+With the [cast app](../web-app-cast) installed and a cast device in reach, the lightbox offers to show the photos on that device, e.g. a TV.
+
+- The device shows the photo the lightbox shows, so the slideshow and every step through the photos happen on both.
+- The device gets a preview of the photo in HD. It does not show more than that, and the original would take it seconds to load.
+- Closing the lightbox during a slideshow on the device asks first. The device keeps the last photo until the cast ends, in the lightbox or in the header of the timeline.
+- The device fetches the photos from the server itself, so it has to reach the server under the address the browser uses.
 
 ## Statistics
 
