@@ -12,6 +12,7 @@
     "test:unit": "NODE_OPTIONS=--unhandled-rejections=throw vitest"
   },
   "devDependencies": {
+    "@opencloud-eu/cast-pkg": "https://github.com/dschmidt/opencloud-cast/releases/download/v0.1.0/cast-pkg-0.1.0.tgz",
     "vue": "^3.4.21",
     "vue3-gettext": "^4.0.0"
   },

@@ -59,7 +59,7 @@ function httpStatus(error: unknown): number | undefined {
 /** DAV path of the photo with each segment percent-encoded: names with
  * '#', '%' or '?' would otherwise truncate or corrupt the URL. The resource's
  * webDavPath addresses the photo in its drive, also the root of a share. */
-function davPath(photo: Photo): string {
+export function davPath(photo: Photo): string {
   return photo.resource.webDavPath.split('/').map(encodeURIComponent).join('/')
 }
 

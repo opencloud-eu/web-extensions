@@ -15,6 +15,7 @@
       >
         <oc-icon :name="playing ? 'pause' : 'play'" fill-type="line" />
       </button>
+      <cast-button />
       <button
         v-if="photo.resource.canDownload()"
         type="button"
@@ -43,6 +44,7 @@ import { useDownloadFile, useGetMatchingSpace } from '@opencloud-eu/web-pkg'
 import { Photo } from '../types'
 import { formatTileTime } from '../helpers'
 import { LIGHTBOX_BUTTON_CLASSES } from './buttonClasses'
+import CastButton from './CastButton.vue'
 
 const { photo, playing } = defineProps<{
   photo: Photo
@@ -53,6 +55,7 @@ const { photo, playing } = defineProps<{
 const emit = defineEmits<{ toggleSlideshow: []; close: [] }>()
 
 const { $gettext, current: currentLanguage } = useGettext()
+
 const { downloadFile } = useDownloadFile()
 const { getMatchingSpace } = useGetMatchingSpace()
 

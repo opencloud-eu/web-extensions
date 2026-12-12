@@ -84,6 +84,7 @@ import { Photo } from '../types'
 import LightboxControls from './LightboxControls.vue'
 import LightboxSlides from './LightboxSlides.vue'
 import LightboxToolbar from './LightboxToolbar.vue'
+import { useLightboxCast } from './composables/useLightboxCast'
 import { ThumbnailBoxLookup, useLightboxHero } from './composables/useLightboxHero'
 import { useLightboxHistory } from './composables/useLightboxHistory'
 import { useLightboxImage } from './composables/useLightboxImage'
@@ -118,13 +119,26 @@ const {
 
 const emit = defineEmits<{ close: []; prev: []; next: []; rewind: [] }>()
 
+const { casting, confirmEndSlideshow, isDialogOpen } = useLightboxCast(() => photo)
+
 const rootEl = ref<HTMLElement | null>(null)
 const stageEl = ref<HTMLElement | null>(null)
 const slides = ref<InstanceType<typeof LightboxSlides> | null>(null)
 
 let closing = false
 
-async function close() {
+function close() {
+  if (closing || isDialogOpen()) {
+    return
+  }
+  if (unref(casting) && unref(playing)) {
+    confirmEndSlideshow(closeNow)
+    return
+  }
+  return closeNow()
+}
+
+async function closeNow() {
   if (closing) {
     return
   }
@@ -259,6 +273,7 @@ function toggleMotion() {
 
 const { ctrlHeld } = useLightboxKeyboard({
   root: rootEl,
+  isBlocked: isDialogOpen,
   onClose: close,
   onPrev: prev,
   onNext: next,
