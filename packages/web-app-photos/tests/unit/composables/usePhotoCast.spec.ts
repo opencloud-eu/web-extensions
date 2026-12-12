@@ -14,6 +14,8 @@ vi.mock('@opencloud-eu/web-pkg', () => ({
   useUserStore: () => ({ user: { onPremisesSamAccountName: 'alice' } })
 }))
 
+vi.mock('vue3-gettext', () => ({ useGettext: () => ({ current: 'en' }) }))
+
 function createMediaCast(initialState: MediaCastState = 'connected') {
   const state = ref(initialState)
   const show = vi.fn<MediaCastSession['show']>().mockResolvedValue(undefined)
@@ -43,6 +45,7 @@ function photo(name: string, mimeType: string): Photo {
   return {
     id: name,
     name,
+    takenDateTime: '2023-08-21T10:00:00Z',
     resource: { name, mimeType, webDavPath: `/spaces/storage$space/Trip #1/${name}` }
   } as Photo
 }
@@ -147,12 +150,31 @@ describe('usePhotoCast', () => {
         'https://cloud.example/remote.php/dav/spaces/storage%24space/Trip%20%231/a.heic?preview=1&processor=fit&x=1920&y=1080',
         'alice'
       )
-      expect(mediaCast.show).toHaveBeenCalledWith({
-        url: expect.stringMatching(/&signed$/),
-        mimeType: 'image/jpeg'
-      })
+      expect(mediaCast.show).toHaveBeenCalledWith(
+        {
+          url: expect.stringMatching(/&signed$/),
+          mimeType: 'image/jpeg',
+          caption: 'August 21, 2023'
+        },
+        { next: undefined }
+      )
     }
   )
+
+  it('hands the device the next photo under the URL it is shown with later', async () => {
+    const mediaCast = createMediaCast()
+    offer(mediaCast)
+    let signatures = 0
+    signUrl.mockImplementation((url: string) => Promise.resolve(`${url}&signed=${++signatures}`))
+    const { show } = usePhotoCast()
+
+    await show(photo('a.jpg', 'image/jpeg'), photo('b.jpg', 'image/jpeg'))
+    await show(photo('b.jpg', 'image/jpeg'))
+
+    const [[, { next }], [shownLater]] = mediaCast.show.mock.calls
+    expect(next.url).toContain('/b.jpg?')
+    expect(shownLater.url).toBe(next.url)
+  })
 
   it('gives the device one photo at a time and skips to the latest', async () => {
     const mediaCast = createMediaCast()

@@ -111,7 +111,10 @@ const {
   toggle: toggleCast,
   confirmEndSlideshow,
   isDialogOpen
-} = useLightboxCast(() => photo)
+} = useLightboxCast(
+  () => photo,
+  () => preload
+)
 
 const rootEl = ref<HTMLElement | null>(null)
 const stageEl = ref<HTMLElement | null>(null)
