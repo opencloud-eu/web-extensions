@@ -2,6 +2,10 @@
 
 This application adds Google Cast functionality to OpenCloud Web. It adds a "Cast" action to files, which sends the file to a Cast device in your network.
 
+## For other apps
+
+Other apps can show their own media on a cast device through this app: it registers a `mediaCast` extension for Google Cast. The interface is described in the [media-cast package](../media-cast), and it is not bound to this app.
+
 ## Configuration
 
 ```yaml
@@ -11,6 +15,23 @@ cast:
 ```
 
 - `receiverApplicationId` _(string)_ - specifies the Cast receiver application to load on the Cast device. Defaults to `CC1AD845`, the default media receiver provided by Google.
+
+## Development
+
+A cast device fetches the media itself, and it neither resolves the name of a local OpenCloud nor accepts its self-signed certificate. To try casting against a local stack, start the proxy for signed requests and point the dev server of this app to it:
+
+```sh
+node dev/media-proxy.mjs
+VITE_CAST_MEDIA_ORIGIN=http://<ip of your machine>:9280 pnpm vite
+```
+
+The proxy speaks plain HTTP in your local network, so use it for development only. `VITE_CAST_MEDIA_ORIGIN` has no effect on a production build.
+
+To see how apps deal with several ways of casting, without having further devices, start the dev server with a demo that lists three devices and logs to the console what it would show:
+
+```sh
+VITE_CAST_DEMO_CONNECTOR=1 pnpm vite
+```
 
 ## CSP requirements
 

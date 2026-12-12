@@ -1,161 +1,122 @@
 import { Resource, SpaceResource } from '@opencloud-eu/web-client'
-import { ActionExtension, ApplicationSetupOptions } from '@opencloud-eu/web-pkg'
+import { ActionExtension } from '@opencloud-eu/web-pkg'
 import { defaultComponentMocks, getComposableWrapper } from '@opencloud-eu/web-test-helpers'
 import { mock } from 'vitest-mock-extended'
-import { ref, unref } from 'vue'
+import { computed, ref, unref } from 'vue'
 import { extensions } from '../../src/extensions'
+import {
+  MediaCast,
+  MediaCastExtension,
+  mediaCastExtensionPoint,
+  MediaCastSession,
+  MediaCastState
+} from 'media-cast'
+
+function createMediaCast(initialState: MediaCastState = 'available') {
+  const state = ref(initialState)
+  const show = vi.fn<MediaCastSession['show']>().mockResolvedValue(undefined)
+  const disconnect = vi.fn<MediaCastSession['end']>()
+  const connected: MediaCastSession = {
+    target: { id: 'living-room', name: 'Living room' },
+    show,
+    end: disconnect
+  }
+  return {
+    name: 'Test cast',
+    state,
+    session: computed(() => (state.value === 'connected' ? connected : null)),
+    connect: vi.fn<MediaCast['connect']>().mockResolvedValue(connected),
+    show,
+    disconnect
+  }
+}
+
+function getExtensions(mediaCast: MediaCast = createMediaCast()) {
+  const mocks = defaultComponentMocks()
+  let instance: ReturnType<typeof extensions>
+  getComposableWrapper(
+    () => {
+      instance = extensions({ mediaCast })
+    },
+    { mocks, provide: mocks }
+  )
+  const [actionExtension, mediaCastExtension] = unref(instance)
+  return {
+    mocks,
+    action: (actionExtension as ActionExtension).action,
+    mediaCastExtension: mediaCastExtension as MediaCastExtension
+  }
+}
 
 describe('cast action', () => {
   describe('isVisible', () => {
-    it('is false if not available', () => {
-      getWrapper({
-        isAvailable: false,
-        setup: (instance) => {
-          const action = (unref(instance)[0] as ActionExtension).action
-          const resource = mock<Resource>({ isFolder: false })
-          expect(action.isVisible({ resources: [resource] })).toBeFalsy()
-        }
-      })
+    it('is false while casting is unavailable', () => {
+      const { action } = getExtensions(createMediaCast('unavailable'))
+      const resource = mock<Resource>({ isFolder: false })
+
+      expect(action.isVisible({ space: undefined, resources: [resource] })).toBe(false)
     })
-    it('is false if resource is a folder', () => {
-      getWrapper({
-        isAvailable: true,
-        setup: (instance) => {
-          const action = (unref(instance)[0] as ActionExtension).action
-          const resource = mock<Resource>({ isFolder: true })
-          expect(action.isVisible({ resources: [resource] })).toBeFalsy()
-        }
-      })
+
+    it('is false for a folder', () => {
+      const { action } = getExtensions()
+      const resource = mock<Resource>({ isFolder: true })
+
+      expect(action.isVisible({ space: undefined, resources: [resource] })).toBe(false)
     })
-    it('is true if available and resource is a file', () => {
-      getWrapper({
-        isAvailable: true,
-        setup: (instance) => {
-          const action = (unref(instance)[0] as ActionExtension).action
-          const resource = mock<Resource>({ isFolder: false })
-          expect(action.isVisible({ resources: [resource] })).toBeTruthy()
-        }
-      })
+
+    it('is true for a file while a device is in reach', () => {
+      const { action } = getExtensions()
+      const resource = mock<Resource>({ isFolder: false })
+
+      expect(action.isVisible({ space: undefined, resources: [resource] })).toBe(true)
     })
   })
+
   describe('handler', () => {
-    vi.spyOn(console, 'debug').mockImplementation(() => undefined)
+    it('shows the file on the device, with its url and mime type', async () => {
+      const mediaCast = createMediaCast()
+      const { action, mocks } = getExtensions(mediaCast)
+      const resource = mock<Resource>({ isFolder: false, mimeType: 'image/png' })
+      mocks.$clientService.webdav.getFileUrl.mockResolvedValue('imageUrl')
 
-    let sessionInstance: any = undefined
-    const MediaInfo = vi.fn()
-    const LoadRequest = vi.fn()
+      await action.handler({ space: mock<SpaceResource>(), resources: [resource] })
 
-    Object.defineProperty(global, 'cast', {
-      value: { framework: { CastContext: { getInstance: () => sessionInstance } } }
+      expect(mediaCast.connect).toHaveBeenCalledTimes(1)
+      expect(mediaCast.show).toHaveBeenCalledWith({ url: 'imageUrl', mimeType: 'image/png' })
     })
 
-    Object.defineProperty(global, 'chrome', {
-      value: { cast: { media: { MediaInfo, LoadRequest } } }
+    it('shows nothing when no device gets connected', async () => {
+      const mediaCast = createMediaCast()
+      mediaCast.connect.mockResolvedValue(null)
+      const { action } = getExtensions(mediaCast)
+      const resource = mock<Resource>({ isFolder: false })
+
+      await action.handler({ space: mock<SpaceResource>(), resources: [resource] })
+
+      expect(mediaCast.show).not.toHaveBeenCalled()
     })
 
-    beforeEach(() => {
-      sessionInstance = mock<cast.framework.CastContext>({
-        getCurrentSession: vi.fn(),
-        requestSession: vi.fn()
-      })
-    })
+    it('logs when the device cannot show the file', async () => {
+      const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+      const mediaCast = createMediaCast()
+      mediaCast.show.mockRejectedValue(new Error('load failed'))
+      const { action, mocks } = getExtensions(mediaCast)
+      mocks.$clientService.webdav.getFileUrl.mockResolvedValue('imageUrl')
 
-    afterEach(() => {
-      sessionInstance = undefined
-    })
+      await action.handler({ space: mock<SpaceResource>(), resources: [mock<Resource>()] })
 
-    it('throws errors if no cast session available and requesting it fails', () => {
-      getWrapper({
-        isAvailable: false,
-        setup: async (instance) => {
-          const errorLogSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-
-          const action = (unref(instance)[0] as ActionExtension).action
-          const resource = mock<Resource>({ isFolder: false })
-          const space = mock<SpaceResource>()
-          sessionInstance.requestSession.mockRejectedValue(new Error(''))
-
-          await action.handler({ space, resources: [resource] })
-          expect(errorLogSpy).toHaveBeenCalledTimes(2)
-        }
-      })
-    })
-    it('requests a new cast session if none is available', () => {
-      getWrapper({
-        isAvailable: false,
-        setup: async (instance) => {
-          const action = (unref(instance)[0] as ActionExtension).action
-          const resource = mock<Resource>({ isFolder: false })
-          const space = mock<SpaceResource>()
-
-          await action.handler({ space, resources: [resource] })
-          expect(sessionInstance.requestSession).toHaveBeenCalledTimes(1)
-        }
-      })
-    })
-    it('calls "loadMedia" on the cast session when available', () => {
-      getWrapper({
-        isAvailable: false,
-        setup: async (instance) => {
-          const action = (unref(instance)[0] as ActionExtension).action
-          const resource = mock<Resource>({ isFolder: false })
-          const space = mock<SpaceResource>()
-
-          const castSession = mock<cast.framework.CastSession>()
-          sessionInstance.getCurrentSession.mockReturnValue(castSession)
-
-          await action.handler({ space, resources: [resource] })
-          expect(castSession.loadMedia).toHaveBeenCalledTimes(1)
-        }
-      })
-    })
-    it('initiates "MediaInfo" with the resource image url and its mime type', () => {
-      getWrapper({
-        isAvailable: false,
-        setup: async (instance, mocks) => {
-          const action = (unref(instance)[0] as ActionExtension).action
-          const resource = mock<Resource>({ isFolder: false, mimeType: 'image/png' })
-          const space = mock<SpaceResource>()
-
-          const castSession = mock<cast.framework.CastSession>()
-          sessionInstance.getCurrentSession.mockReturnValue(castSession)
-
-          const imageUrl = 'imageUrl'
-          mocks.$clientService.webdav.getFileUrl.mockResolvedValue(imageUrl)
-
-          await action.handler({ space, resources: [resource] })
-          expect(MediaInfo).toHaveBeenCalledWith(imageUrl, resource.mimeType)
-        }
-      })
+      expect(errorLog).toHaveBeenCalledTimes(1)
     })
   })
 })
 
-function getWrapper({
-  setup,
-  isAvailable = true
-}: {
-  setup: (
-    instance: ReturnType<typeof extensions>,
-    mocks: ReturnType<typeof defaultComponentMocks>
-  ) => void
-  isAvailable?: boolean
-}) {
-  const mocks = { ...defaultComponentMocks() }
+describe('media cast extension', () => {
+  it('offers the media cast on its extension point', () => {
+    const mediaCast = createMediaCast()
+    const { mediaCastExtension } = getExtensions(mediaCast)
 
-  return {
-    wrapper: getComposableWrapper(
-      () => {
-        const instance = extensions({
-          ...mock<ApplicationSetupOptions>(),
-          isAvailable: ref(isAvailable)
-        })
-        setup(instance, mocks)
-      },
-      {
-        mocks,
-        provide: mocks
-      }
-    )
-  }
-}
+    expect(mediaCastExtension.type).toBe(mediaCastExtensionPoint.extensionType)
+    expect(mediaCastExtension.extensionPointIds).toEqual([mediaCastExtensionPoint.id])
+    expect(mediaCastExtension.mediaCast).toBe(mediaCast)
+  })
+})

@@ -425,6 +425,9 @@ importers:
       '@types/chromecast-caf-sender':
         specifier: ^1.0.8
         version: 1.0.11
+      media-cast:
+        specifier: workspace:*
+        version: link:../media-cast
       vue:
         specifier: ^3.4.21
         version: 3.5.47(typescript@6.0.3)
