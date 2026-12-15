@@ -287,8 +287,8 @@ importers:
   packages/web-app-apollon:
     dependencies:
       '@tumaet/apollon':
-        specifier: 5.5.1
-        version: 5.5.1(@types/react@19.3.3)(@xyflow/react@12.11.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+        specifier: 5.6.0
+        version: 5.6.0(@types/react@19.3.3)(@xyflow/react@12.11.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       react:
         specifier: ^19.0.0
         version: 19.3.1
@@ -2314,8 +2314,8 @@ packages:
   '@tsconfig/node16@1.0.4':
     resolution: {integrity: sha512-vxhUy4J8lyeyinH7Azl1pdd43GJhZH/tP2weN8TntQblOY+A0XbT8DJk1/oCPuOOyg/Ja757rG0CgHcWC8OfMA==}
 
-  '@tumaet/apollon@5.5.1':
-    resolution: {integrity: sha512-+mt8nrWrQHSrjvHIr+1Chl5RASl09sJ3qjnKouJfSUZDCU08TIzO/xMyea7CZgMQ14CZceYDe1xCqnx8dlpUfg==}
+  '@tumaet/apollon@5.6.0':
+    resolution: {integrity: sha512-LCZVvw+0G0t0TOciewaKMaekuKlB11JNSSqft+pVzEfGLOGJrVljxaxUR4ZIr912qUKx02SAVv9fWaK7fWIR+w==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@xyflow/react': 12.11.1
@@ -7987,7 +7987,7 @@ snapshots:
 
   '@tsconfig/node16@1.0.4': {}
 
-  '@tumaet/apollon@5.5.1(@types/react@19.3.3)(@xyflow/react@12.11.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
+  '@tumaet/apollon@5.6.0(@types/react@19.3.3)(@xyflow/react@12.11.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@chenglou/pretext': 0.0.9
