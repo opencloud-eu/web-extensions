@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="isLoading"
+    v-if="active"
     id="nyan-cat-progress-bar"
     ref="nyanCatContainer"
     class="ext:w-full"
@@ -28,8 +28,7 @@
 
 <script lang="ts">
 // Thanks to https://github.com/cristurm/nyan-cat for the nyan cat css+js+html blueprint! (MIT licensed)
-import { computed, defineComponent, onBeforeUnmount, onMounted, ref, unref, watch } from 'vue'
-import { eventBus, LoadingEventTopics, useLoadingService } from '@opencloud-eu/web-pkg'
+import { computed, defineComponent, onBeforeUnmount, ref, unref, watch } from 'vue'
 import { useElementSize } from '@vueuse/core'
 
 const MAX_POSITION_FRAME = 50
@@ -37,11 +36,12 @@ const MAX_CAT_FRAME = 6
 
 export default defineComponent({
   name: 'NyanCat',
-  setup() {
-    const loadingService = useLoadingService()
-    let addLoadingEventToken: string
-    let removeLoadingEventToken: string
-    let setProgressToken: string
+  props: {
+    progress: { type: Number, default: null },
+    active: { type: Boolean, default: false },
+    updateInterval: { type: Number, default: undefined }
+  },
+  setup(props) {
     let catAnimationTimerId: ReturnType<typeof setTimeout>
     let positionTimerId: ReturnType<typeof setTimeout>
     const nyanCatContainer = ref<HTMLElement>(null)
@@ -49,22 +49,14 @@ export default defineComponent({
     const currentCatFrame = ref(1)
     const currentPositionFrame = ref(1)
 
-    const isLoading = ref(loadingService.isLoading)
-    const currentProgress = ref(loadingService.currentProgress)
-    const updateLoadingState = () => {
-      currentProgress.value = loadingService.currentProgress
-      isLoading.value = loadingService.isLoading
-    }
-    const setProgress = () => {
-      currentProgress.value = loadingService.currentProgress
-    }
+    const moveDuration = computed(() => (props.progress === null ? 0 : (props.updateInterval ?? 0)))
 
     const { width: totalWidth } = useElementSize(nyanCatContainer)
     const currentPosition = computed(() => {
-      if (unref(currentProgress) === null) {
+      if (props.progress === null) {
         return unref(totalWidth) * (unref(currentPositionFrame) / MAX_POSITION_FRAME)
       }
-      return unref(totalWidth) * (unref(currentProgress) / 100)
+      return unref(totalWidth) * (props.progress / 100)
     })
 
     const clearAnimationTimers = () => {
@@ -78,10 +70,10 @@ export default defineComponent({
       }
     }
     watch(
-      isLoading,
-      (loading) => {
+      () => props.active,
+      (active) => {
         clearAnimationTimers()
-        if (loading) {
+        if (active) {
           currentCatFrame.value = 1
           catAnimationTimerId = setInterval(() => {
             currentCatFrame.value = (unref(currentCatFrame) % MAX_CAT_FRAME) + 1
@@ -95,17 +87,7 @@ export default defineComponent({
       { immediate: true }
     )
 
-    onMounted(() => {
-      addLoadingEventToken = eventBus.subscribe(LoadingEventTopics.add, updateLoadingState)
-      removeLoadingEventToken = eventBus.subscribe(LoadingEventTopics.remove, updateLoadingState)
-      setProgressToken = eventBus.subscribe(LoadingEventTopics.setProgress, setProgress)
-    })
-    onBeforeUnmount(() => {
-      eventBus.unsubscribe(LoadingEventTopics.add, addLoadingEventToken)
-      eventBus.unsubscribe(LoadingEventTopics.remove, removeLoadingEventToken)
-      eventBus.unsubscribe(LoadingEventTopics.setProgress, setProgressToken)
-      clearAnimationTimers()
-    })
+    onBeforeUnmount(clearAnimationTimers)
 
     const nyanCatContainerVars = computed(() => {
       const dotSize = 1
@@ -124,9 +106,8 @@ export default defineComponent({
       const popTartWidth = catWidth / 2
       const popTartHeight = catHeight - pawsHeight
       return {
-        '--nyan-cat-total-width': `${unref(totalWidth)}px`,
+        '--nyan-cat-move-duration': `${unref(moveDuration)}ms`,
         '--nyan-cat-position': `${Math.floor(unref(currentPosition))}px`,
-        '--nyan-cat-offset-y': `52px`,
         '--nyan-cat-rainbow-height': `${catHeight - dotSize * 4}px`,
         '--nyan-cat-wave-block-width': `${dotSize * 16}px`,
         '--nyan-cat-wave-block-height': `${dotSize * 3}px`,
@@ -149,12 +130,9 @@ export default defineComponent({
     })
 
     return {
-      totalWidth,
       nyanCatContainer,
       nyanCatContainerVars,
-      currentFrame: currentCatFrame,
-      currentProgress,
-      isLoading
+      currentFrame: currentCatFrame
     }
   }
 })
@@ -162,15 +140,20 @@ export default defineComponent({
 
 <style lang="scss">
 #nyan-cat-progress-bar {
+  position: relative;
+  height: var(--nyan-cat-height);
+  pointer-events: none;
+
   /* nyan cat */
   .nyan-cat {
     position: absolute;
     width: var(--nyan-cat-width);
     height: var(--nyan-cat-height);
-    top: var(--nyan-cat-offset-y);
-    right: calc(var(--nyan-cat-total-width) - var(--nyan-cat-position));
+    pointer-events: none;
+    top: var(--oc-progress-bar-topbar-offset-y, 0px);
+    left: calc(var(--nyan-cat-position) - var(--nyan-cat-width));
+    transition: left var(--nyan-cat-move-duration) linear;
     margin-top: 0;
-    margin-left: calc(var(--nyan-cat-width) * -0.5);
     z-index: 3;
   }
   /* shift down by 1 dot size in frames 1 and 2 */
@@ -311,9 +294,9 @@ export default defineComponent({
     height: var(--nyan-cat-rainbow-height);
     width: var(--nyan-cat-position);
     position: absolute;
-    top: var(--nyan-cat-offset-y);
-    right: calc(var(--nyan-cat-total-width) - var(--nyan-cat-position));
-    margin-right: calc(var(--nyan-cat-width) - var(--nyan-cat-tail-width));
+    top: var(--oc-progress-bar-topbar-offset-y, 0px);
+    left: calc(var(--nyan-cat-tail-width) - var(--nyan-cat-width));
+    transition: width var(--nyan-cat-move-duration) linear;
     z-index: 2;
   }
 
