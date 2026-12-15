@@ -7,6 +7,12 @@ import { TimelineSection } from './usePhotoTimeline'
 const HEADER_OFFSET = 48
 const PURSUIT_DEADLINE_MS = 30000
 const HOLD_MS = 4000
+// The ring starts inside the tile: at a fractional zoom the browser snaps the overlay and the tile
+// to device pixels separately, which would leave a seam between a ring that starts at the edge.
+const FLASH_OVERLAP = 1
+const FLASH_ON =
+  '0 0 0 4px var(--oc-role-secondary-container), 0 0 12px 3px var(--oc-role-secondary-container)'
+const FLASH_OFF = `0 0 0 ${FLASH_OVERLAP}px transparent, 0 0 0 ${FLASH_OVERLAP}px transparent`
 
 /**
  * Jump-to-photo with a glow: coarse jump to the month, park at the day
@@ -38,18 +44,10 @@ export function useScrollPursuit(options: {
     track: (tile: HTMLElement) => void
   } {
     const overlay = document.createElement('div')
-    overlay.style.cssText = 'position:absolute;pointer-events:none;z-index:30;border-radius:3px;'
+    overlay.style.cssText = 'position:absolute;pointer-events:none;z-index:30;border-radius:2px;'
     hostEl.appendChild(overlay)
     const animation = overlay.animate(
-      [
-        { boxShadow: '0 0 0 0 transparent' },
-        {
-          boxShadow:
-            '0 0 0 3px var(--oc-role-secondary-container), 0 0 12px 2px var(--oc-role-secondary-container)',
-          offset: 0.2
-        },
-        { boxShadow: '0 0 0 0 transparent' }
-      ],
+      [{ boxShadow: FLASH_OFF }, { boxShadow: FLASH_ON, offset: 0.2 }, { boxShadow: FLASH_OFF }],
       { duration: 700 }
     )
     animation.finished
@@ -63,10 +61,10 @@ export function useScrollPursuit(options: {
       }
       const hostRect = hostEl.getBoundingClientRect()
       const rect = tile.getBoundingClientRect()
-      overlay.style.left = `${rect.left - hostRect.left}px`
-      overlay.style.top = `${rect.top - hostRect.top}px`
-      overlay.style.width = `${rect.width}px`
-      overlay.style.height = `${rect.height}px`
+      overlay.style.left = `${rect.left - hostRect.left + FLASH_OVERLAP}px`
+      overlay.style.top = `${rect.top - hostRect.top + FLASH_OVERLAP}px`
+      overlay.style.width = `${rect.width - 2 * FLASH_OVERLAP}px`
+      overlay.style.height = `${rect.height - 2 * FLASH_OVERLAP}px`
     }
     return { animation, track }
   }
