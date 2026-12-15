@@ -1,15 +1,10 @@
 import { ref, unref, watch, type Ref } from 'vue'
-import { useLoadingService } from '@opencloud-eu/web-pkg'
 import { Photo } from '../../types'
 
 const SLIDE_MS = 5000
-const TICK_MS = 100
+/** how often the progress of a slide is told */
+export const SLIDE_PROGRESS_INTERVAL_MS = 100
 const ADVANCE_TIMEOUT_MS = 10000
-
-// the slideshow feeds a loading task, so the runtime's standard progress bar
-// (and extensions like the nyan cat) render it; warnBeforeUnload keeps the
-// browser's unload confirmation away
-const TASK_OPTIONS = { debounceTime: 0, indeterminate: false, warnBeforeUnload: false }
 
 /**
  * Advances to the next photo every few seconds and starts over at the end.
@@ -27,15 +22,13 @@ export function useLightboxSlideshow(options: {
   onRewind: () => void
 }) {
   const { photo, hasNext, hasPrev, shownPhotoId, motionPlaying, onNext, onRewind } = options
-  const loadingService = useLoadingService()
-
   const playing = ref(false)
+  /** how far the time of the slide on screen has run, 0 to 100 */
+  const progress = ref(0)
   let slideStart = 0
   let advancing = false
   let advanceStart = 0
   let tickTimer: ReturnType<typeof setInterval> | undefined
-  let reportProgress: ((state: { total: number; current: number }) => void) | undefined
-  let finishTask: (() => void) | undefined
 
   function advance(move: () => void) {
     advancing = true
@@ -55,11 +48,14 @@ export function useLightboxSlideshow(options: {
     }
     if (unref(shownPhotoId) !== photo().id) {
       slideStart = Date.now()
-      reportProgress?.({ total: SLIDE_MS, current: 0 })
+      progress.value = 0
       return
     }
     const elapsed = Math.min(Date.now() - slideStart, SLIDE_MS)
-    reportProgress?.({ total: SLIDE_MS, current: elapsed })
+    // A bar moves to a value in the time until the next one comes, so it is told where the slide
+    // will be by then. That way it shows where the slide is now and is full when the slide ends.
+    const due = Math.min(elapsed + SLIDE_PROGRESS_INTERVAL_MS, SLIDE_MS)
+    progress.value = Math.round((due / SLIDE_MS) * 100)
     if (elapsed < SLIDE_MS || unref(motionPlaying)) {
       return
     }
@@ -79,22 +75,15 @@ export function useLightboxSlideshow(options: {
     playing.value = true
     slideStart = Date.now()
     advancing = false
-    loadingService.addTask(({ setProgress }) => {
-      reportProgress = setProgress
-      return new Promise<void>((resolve) => {
-        finishTask = resolve
-      })
-    }, TASK_OPTIONS)
-    tickTimer = setInterval(tick, TICK_MS)
+    progress.value = 0
+    tickTimer = setInterval(tick, SLIDE_PROGRESS_INTERVAL_MS)
   }
 
   function stop() {
     playing.value = false
     clearInterval(tickTimer)
     tickTimer = undefined
-    finishTask?.()
-    finishTask = undefined
-    reportProgress = undefined
+    progress.value = 0
   }
 
   function toggle() {
@@ -110,8 +99,9 @@ export function useLightboxSlideshow(options: {
     () => {
       slideStart = Date.now()
       advancing = false
+      progress.value = 0
     }
   )
 
-  return { playing, toggle, stop }
+  return { playing, progress, toggle, stop }
 }

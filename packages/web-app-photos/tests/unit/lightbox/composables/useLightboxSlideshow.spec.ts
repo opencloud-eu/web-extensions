@@ -1,11 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { Photo } from '../../../../src/types'
 import { useLightboxSlideshow } from '../../../../src/lightbox/composables/useLightboxSlideshow'
-
-vi.mock('@opencloud-eu/web-pkg', () => ({
-  useLoadingService: () => ({ addTask: vi.fn() })
-}))
 
 function setup(options: { hasNext?: boolean; hasPrev?: boolean } = {}) {
   const photo = ref({ id: 'a' } as Photo)
@@ -40,6 +36,30 @@ describe('useLightboxSlideshow', () => {
 
     vi.advanceTimersByTime(200)
     expect(onNext).toHaveBeenCalledTimes(1)
+  })
+
+  it('tells how far the slide will have run when its next value comes', async () => {
+    const { toggle, progress, shownPhotoId, photo } = setup()
+
+    toggle()
+    vi.advanceTimersByTime(2500)
+    expect(progress.value).toBe(52)
+
+    vi.advanceTimersByTime(2400)
+    expect(progress.value).toBe(100)
+
+    photo.value = { id: 'b' } as Photo
+    await nextTick()
+    expect(progress.value).toBe(0)
+    vi.advanceTimersByTime(100)
+    expect(progress.value).toBe(0)
+
+    shownPhotoId.value = 'b'
+    vi.advanceTimersByTime(1000)
+    expect(progress.value).toBeGreaterThan(0)
+
+    toggle()
+    expect(progress.value).toBe(0)
   })
 
   it('counts the time of a slide from the moment its image is on screen', () => {

@@ -17,6 +17,21 @@
       />
 
       <div
+        class="ext:pointer-events-none ext:relative ext:z-10 ext:shrink-0"
+        :class="{ 'ext:invisible': !playing }"
+      >
+        <custom-component-target
+          :key="photo.id"
+          :extension-point="progressBarExtensionPoint"
+          :component-props="{
+            progress: slideProgress,
+            active: true,
+            updateInterval: SLIDE_PROGRESS_INTERVAL_MS
+          }"
+        />
+      </div>
+
+      <div
         ref="stageEl"
         class="ext:relative ext:min-h-0 ext:flex-1 ext:touch-none ext:overflow-hidden"
         :class="stageCursor"
@@ -63,6 +78,7 @@
 </template>
 
 <script setup lang="ts">
+import { CustomComponentTarget } from '@opencloud-eu/web-pkg'
 import { computed, onBeforeUnmount, ref, unref, watch } from 'vue'
 import { Photo } from '../types'
 import LightboxControls from './LightboxControls.vue'
@@ -73,7 +89,11 @@ import { useLightboxHistory } from './composables/useLightboxHistory'
 import { useLightboxImage } from './composables/useLightboxImage'
 import { useLightboxKeyboard } from './composables/useLightboxKeyboard'
 import { useLightboxMotion } from './composables/useLightboxMotion'
-import { useLightboxSlideshow } from './composables/useLightboxSlideshow'
+import {
+  SLIDE_PROGRESS_INTERVAL_MS,
+  useLightboxSlideshow
+} from './composables/useLightboxSlideshow'
+import { progressBarExtensionPoint } from './progressBar'
 import { useLightboxSwipe } from './composables/useLightboxSwipe'
 import { useLightboxZoom } from './composables/useLightboxZoom'
 
@@ -208,6 +228,7 @@ const {
 
 const {
   playing,
+  progress: slideProgress,
   toggle: toggleSlideshowPlayback,
   stop: stopSlideshow
 } = useLightboxSlideshow({
