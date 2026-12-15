@@ -4,7 +4,7 @@ when:
     cron: translation-sync
 
 variables:
-  - &node_image 'quay.io/opencloudeu/nodejs-ci:24@sha256:7e4ddbad7085566439b9e726c705acac6759056dcc19942412cf86b79065eaef'
+  - &node_image 'quay.io/opencloudeu/nodejs-ci:24@sha256:57762598c0b524b31621cc69b760cd733dfd05f769be9ac3a076bd9bbc1e87af'
   - &git_action_plugin 'quay.io/thegeeklab/wp-git-action:2@sha256:b97415eebc0791c3357f7ceaa41d4aff35d633d70e40a68627ba4c866b3c773d'
 
 steps:
