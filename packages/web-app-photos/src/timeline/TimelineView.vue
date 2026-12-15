@@ -3,7 +3,7 @@
     <header
       class="ext:flex ext:flex-wrap ext:items-baseline ext:gap-x-3 ext:px-4 ext:pt-4 ext:pb-2"
     >
-      <photos-breadcrumb />
+      <photos-breadcrumb :page="$gettext('Photos')" />
       <span v-if="total !== null" class="ext:text-sm ext:text-role-on-surface-variant">
         {{ countLabel }}
       </span>
