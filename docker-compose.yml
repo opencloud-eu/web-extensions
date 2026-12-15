@@ -82,7 +82,7 @@ services:
     stop_grace_period: 20s
 
   companion:
-    image: transloadit/companion:7.2.4@sha256:0a8a322b9163c96691144ec7ad4511e5486aa1b3cb562acdf837f66c7e3eedc7
+    image: transloadit/companion:7.3.0@sha256:88a2b4187b10010643343c134e52dd3fc1ea781daac9a747ba3d5ab73740ab41
     extra_hosts:
       - host.docker.internal:${DOCKER_HOST:-host-gateway}
     environment:
