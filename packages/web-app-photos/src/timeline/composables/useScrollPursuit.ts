@@ -44,7 +44,8 @@ export function useScrollPursuit(options: {
       [
         { boxShadow: '0 0 0 0 transparent' },
         {
-          boxShadow: '0 0 0 3px var(--oc-role-primary), 0 0 12px 2px var(--oc-role-primary)',
+          boxShadow:
+            '0 0 0 3px var(--oc-role-secondary-container), 0 0 12px 2px var(--oc-role-secondary-container)',
           offset: 0.2
         },
         { boxShadow: '0 0 0 0 transparent' }

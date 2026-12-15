@@ -1,7 +1,7 @@
 <template>
   <div
     ref="rail"
-    class="ext:relative ext:flex ext:h-full ext:w-12 ext:cursor-pointer ext:touch-none ext:flex-col ext:py-2 ext:select-none ext:focus-visible:outline-2 ext:focus-visible:-outline-offset-2 ext:focus-visible:outline-role-primary"
+    class="ext:relative ext:flex ext:h-full ext:w-12 ext:cursor-pointer ext:touch-none ext:flex-col ext:py-2 ext:select-none"
     role="slider"
     tabindex="0"
     aria-orientation="vertical"
@@ -33,7 +33,7 @@
         class="ext:absolute ext:top-1/2 ext:right-1.5 ext:h-1 ext:w-1 ext:-translate-y-1/2 ext:rounded-full ext:transition-transform"
         :class="
           segment.key === activeKey
-            ? 'ext:bg-role-primary ext:scale-150'
+            ? 'ext:bg-role-on-surface-variant ext:scale-150'
             : 'ext:bg-role-outline-variant'
         "
       />
@@ -41,7 +41,7 @@
 
     <!-- current scroll position, draggable like a scrollbar thumb -->
     <span
-      class="ext:pointer-events-none ext:absolute ext:right-0.5 ext:h-6 ext:w-1.5 ext:-translate-y-1/2 ext:rounded-full ext:bg-role-primary"
+      class="ext:pointer-events-none ext:absolute ext:right-0.5 ext:h-6 ext:w-1.5 ext:-translate-y-1/2 ext:rounded-full ext:bg-role-on-surface-variant"
       :style="{ top: thumbTop }"
     />
 

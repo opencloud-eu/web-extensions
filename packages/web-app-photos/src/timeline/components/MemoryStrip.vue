@@ -9,7 +9,7 @@
         v-for="card in cards"
         :key="card.photo.id"
         type="button"
-        class="ext:relative ext:aspect-video ext:h-44 ext:shrink-0 ext:cursor-pointer ext:snap-start ext:overflow-hidden ext:rounded-lg ext:border-0 ext:bg-cover ext:bg-center ext:p-0 ext:text-left ext:focus-visible:outline-2 ext:focus-visible:-outline-offset-2 ext:focus-visible:outline-role-primary"
+        class="ext:relative ext:aspect-video ext:h-44 ext:shrink-0 ext:cursor-pointer ext:snap-start ext:overflow-hidden ext:rounded-lg ext:border-0 ext:bg-cover ext:bg-center ext:p-0 ext:text-left"
         :style="artStyle(card.photo)"
         :aria-label="showInTimelineLabel(card.photo)"
         :title="dayLabel(card.photo.takenDateTime.slice(0, 10), currentLanguage)"

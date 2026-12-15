@@ -6,7 +6,7 @@
       aria-modal="true"
       :aria-label="photo.name"
       tabindex="-1"
-      class="ext:fixed ext:inset-0 ext:z-50 ext:flex ext:flex-col ext:bg-black/95 ext:outline-none"
+      class="ext:fixed ext:inset-0 ext:z-50 ext:flex ext:flex-col ext:bg-black/95"
       @click.self="close"
     >
       <lightbox-toolbar

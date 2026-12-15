@@ -23,7 +23,7 @@
           <div
             class="ext:h-full ext:rounded-full ext:transition-opacity"
             :class="[
-              row.bucket ? 'ext:bg-role-primary' : 'ext:bg-role-outline',
+              row.bucket ? 'ext:bg-role-secondary' : 'ext:bg-role-outline',
               hovered && hovered !== row.id ? 'ext:opacity-55' : 'ext:opacity-90'
             ]"
             :style="{ width: `${(row.count / max) * 100}%` }"

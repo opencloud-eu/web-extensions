@@ -34,7 +34,7 @@
           :width="barWidth"
           :height="BASELINE - bar.y"
           :rx="Math.min(2, barWidth / 2)"
-          :fill="'var(--oc-role-primary)'"
+          :fill="'var(--oc-role-secondary)'"
           :opacity="hovered && hovered.key !== bar.key ? 0.55 : 0.9"
         />
         <text
@@ -64,7 +64,6 @@
           :width="barWidth + gap"
           :height="BASELINE"
           fill="transparent"
-          class="ext:outline-none"
           :class="bar.count > 0 ? 'ext:cursor-pointer' : ''"
           :role="bar.count > 0 ? 'button' : undefined"
           :aria-label="bar.count > 0 ? `${bar.label}: ${bar.count}` : undefined"
