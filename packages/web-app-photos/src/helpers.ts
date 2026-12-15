@@ -339,3 +339,10 @@ export function distributeWithMinimums(
     flexible = flexible.filter((i) => !short.includes(i))
   }
 }
+
+/**
+ * Draws the keyboard focus ring of OpenCloud Web inside a positioned element
+ * instead of around it, for elements whose surroundings would cut it off.
+ */
+export const INSET_FOCUS_RING =
+  'ext:after:pointer-events-none ext:after:absolute ext:after:inset-0 ext:after:z-10 ext:after:rounded-[inherit] ext:focus-visible:shadow-none! ext:focus-visible:outline-none! ext:focus-visible:after:shadow-[inset_0_0_0_2px_var(--oc-role-secondary),inset_0_0_0_4px_var(--oc-role-on-secondary)]'

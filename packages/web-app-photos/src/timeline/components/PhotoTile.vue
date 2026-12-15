@@ -4,7 +4,7 @@
   <div
     ref="el"
     class="ext:relative ext:cursor-pointer ext:overflow-hidden ext:rounded-sm"
-    :class="revealed || unavailable ? '' : 'ext:animate-pulse'"
+    :class="[INSET_FOCUS_RING, { 'ext:animate-pulse': !revealed && !unavailable }]"
     :style="tileStyle"
     role="button"
     tabindex="0"
@@ -36,7 +36,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, unref, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { Photo } from '../../types'
-import { formatTileTime, placeholderArtFor } from '../../helpers'
+import { formatTileTime, INSET_FOCUS_RING, placeholderArtFor } from '../../helpers'
 import PhotoTileMotion from './PhotoTileMotion.vue'
 
 const ROW_HEIGHT = 176

@@ -22,6 +22,7 @@ export function useLightboxKeyboard(options: {
   // and pages), so the stage shows the grab cursor while it is down
   const ctrlHeld = ref(false)
   let previouslyFocused: HTMLElement | null = null
+  let previousFocusVisible = false
 
   function trapTab(event: KeyboardEvent) {
     const focusables = [
@@ -96,6 +97,7 @@ export function useLightboxKeyboard(options: {
     window.addEventListener('keyup', onKeyup)
     window.addEventListener('blur', onWindowBlur)
     previouslyFocused = document.activeElement as HTMLElement | null
+    previousFocusVisible = previouslyFocused?.matches(':focus-visible') ?? false
     unref(root)?.focus()
   })
 
@@ -105,7 +107,7 @@ export function useLightboxKeyboard(options: {
     window.removeEventListener('blur', onWindowBlur)
     // preventScroll: closing already scrolls the timeline to the current photo,
     // refocusing the opening tile must not fight that
-    previouslyFocused?.focus({ preventScroll: true })
+    previouslyFocused?.focus({ preventScroll: true, focusVisible: previousFocusVisible })
   })
 
   return { ctrlHeld }

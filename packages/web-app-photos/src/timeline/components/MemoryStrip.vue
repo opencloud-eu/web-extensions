@@ -10,6 +10,7 @@
         :key="card.photo.id"
         type="button"
         class="ext:relative ext:aspect-video ext:h-44 ext:shrink-0 ext:cursor-pointer ext:snap-start ext:overflow-hidden ext:rounded-lg ext:border-0 ext:bg-cover ext:bg-center ext:p-0 ext:text-left"
+        :class="INSET_FOCUS_RING"
         :style="artStyle(card.photo)"
         :aria-label="showInTimelineLabel(card.photo)"
         :title="dayLabel(card.photo.takenDateTime.slice(0, 10), currentLanguage)"
@@ -50,7 +51,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, unref, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { MemoryGroup, Photo } from '../../types'
-import { dayLabel, placeholderArtFor } from '../../helpers'
+import { dayLabel, INSET_FOCUS_RING, placeholderArtFor } from '../../helpers'
 
 const { groups } = defineProps<{ groups: MemoryGroup[] }>()
 
