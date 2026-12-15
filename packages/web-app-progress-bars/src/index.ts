@@ -2,7 +2,7 @@ import { defineWebApplication, Extension } from '@opencloud-eu/web-pkg'
 import { useGettext } from 'vue3-gettext'
 import '@opencloud-eu/extension-sdk/tailwind.css'
 import NyanCat from './NyanCat.vue'
-import { computed, h } from 'vue'
+import { computed, markRaw } from 'vue'
 import translations from '../l10n/translations.json'
 
 export default defineWebApplication({
@@ -20,7 +20,7 @@ export default defineWebApplication({
         id: nyanCatId,
         type: 'customComponent',
         extensionPointIds: ['app.runtime.global-progress-bar'],
-        content: (slots: any) => [h(NyanCat, slots)],
+        content: markRaw(NyanCat),
         userPreference: {
           optionLabel: $gettext('Nyan Cat progress bar')
         }
