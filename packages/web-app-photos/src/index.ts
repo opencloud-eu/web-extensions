@@ -35,7 +35,8 @@ export default defineWebApplication({
         meta: {
           authContext: 'user' as const,
           title: $gettext('Photos'),
-          patchCleanPath: true
+          patchCleanPath: true,
+          hasSideBar: false
         }
       },
       {
@@ -45,7 +46,8 @@ export default defineWebApplication({
         meta: {
           authContext: 'user' as const,
           title: $gettext('Statistics'),
-          patchCleanPath: true
+          patchCleanPath: true,
+          hasSideBar: false
         }
       }
     ]
