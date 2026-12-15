@@ -1,12 +1,12 @@
 import { onBeforeUnmount, onMounted, ref, unref, watch, type Ref } from 'vue'
 import { Photo } from '../../types'
-import { Box, coverKeyframe, fitInto, RESTING_KEYFRAME } from '../heroGeometry'
+import { Box, coverKeyframe, fitInto, RESTING_KEYFRAME, ThumbnailBox } from '../heroGeometry'
 
 const FLIGHT: KeyframeAnimationOptions = { duration: 260, easing: 'cubic-bezier(0.4, 0, 0.22, 1)' }
 const HANDOVER_MS = 300
 const SHOWN_TIMEOUT_MS = 3000
 
-export type ThumbnailBox = (photo: Photo, reveal: boolean) => Promise<Box | null>
+export type ThumbnailBoxLookup = (photo: Photo, reveal: boolean) => Promise<ThumbnailBox | null>
 
 /**
  * The photo flies out of its tile when the lightbox opens and back into it
@@ -21,7 +21,7 @@ export function useLightboxHero(options: {
   shownPhotoId: Ref<string | null>
   shownUrl: () => string | undefined
   /** where the tile of a photo is, null when it is not on screen */
-  thumbnailBox?: ThumbnailBox
+  thumbnailBox?: ThumbnailBoxLookup
 }) {
   const { root, stage, photo, shownPhotoId, shownUrl, thumbnailBox } = options
 

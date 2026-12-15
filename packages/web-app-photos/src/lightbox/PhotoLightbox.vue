@@ -84,7 +84,7 @@ import { Photo } from '../types'
 import LightboxControls from './LightboxControls.vue'
 import LightboxSlides from './LightboxSlides.vue'
 import LightboxToolbar from './LightboxToolbar.vue'
-import { ThumbnailBox, useLightboxHero } from './composables/useLightboxHero'
+import { ThumbnailBoxLookup, useLightboxHero } from './composables/useLightboxHero'
 import { useLightboxHistory } from './composables/useLightboxHistory'
 import { useLightboxImage } from './composables/useLightboxImage'
 import { useLightboxKeyboard } from './composables/useLightboxKeyboard'
@@ -113,7 +113,7 @@ const {
   /** the photo before this one, when it is loaded already */
   previous?: Photo | null
   /** where the tile of a photo is, the photo flies out of it and back into it */
-  thumbnailBox?: ThumbnailBox
+  thumbnailBox?: ThumbnailBoxLookup
 }>()
 
 const emit = defineEmits<{ close: []; prev: []; next: []; rewind: [] }>()

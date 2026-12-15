@@ -19,7 +19,7 @@ describe('coverKeyframe', () => {
     const thumb = { left: 0, top: 0, width: 200, height: 100 }
     expect(coverKeyframe(full, thumb)).toEqual({
       transform: 'translate(-400px, -250px) scale(0.25)',
-      clipPath: 'inset(0px 0px)'
+      clipPath: 'inset(0px 0px round 0px)'
     })
   })
 
@@ -27,7 +27,12 @@ describe('coverKeyframe', () => {
     const thumb = { left: 450, top: 250, width: 100, height: 100 }
     expect(coverKeyframe(full, thumb)).toEqual({
       transform: 'translate(0px, 0px) scale(0.25)',
-      clipPath: 'inset(0px 200px)'
+      clipPath: 'inset(0px 200px round 0px)'
     })
+  })
+
+  it('rounds the corners like the tile does', () => {
+    const thumb = { left: 0, top: 0, width: 200, height: 100, radius: 4 }
+    expect(coverKeyframe(full, thumb).clipPath).toBe('inset(0px 0px round 16px)')
   })
 })

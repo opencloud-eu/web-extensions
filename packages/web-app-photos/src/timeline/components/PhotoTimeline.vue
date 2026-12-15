@@ -94,6 +94,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, unref, watch, type CSSProper
 import { useGettext } from 'vue3-gettext'
 import { NoContentMessage } from '@opencloud-eu/web-pkg'
 import { Photo } from '../../types'
+import { ThumbnailBox } from '../../lightbox/heroGeometry'
 import { monthYearLabel } from '../../helpers'
 import { usePhotoImages } from '../../composables/usePhotoImages'
 import { useLightboxNavigation } from '../../lightbox/composables/useLightboxNavigation'
@@ -247,7 +248,7 @@ function nextFrame(): Promise<void> {
 }
 
 /** where the tile of a photo is; reveal scrolls it into view first */
-async function thumbnailBox(photo: Photo, reveal: boolean): Promise<DOMRect | null> {
+async function thumbnailBox(photo: Photo, reveal: boolean): Promise<ThumbnailBox | null> {
   const container = unref(scroller)
   const tile = container?.querySelector<HTMLElement>(`[data-photo-id="${CSS.escape(photo.id)}"]`)
   if (!container || !tile) {
@@ -264,7 +265,12 @@ async function thumbnailBox(photo: Photo, reveal: boolean): Promise<DOMRect | nu
     await nextFrame()
     rect = tile.getBoundingClientRect()
   }
-  return rect.height > 0 && rect.bottom > bounds.top && rect.top < bounds.bottom ? rect : null
+  if (rect.height <= 0 || rect.bottom <= bounds.top || rect.top >= bounds.bottom) {
+    return null
+  }
+  const { left, top, width, height } = rect
+  const radius = parseFloat(getComputedStyle(tile).borderTopLeftRadius) || 0
+  return { left, top, width, height, radius }
 }
 
 function onLightboxClose() {
