@@ -1,4 +1,4 @@
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 import { useGettext } from 'vue3-gettext'
 import { computed } from 'vue'
 import { defineWebApplication, Extension, SearchExtension } from '@opencloud-eu/web-pkg'

@@ -3,8 +3,7 @@ import {
   AppWrapperRoute,
   defineWebApplication
 } from '@opencloud-eu/web-pkg'
-import translations from '../l10n/translations.json'
-import App from './App.vue'
+import translations from 'virtual:l10n'
 import { useGettext } from 'vue3-gettext'
 
 const applicationId = 'bpmn'
@@ -17,9 +16,12 @@ export default defineWebApplication({
       {
         name: 'bpmn',
         path: '/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(App, {
-          applicationId
-        }),
+        component: async () => {
+          const App = (await import('./App.vue')).default
+          return AppWrapperRoute(App, {
+            applicationId
+          })
+        },
         meta: {
           authContext: 'hybrid',
           patchCleanPath: true

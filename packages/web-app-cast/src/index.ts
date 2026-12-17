@@ -1,5 +1,5 @@
 import { defineWebApplication } from '@opencloud-eu/web-pkg'
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 import { useGettext } from 'vue3-gettext'
 import { ref } from 'vue'
 import { extensions } from './extensions'

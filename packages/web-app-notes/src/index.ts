@@ -7,12 +7,10 @@ import {
   useUserStore
 } from '@opencloud-eu/web-pkg'
 import { urlJoin } from '@opencloud-eu/web-client'
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 import { useGettext } from 'vue3-gettext'
 import { computed } from 'vue'
 import { appId, fileExtensionNotes } from './util'
-import Overview from './views/Overview.vue'
-import View from './views/View.vue'
 
 export default defineWebApplication({
   setup() {
@@ -23,7 +21,7 @@ export default defineWebApplication({
       {
         name: `${appId}-overview`,
         path: '/',
-        component: Overview,
+        component: () => import('./views/Overview.vue'),
         meta: {
           authContext: 'hybrid'
         }
@@ -31,9 +29,12 @@ export default defineWebApplication({
       {
         name: `${appId}-view`,
         path: '/view/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(View, {
-          applicationId: appId
-        }),
+        component: async () => {
+          const View = (await import('./views/View.vue')).default
+          return AppWrapperRoute(View, {
+            applicationId: appId
+          })
+        },
         meta: {
           authContext: 'hybrid',
           patchCleanPath: true

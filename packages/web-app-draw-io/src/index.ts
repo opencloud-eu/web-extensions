@@ -4,8 +4,7 @@ import {
   AppWrapperRoute,
   defineWebApplication
 } from '@opencloud-eu/web-pkg'
-import translations from '../l10n/translations.json'
-import App from './App.vue'
+import translations from 'virtual:l10n'
 import { useGettext } from 'vue3-gettext'
 
 const applicationId = 'draw-io'
@@ -18,12 +17,15 @@ export default defineWebApplication({
       {
         name: 'draw-io',
         path: '/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(App, {
-          applicationId,
-          importResourceWithExtension(resource: Resource) {
-            return resource.extension === 'vsdx' ? 'drawio' : null
-          }
-        }),
+        component: async () => {
+          const App = (await import('./App.vue')).default
+          return AppWrapperRoute(App, {
+            applicationId,
+            importResourceWithExtension(resource: Resource) {
+              return resource.extension === 'vsdx' ? 'drawio' : null
+            }
+          })
+        },
         meta: {
           authContext: 'hybrid',
           patchCleanPath: true
