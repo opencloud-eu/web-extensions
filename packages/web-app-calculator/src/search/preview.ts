@@ -1,20 +1,29 @@
 import { SearchPreview, SearchResult } from '@opencloud-eu/web-pkg'
-import { Component } from 'vue'
-import { create, all } from 'mathjs/number'
-import CalculatorPreview from './CalculatorPreview.vue'
+import { Component, defineAsyncComponent } from 'vue'
 
-const math = create(all)
-math.import(
-  {
-    divide: function (a: number, b: number) {
-      if (b === 0) {
-        throw new Error('Division by zero')
-      }
-      return a / b
-    }
-  },
-  { override: true }
-)
+// Loaded with the first calculation, so they stay out of the app's entry.
+const CalculatorPreview = defineAsyncComponent(() => import('./CalculatorPreview.vue'))
+
+let mathInstance: Promise<ReturnType<typeof import('mathjs/number').create>> | undefined
+
+function loadMath() {
+  mathInstance ??= import('mathjs/number').then(({ create, all }) => {
+    const instance = create(all)
+    instance.import(
+      {
+        divide: function (a: number, b: number) {
+          if (b === 0) {
+            throw new Error('Division by zero')
+          }
+          return a / b
+        }
+      },
+      { override: true }
+    )
+    return instance
+  })
+  return mathInstance
+}
 
 export class Preview implements SearchPreview {
   public readonly component: Component
@@ -43,6 +52,7 @@ export class Preview implements SearchPreview {
       return { totalResults: null, values: [] }
     }
 
+    const math = await loadMath()
     try {
       const result = math.evaluate(expression)
       return {

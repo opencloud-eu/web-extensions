@@ -1,8 +1,12 @@
 import { urlJoin } from '@opencloud-eu/web-client'
-import { AppMenuItemExtension, defineWebApplication } from '@opencloud-eu/web-pkg'
-import translations from '../l10n/translations.json'
+import {
+  AppLoadingSpinner,
+  AppMenuItemExtension,
+  defineWebApplication
+} from '@opencloud-eu/web-pkg'
+import translations from 'virtual:l10n'
 import { useGettext } from 'vue3-gettext'
-import { computed, h } from 'vue'
+import { computed, defineAsyncComponent, h } from 'vue'
 import { RouteRecordRaw } from 'vue-router'
 import { ExternalSitesConfigSchema, ExternalSite } from './types'
 import {
@@ -16,8 +20,18 @@ import { fallbackIconColor } from './iconColor'
 import { useGroupMemberships } from './composables/useGroupMemberships'
 
 import '@opencloud-eu/extension-sdk/tailwind.css'
-import App from './App.vue'
-import Dashboard from './ExternalSitesDashboard.vue'
+
+// Loaded once a site or dashboard is opened, so they stay out of the app's entry.
+const App = defineAsyncComponent({
+  loader: () => import('./App.vue'),
+  loadingComponent: AppLoadingSpinner,
+  delay: 200
+})
+const Dashboard = defineAsyncComponent({
+  loader: () => import('./ExternalSitesDashboard.vue'),
+  loadingComponent: AppLoadingSpinner,
+  delay: 200
+})
 
 export default defineWebApplication({
   setup({ applicationConfig }) {

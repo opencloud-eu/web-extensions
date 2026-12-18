@@ -1,9 +1,11 @@
 import { defineWebApplication, Extension } from '@opencloud-eu/web-pkg'
 import { useGettext } from 'vue3-gettext'
 import '@opencloud-eu/extension-sdk/tailwind.css'
-import NyanCat from './NyanCat.vue'
-import { computed, h } from 'vue'
-import translations from '../l10n/translations.json'
+import { computed, defineAsyncComponent, h } from 'vue'
+import translations from 'virtual:l10n'
+
+// Loaded once a progress bar is shown, so it stays out of the app's entry.
+const NyanCat = defineAsyncComponent(() => import('./NyanCat.vue'))
 
 export default defineWebApplication({
   setup() {

@@ -4,9 +4,7 @@ import {
   defineWebApplication,
   type ApplicationInformation
 } from '@opencloud-eu/web-pkg'
-import App from './App.vue'
-import { makeExcalidrawAdapter } from './adapters/excalidrawAdapter'
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 
 const applicationId = 'excalidraw'
 
@@ -18,12 +16,18 @@ export default defineWebApplication({
       {
         name: applicationId,
         path: '/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(App, {
-          applicationId,
-          yjs: {
-            makeAdapter: makeExcalidrawAdapter
-          }
-        }),
+        component: async () => {
+          const [{ default: App }, { makeExcalidrawAdapter }] = await Promise.all([
+            import('./App.vue'),
+            import('./adapters/excalidrawAdapter')
+          ])
+          return AppWrapperRoute(App, {
+            applicationId,
+            yjs: {
+              makeAdapter: makeExcalidrawAdapter
+            }
+          })
+        },
         meta: {
           authContext: 'hybrid',
           title: $gettext('Excalidraw'),

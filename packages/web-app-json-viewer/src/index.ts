@@ -1,7 +1,6 @@
 import { AppWrapperRoute, defineWebApplication } from '@opencloud-eu/web-pkg'
 import { useGettext } from 'vue3-gettext'
-import JsonViewer from './App.vue'
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 
 const applicationId = 'json-viewer'
 export default defineWebApplication({
@@ -12,9 +11,12 @@ export default defineWebApplication({
       {
         name: applicationId,
         path: '/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(JsonViewer, {
-          applicationId
-        }),
+        component: async () => {
+          const JsonViewer = (await import('./App.vue')).default
+          return AppWrapperRoute(JsonViewer, {
+            applicationId
+          })
+        },
         meta: {
           authContext: 'hybrid',
           title: $gettext('JSON Viewer'),

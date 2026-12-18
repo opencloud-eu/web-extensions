@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="@opencloud-eu/extension-sdk/l10n" />
 
 declare module 'bpmn-js-properties-panel' {
   export const BpmnPropertiesPanelModule: any
