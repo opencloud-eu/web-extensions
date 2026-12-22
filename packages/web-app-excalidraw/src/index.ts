@@ -6,9 +6,8 @@ import {
 } from '@opencloud-eu/web-pkg'
 import App from './App.vue'
 import { makeExcalidrawAdapter } from './adapters/excalidrawAdapter'
+import { applicationId } from './constants'
 import translations from '../l10n/translations.json'
-
-const applicationId = 'excalidraw'
 
 export default defineWebApplication({
   setup() {

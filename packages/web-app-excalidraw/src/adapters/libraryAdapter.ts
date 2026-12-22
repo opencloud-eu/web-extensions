@@ -1,29 +1,37 @@
-import type { HttpError, SpaceResource } from '@opencloud-eu/web-client'
+import {
+  urlJoin,
+  type HttpError,
+  type Resource,
+  type SpaceResource
+} from '@opencloud-eu/web-client'
 import type { WebDAV } from '@opencloud-eu/web-client/webdav'
+import type { useAppDataFolder } from '@opencloud-eu/web-pkg'
 import type { LibraryPersistenceAdapter } from '@excalidraw/excalidraw/data/library'
 
-export const LIBRARY_FOLDERS = ['/.space', '/.space/excalidraw']
-export const LIBRARY_PATH = '/.space/excalidraw/library.excalidrawlib'
+export const LIBRARY_FILENAME = 'library.excalidrawlib'
 
 export function makeLibraryAdapter(
   webdav: WebDAV,
-  space: SpaceResource
+  space: SpaceResource,
+  { getAppDataFolder, getOrCreateAppDataFolder }: ReturnType<typeof useAppDataFolder>
 ): LibraryPersistenceAdapter {
-  async function ensureLibraryFolders() {
-    for (const path of LIBRARY_FOLDERS) {
-      try {
-        await webdav.createFolder(space, { path })
-      } catch {}
-    }
-  }
+  let folder: Resource | undefined
 
   return {
     async load() {
+      folder ??= await getAppDataFolder(space)
+      if (!folder) {
+        return null
+      }
+
       try {
-        const { body } = await webdav.getFileContents(space, { path: LIBRARY_PATH })
+        const { body } = await webdav.getFileContents(space, {
+          path: urlJoin(folder.path, LIBRARY_FILENAME)
+        })
         return { libraryItems: JSON.parse(body).libraryItems }
       } catch (e) {
         if ((e as HttpError).statusCode === 404) {
+          folder = undefined
           return null
         }
         throw e
@@ -37,15 +45,11 @@ export function makeLibraryAdapter(
         source: 'opencloud-excalidraw',
         libraryItems
       })
-      try {
-        await webdav.putFileContents(space, { path: LIBRARY_PATH, content })
-      } catch (e) {
-        if ((e as HttpError).statusCode !== 409) {
-          throw e
-        }
-        await ensureLibraryFolders()
-        await webdav.putFileContents(space, { path: LIBRARY_PATH, content })
-      }
+      folder ??= await getOrCreateAppDataFolder(space)
+      await webdav.putFileContents(space, {
+        path: urlJoin(folder.path, LIBRARY_FILENAME),
+        content
+      })
     }
   }
 }

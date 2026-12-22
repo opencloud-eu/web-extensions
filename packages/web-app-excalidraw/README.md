@@ -63,7 +63,7 @@ see [the Yjs docs](https://github.com/opencloud-eu/web/blob/main/dev/docs/yjs.md
 ## Library
 
 The Excalidraw library - the shapes a user collects or imports - belongs to the user, not to a
-whiteboard. It is stored as `/.space/excalidraw/library.excalidrawlib` in the user's personal
+whiteboard. It is stored as `/.apps/excalidraw/library.excalidrawlib` in the user's personal
 space; the folder is created on the first save. It is a regular `.excalidrawlib` file, so it
 can be downloaded and imported elsewhere, and deleting it resets the library.
 
