@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="@opencloud-eu/extension-sdk/l10n" />
 
 declare module 'qs' {
   export function parse(str: string): Record<string, string | string[]>

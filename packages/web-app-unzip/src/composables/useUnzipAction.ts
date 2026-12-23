@@ -17,7 +17,7 @@ import {
 import { computed, unref } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { extractNameWithoutExtension, urlJoin } from '@opencloud-eu/web-client'
-import * as zip from '@zip.js/zip.js'
+import type { BlobReader, FileEntry, ZipReader } from '@zip.js/zip.js'
 import workerUrl from '@zip.js/zip.js/dist/zip-web-worker.js?worker&url'
 
 const SUPPORTED_MIME_TYPES = ['application/zip']
@@ -62,9 +62,11 @@ export const useUnzipAction = ({ applicationConfig }: ApplicationSetupOptions) =
   }
 
   const handler = async ({ space, resources }: FileActionOptions) => {
-    let zipReader: zip.ZipReader<zip.BlobReader>
+    let zipReader: ZipReader<BlobReader>
 
     try {
+      // loaded here, so zip.js stays out of the app's entry
+      const zip = await import('@zip.js/zip.js')
       zip.configure({
         chunkSize: 128,
         useWebWorkers: true,
@@ -92,7 +94,7 @@ export const useUnzipAction = ({ applicationConfig }: ApplicationSetupOptions) =
         .filter(({ filename }) => !filename.endsWith('/'))
         .map<Promise<OcMinimalUppyFile | void>>((result) => {
           const writer = new zip.BlobWriter()
-          return (result as zip.FileEntry).getData(writer).then((blob) => {
+          return (result as FileEntry).getData(writer).then((blob) => {
             const path = dirname(result.filename)
             const name = path === '.' ? result.filename : result.filename.substring(path.length + 1)
 

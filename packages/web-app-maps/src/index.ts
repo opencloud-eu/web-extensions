@@ -1,5 +1,6 @@
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 import {
+  AppLoadingSpinner,
   AppWrapperRoute,
   defineWebApplication,
   Extension,
@@ -7,19 +8,28 @@ import {
   SidebarPanelExtension,
   FolderViewExtension
 } from '@opencloud-eu/web-pkg'
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import '@opencloud-eu/extension-sdk/tailwind.css'
-import LocationPanel from './components/LocationPanel.vue'
-import GpxMap from './components/GpxMap.vue'
 
 import 'maplibre-gl/dist/maplibre-gl.css'
-import LocationFolderView from './components/LocationFolderView.vue'
 import { MapsConfigSchema } from './types'
 import './styles.css'
 import { Resource } from '@opencloud-eu/web-client'
 
 const applicationId = 'maps'
+
+// Loaded once they are shown, so maplibre stays out of the app's entry.
+const LocationPanel = defineAsyncComponent({
+  loader: () => import('./components/LocationPanel.vue'),
+  loadingComponent: AppLoadingSpinner,
+  delay: 200
+})
+const LocationFolderView = defineAsyncComponent({
+  loader: () => import('./components/LocationFolderView.vue'),
+  loadingComponent: AppLoadingSpinner,
+  delay: 200
+})
 export default defineWebApplication({
   setup(args) {
     const { $gettext } = useGettext()
@@ -79,12 +89,15 @@ export default defineWebApplication({
       {
         name: 'maps',
         path: '/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(GpxMap, {
-          applicationId,
-          urlForResourceOptions: {
-            disposition: 'inline'
-          }
-        }),
+        component: async () => {
+          const GpxMap = (await import('./components/GpxMap.vue')).default
+          return AppWrapperRoute(GpxMap, {
+            applicationId,
+            urlForResourceOptions: {
+              disposition: 'inline'
+            }
+          })
+        },
         meta: {
           authContext: 'hybrid',
           title: $gettext('Maps'),
