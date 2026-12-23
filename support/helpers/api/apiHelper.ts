@@ -104,3 +104,29 @@ export async function createUserWithGroups(groups: string[], username?: string, 
 
   return user
 }
+
+/** uploads a file into the root of the user's personal space */
+export async function uploadFile(
+  user: { username: string; password: string },
+  name: string,
+  content: Buffer
+) {
+  const context = await request.newContext({
+    httpCredentials: { username: user.username, password: user.password, send: 'always' }
+  })
+  const drives = await context.get(
+    `${config.use.baseURL}/graph/v1.0/me/drives?$filter=driveType eq 'personal'`
+  )
+  if (!drives.ok()) {
+    throw new Error(`Failed to look up the personal space of ${user.username}: ${drives.status()}`)
+  }
+  const driveId = (await drives.json()).value[0].id
+  const response = await context.put(
+    `${config.use.baseURL}/dav/spaces/${encodeURIComponent(driveId)}/${encodeURIComponent(name)}`,
+    { data: content }
+  )
+  if (!response.ok()) {
+    throw new Error(`Failed to upload ${name}: ${response.status()} - ${await response.text()}`)
+  }
+  await context.dispose()
+}
