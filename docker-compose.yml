@@ -106,7 +106,7 @@ services:
       traefik.http.services.companion.loadbalancer.server.port: 3020
 
   imagor:
-    image: shumc/imagor:1.10.8@sha256:db4341be3016045f007ed49dc5945fdec1903c745dfbbe38edbb84dda0702f3d
+    image: shumc/imagor:1.11.0@sha256:500b903253e11b9f7cac151bc85c442ce8dfd54f220fa2e220e91f3a63816d3d
     environment:
       PORT: 8000
       # only reachable inside the compose network, like the built-in generator
