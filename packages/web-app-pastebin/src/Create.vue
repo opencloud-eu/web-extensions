@@ -72,6 +72,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, unref } from 'vue'
 import {
+  useAppDataFolder,
   useClientService,
   useLoadingService,
   useMessages,
@@ -91,8 +92,7 @@ import { urlJoin } from '@opencloud-eu/web-client'
 import { SharingLinkType } from '@opencloud-eu/web-client/graph/generated'
 import {
   slugify,
-  ensurePastebinFolders,
-  PASTEBIN_BASE_PATH,
+  applicationId,
   MANIFEST_FILENAME,
   REVISIONS_DIR,
   DEFAULT_FILENAME,
@@ -109,6 +109,7 @@ const saving = ref(false)
 
 const { showMessage, showErrorMessage } = useMessages()
 const clientService = useClientService()
+const { getOrCreateAppDataFolder } = useAppDataFolder({ applicationId })
 const spacesStore = useSpacesStore()
 const resourcesStore = useResourcesStore()
 const { addLink } = useSharesStore()
@@ -157,10 +158,10 @@ const save = async () => {
     const timestamp = now.toISOString().replace(/[:.]/g, '-')
     const { webdav } = clientService
 
-    await ensurePastebinFolders(webdav, spacesStore.personalSpace)
+    const appDataFolder = await getOrCreateAppDataFolder(spacesStore.personalSpace)
 
     const slug = title.value.trim() ? `-${slugify(title.value)}` : ''
-    const folderPath = urlJoin(PASTEBIN_BASE_PATH, `${timestamp}${slug}.${FILE_EXTENSION}`)
+    const folderPath = urlJoin(appDataFolder.path, `${timestamp}${slug}.${FILE_EXTENSION}`)
 
     try {
       await webdav.createFolder(spacesStore.personalSpace, { path: folderPath })

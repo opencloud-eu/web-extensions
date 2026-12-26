@@ -4,9 +4,10 @@ import { createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import type * as Y from 'yjs'
 import type { Awareness } from 'y-protocols/awareness'
-import { useClientService, useSpacesStore } from '@opencloud-eu/web-pkg'
+import { useAppDataFolder, useClientService, useSpacesStore } from '@opencloud-eu/web-pkg'
 import ExcalidrawCanvas from './react_app/ExcalidrawCanvas'
 import { makeLibraryAdapter } from './adapters/libraryAdapter'
+import { applicationId } from './constants'
 
 // We mount Excalidraw - a React-only component - via vanilla React 18+ `createRoot`. The
 // component is keyed by the file in App.vue, so `ydoc` and `awareness` never change within one
@@ -32,8 +33,9 @@ let root: Root | null = null
 
 const clientService = useClientService()
 const spacesStore = useSpacesStore()
+const appDataFolder = useAppDataFolder({ applicationId })
 const libraryAdapter = spacesStore.personalSpace
-  ? makeLibraryAdapter(clientService.webdav, spacesStore.personalSpace)
+  ? makeLibraryAdapter(clientService.webdav, spacesStore.personalSpace, appDataFolder)
   : null
 
 const renderReact = () => {
