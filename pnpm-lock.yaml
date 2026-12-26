@@ -639,8 +639,8 @@ importers:
   packages/web-app-unzip:
     dependencies:
       '@zip.js/zip.js':
-        specifier: 2.27.0
-        version: 2.27.0
+        specifier: 2.29.0
+        version: 2.29.0
     devDependencies:
       '@opencloud-eu/web-client':
         specifier: ^9.0.0
@@ -2715,8 +2715,8 @@ packages:
   '@xyflow/system@0.0.78':
     resolution: {integrity: sha512-lY0z2qP33fUhTva9Vaxrk0lqZta2pkbxB1trHAx1omnJqRtPvDlAQYV2r5fhS6AdpkulYmbNW0svy+A4/t4B/g==}
 
-  '@zip.js/zip.js@2.27.0':
-    resolution: {integrity: sha512-l+MBRJNN6a4wt2sVc/8Hl9kh/RqI2N9XZ1YxjB9o9OoJR8dTQpLITZrxYWfBe3cTYAIPhhe7rGLtcv/0A02LPg==}
+  '@zip.js/zip.js@2.29.0':
+    resolution: {integrity: sha512-RAgCRMFlqMW7punSG6UsDxlBQePfIlFR6dKLyVUS/TsLT0cO15Zjhl2HRL4g6Ca/580/QCGB4S5mvEsrVX+KHg==}
     engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=18.0.0'}
 
   abbrev@5.0.0:
@@ -8528,7 +8528,7 @@ snapshots:
       d3-selection: 3.0.0
       d3-zoom: 3.0.0
 
-  '@zip.js/zip.js@2.27.0': {}
+  '@zip.js/zip.js@2.29.0': {}
 
   abbrev@5.0.0: {}
 
