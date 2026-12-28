@@ -34,7 +34,7 @@ export default defineWebApplication({
         component: TimelineView,
         meta: {
           authContext: 'user' as const,
-          title: $gettext('Photos'),
+          title: $gettext('Timeline'),
           patchCleanPath: true,
           hasSideBar: false
         }
@@ -60,7 +60,7 @@ export default defineWebApplication({
 
     const navItems: AppNavigationItem[] = [
       {
-        name: () => $gettext('Photos'),
+        name: () => $gettext('Timeline'),
         icon: 'image',
         route: { name: TIMELINE_ROUTE },
         priority: 10
