@@ -9,11 +9,7 @@ import {
 import { urlJoin } from '@opencloud-eu/web-client'
 import { computed } from 'vue'
 import { useGettext } from 'vue3-gettext'
-import translations from '../l10n/translations.json'
-import Create from './Create.vue'
-import Edit from './Edit.vue'
-import List from './List.vue'
-import View from './View.vue'
+import translations from 'virtual:l10n'
 import { FILE_EXTENSION } from './utils'
 
 const applicationId = 'pastebin'
@@ -27,7 +23,7 @@ export default defineWebApplication({
       {
         name: `${applicationId}-create`,
         path: '/',
-        component: Create,
+        component: () => import('./Create.vue'),
         meta: {
           authContext: 'user',
           title: $gettext('Pastebin'),
@@ -37,7 +33,7 @@ export default defineWebApplication({
       {
         name: `${applicationId}-list`,
         path: '/list',
-        component: List,
+        component: () => import('./List.vue'),
         meta: {
           authContext: 'user',
           title: $gettext('Pastebins'),
@@ -47,7 +43,8 @@ export default defineWebApplication({
       {
         name: `${applicationId}-view`,
         path: '/view/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(View, { applicationId }),
+        component: async () =>
+          AppWrapperRoute((await import('./View.vue')).default, { applicationId }),
         meta: {
           authContext: 'hybrid',
           title: $gettext('Pastebin'),
@@ -57,7 +54,8 @@ export default defineWebApplication({
       {
         name: `${applicationId}-edit`,
         path: '/edit/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(Edit, { applicationId }),
+        component: async () =>
+          AppWrapperRoute((await import('./Edit.vue')).default, { applicationId }),
         meta: {
           authContext: 'user',
           title: $gettext('Edit Pastebin'),

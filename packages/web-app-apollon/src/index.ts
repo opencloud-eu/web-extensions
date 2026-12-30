@@ -5,9 +5,7 @@ import {
   defineWebApplication,
   type ApplicationInformation
 } from '@opencloud-eu/web-pkg'
-import App from './App.vue'
-import { makeApollonAdapter } from './adapters/apollonAdapter'
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 
 const applicationId = 'apollon'
 
@@ -19,12 +17,18 @@ export default defineWebApplication({
       {
         name: applicationId,
         path: '/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(App, {
-          applicationId,
-          yjs: {
-            makeAdapter: makeApollonAdapter
-          }
-        }),
+        component: async () => {
+          const [{ default: App }, { makeApollonAdapter }] = await Promise.all([
+            import('./App.vue'),
+            import('./adapters/apollonAdapter')
+          ])
+          return AppWrapperRoute(App, {
+            applicationId,
+            yjs: {
+              makeAdapter: makeApollonAdapter
+            }
+          })
+        },
         meta: {
           authContext: 'hybrid',
           title: $gettext('Apollon'),

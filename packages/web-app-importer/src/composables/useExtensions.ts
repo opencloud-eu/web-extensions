@@ -10,7 +10,6 @@ import {
   useUserStore
 } from '@opencloud-eu/web-pkg'
 import '@uppy/dashboard/css/style.min.css'
-import Webdav from '@uppy/webdav'
 import { storeToRefs } from 'pinia'
 import { useGettext } from 'vue3-gettext'
 import { computed, nextTick, unref } from 'vue'
@@ -68,11 +67,12 @@ export const useExtensions = ({ applicationConfig }: ApplicationSetupOptions) =>
     const Dashboard = (await import('@uppy/dashboard')).default
     const OneDrive = (await import('@uppy/onedrive')).default
     const GoogleDrive = (await import('@uppy/google-drive')).default
-    return { Dashboard, OneDrive, GoogleDrive }
+    const Webdav = (await import('@uppy/webdav')).default
+    return { Dashboard, OneDrive, GoogleDrive, Webdav }
   }
 
   const handler = async () => {
-    const { Dashboard, OneDrive, GoogleDrive } = await getUppyPlugins()
+    const { Dashboard, OneDrive, GoogleDrive, Webdav } = await getUppyPlugins()
     const renderDarkTheme = unref(currentTheme).isDark
 
     const modal = dispatchModal({

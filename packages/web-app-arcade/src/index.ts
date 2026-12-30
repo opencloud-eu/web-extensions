@@ -1,9 +1,8 @@
-import translations from '../l10n/translations.json'
+import translations from 'virtual:l10n'
 import { AppWrapperRoute, defineWebApplication } from '@opencloud-eu/web-pkg'
 import { useGettext } from 'vue3-gettext'
 
 import '@opencloud-eu/extension-sdk/tailwind.css'
-import App from './App.vue'
 import { SUPPORTED_ROM_EXTENSIONS } from './roms'
 
 const applicationId = 'arcade'
@@ -14,9 +13,12 @@ export default defineWebApplication({
     const routes = [
       {
         path: '/:driveAliasAndItem(.*)?',
-        component: AppWrapperRoute(App, {
-          applicationId
-        }),
+        component: async () => {
+          const App = (await import('./App.vue')).default
+          return AppWrapperRoute(App, {
+            applicationId
+          })
+        },
         name: 'arcade',
         meta: {
           authContext: 'hybrid',
