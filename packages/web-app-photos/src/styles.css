@@ -1,0 +1,11 @@
+/* the month scrubber replaces the scrollbar of the timeline and overlays its
+ * spot at the right edge, the memories scroll by their buttons */
+.photos-timeline-scroller,
+.photos-hidden-scrollbar {
+  scrollbar-width: none;
+}
+
+.photos-timeline-scroller::-webkit-scrollbar,
+.photos-hidden-scrollbar::-webkit-scrollbar {
+  display: none;
+}
