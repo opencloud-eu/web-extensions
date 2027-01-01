@@ -1,13 +1,10 @@
 import { mock } from 'vitest-mock-extended'
-import { HttpError, type SpaceResource } from '@opencloud-eu/web-client'
+import { HttpError, type FolderResource, type SpaceResource } from '@opencloud-eu/web-client'
 import type { WebDAV } from '@opencloud-eu/web-client/webdav'
 import type { LibraryItems } from '@excalidraw/excalidraw/types'
-import {
-  LIBRARY_FOLDERS,
-  LIBRARY_PATH,
-  makeLibraryAdapter
-} from '../../../src/adapters/libraryAdapter'
+import { makeLibraryAdapter } from '../../../src/adapters/libraryAdapter'
 
+const libraryPath = '/.apps/excalidraw/library.excalidrawlib'
 const libraryItems = [
   { id: 'item', status: 'unpublished', created: 1, elements: [] }
 ] as unknown as LibraryItems
@@ -22,8 +19,16 @@ describe('library adapter', () => {
 
       const result = await adapter.load({ source: 'load' })
 
-      expect(webdav.getFileContents).toHaveBeenCalledWith(space, { path: LIBRARY_PATH })
+      expect(webdav.getFileContents).toHaveBeenCalledWith(space, { path: libraryPath })
       expect(result).toEqual({ libraryItems })
+    })
+
+    it('returns null when the app has no folder yet', async () => {
+      const { webdav, appDataFolder, adapter } = getAdapter()
+      appDataFolder.getAppDataFolder.mockResolvedValue(undefined)
+
+      expect(await adapter.load({ source: 'load' })).toBeNull()
+      expect(webdav.getFileContents).not.toHaveBeenCalled()
     })
 
     it('returns null when no library has been saved yet', async () => {
@@ -55,11 +60,10 @@ describe('library adapter', () => {
 
       await adapter.save({ libraryItems })
 
-      expect(webdav.createFolder).not.toHaveBeenCalled()
       expect(webdav.putFileContents).toHaveBeenCalledTimes(1)
       const [usedSpace, { path, content }] = webdav.putFileContents.mock.calls[0]
       expect(usedSpace).toBe(space)
-      expect(path).toBe(LIBRARY_PATH)
+      expect(path).toBe(libraryPath)
       expect(JSON.parse(content as string)).toEqual({
         type: 'excalidrawlib',
         version: 2,
@@ -68,36 +72,36 @@ describe('library adapter', () => {
       })
     })
 
-    it('creates the library folders and retries when they are missing', async () => {
-      const { webdav, space, adapter } = getAdapter()
-      webdav.putFileContents.mockRejectedValueOnce(httpError(409))
+    it('looks the folder of the app up only once', async () => {
+      const { webdav, appDataFolder, adapter } = getAdapter()
+      webdav.getFileContents.mockResolvedValue({ body: JSON.stringify({ libraryItems }) })
 
+      await adapter.load({ source: 'load' })
+      await adapter.load({ source: 'save' })
       await adapter.save({ libraryItems })
 
-      expect(webdav.createFolder.mock.calls).toEqual(
-        LIBRARY_FOLDERS.map((path) => [space, { path }])
-      )
-      expect(webdav.putFileContents).toHaveBeenCalledTimes(2)
+      expect(appDataFolder.getAppDataFolder).toHaveBeenCalledTimes(1)
+      expect(appDataFolder.getOrCreateAppDataFolder).not.toHaveBeenCalled()
     })
 
-    it('still writes the library file when a folder already exists', async () => {
-      const { webdav, adapter } = getAdapter()
-      webdav.putFileContents.mockRejectedValueOnce(httpError(409))
-      webdav.createFolder.mockRejectedValueOnce(httpError(405))
+    it('creates the folder of the app again when it was deleted meanwhile', async () => {
+      const { webdav, appDataFolder, adapter } = getAdapter()
+      await adapter.save({ libraryItems })
+      webdav.getFileContents.mockRejectedValue(httpError(404))
 
+      await adapter.load({ source: 'save' })
       await adapter.save({ libraryItems })
 
-      expect(webdav.createFolder).toHaveBeenCalledTimes(LIBRARY_FOLDERS.length)
-      expect(webdav.putFileContents).toHaveBeenCalledTimes(2)
+      expect(appDataFolder.getOrCreateAppDataFolder).toHaveBeenCalledTimes(2)
     })
 
-    it('rethrows any other error without creating folders', async () => {
-      const { webdav, adapter } = getAdapter()
+    it('rethrows when the folder of the app cannot be created', async () => {
+      const { webdav, appDataFolder, adapter } = getAdapter()
       const error = httpError(507)
-      webdav.putFileContents.mockRejectedValue(error)
+      appDataFolder.getOrCreateAppDataFolder.mockRejectedValue(error)
 
       await expect(adapter.save({ libraryItems })).rejects.toBe(error)
-      expect(webdav.createFolder).not.toHaveBeenCalled()
+      expect(webdav.putFileContents).not.toHaveBeenCalled()
     })
   })
 })
@@ -108,8 +112,12 @@ function httpError(statusCode: number) {
 
 function getAdapter() {
   const webdav = mock<WebDAV>()
-  webdav.createFolder.mockResolvedValue(mock())
   webdav.putFileContents.mockResolvedValue(mock())
   const space = mock<SpaceResource>()
-  return { webdav, space, adapter: makeLibraryAdapter(webdav, space) }
+  const folder = mock<FolderResource>({ path: '/.apps/excalidraw' })
+  const appDataFolder = {
+    getAppDataFolder: vi.fn().mockResolvedValue(folder),
+    getOrCreateAppDataFolder: vi.fn().mockResolvedValue(folder)
+  }
+  return { webdav, space, appDataFolder, adapter: makeLibraryAdapter(webdav, space, appDataFolder) }
 }

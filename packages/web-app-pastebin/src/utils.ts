@@ -2,7 +2,7 @@ import type { Resource, SpaceResource } from '@opencloud-eu/web-client'
 import type { WebDAV } from '@opencloud-eu/web-client/webdav'
 import { buildUrl, formatDateFromJSDate, useRouter } from '@opencloud-eu/web-pkg'
 
-export const PASTEBIN_BASE_PATH = '/.space/pastebin'
+export const applicationId = 'pastebin'
 export const MANIFEST_FILENAME = 'manifest.json'
 export const REVISIONS_DIR = 'revisions'
 export const DEFAULT_FILENAME = 'untitled.txt'
@@ -61,19 +61,6 @@ export function displayName(name: string, language: string): string {
     }
   }
   return name
-}
-
-export async function ensurePastebinFolders(webdav: WebDAV, space: SpaceResource): Promise<void> {
-  try {
-    await webdav.createFolder(space, { path: '/.space' })
-  } catch {
-    // may already exist
-  }
-  try {
-    await webdav.createFolder(space, { path: PASTEBIN_BASE_PATH })
-  } catch {
-    // may already exist
-  }
 }
 
 export async function loadManifest(

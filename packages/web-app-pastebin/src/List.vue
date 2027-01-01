@@ -71,15 +71,21 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { Resource } from '@opencloud-eu/web-client'
-import { useClientService, useSpacesStore, contextRouteNameKey } from '@opencloud-eu/web-pkg'
+import {
+  useAppDataFolder,
+  useClientService,
+  useSpacesStore,
+  contextRouteNameKey
+} from '@opencloud-eu/web-pkg'
 import { useGettext } from 'vue3-gettext'
 import AppHeader from './components/AppHeader.vue'
-import { displayName, formatDate, FILE_EXTENSION, PASTEBIN_BASE_PATH } from './utils'
+import { displayName, formatDate, applicationId, FILE_EXTENSION } from './utils'
 import { useDeletePastebin } from './composables/useDeletePastebin'
 
 const { $gettext, current: currentLanguage } = useGettext()
 const clientService = useClientService()
 const spacesStore = useSpacesStore()
+const { getAppDataFolder } = useAppDataFolder({ applicationId })
 const { deletePastebin: dispatchDeletePastebin } = useDeletePastebin()
 
 const pastebins = ref<Resource[]>([])
@@ -109,14 +115,19 @@ onMounted(async () => {
   }
 
   try {
+    const appDataFolder = await getAppDataFolder(spacesStore.personalSpace)
+    if (!appDataFolder) {
+      return
+    }
+
     const { children } = await clientService.webdav.listFiles(spacesStore.personalSpace, {
-      path: PASTEBIN_BASE_PATH
+      path: appDataFolder.path
     })
     pastebins.value = children
       .filter((r) => r.isFolder && r.name.endsWith(`.${FILE_EXTENSION}`))
       .sort((a, b) => new Date(b.mdate).getTime() - new Date(a.mdate).getTime())
-  } catch {
-    // folder may not exist yet
+  } catch (error) {
+    console.error('Failed to load pastebins:', error)
   } finally {
     loading.value = false
   }
